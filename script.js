@@ -461,13 +461,56 @@ function seedFoods() {
     quantity: lang === "el" ? DEMO_FOODS_EL[i][1] : quantity,
     state,
     overridden: true,
+    left: 1,
   }));
 }
 
 function loadFoods() {
   const saved = store.get("foods", null);
   if (!Array.isArray(saved)) return seedFoods();
-  return saved.filter((f) => f && typeof f.name === "string" && isDate(f.expires) && isDate(f.added));
+  return cleanFoods(saved);
+}
+
+// Keep only well-formed products; older saves have no `left`, which means the whole product is there.
+function cleanFoods(items) {
+  return items
+    .filter((f) => f && Number.isFinite(f.id) && typeof f.name === "string" && isDate(f.expires) && isDate(f.added))
+    .map((f) => ({ ...f, emoji: typeof f.emoji === "string" ? f.emoji : "", quantity: typeof f.quantity === "string" ? f.quantity : "", left: Number.isFinite(f.left) && f.left > 0 && f.left <= 1 ? f.left : 1 }));
+}
+
+const cleanList = (items) =>
+  (Array.isArray(items) ? items : []).filter((item) => item && Number.isFinite(item.id) && typeof item.name === "string");
+
+function cleanProfile(p) {
+  const merged = { ...DEFAULT_PROFILE, theme: "auto", ...(p && typeof p === "object" ? p : {}) };
+  return {
+    name: typeof merged.name === "string" ? merged.name.slice(0, 40) : "",
+    skippedName: Boolean(merged.skippedName),
+    diet: ["none", "vegetarian", "vegan"].includes(merged.diet) ? merged.diet : "none",
+    allergies: Array.isArray(merged.allergies) ? merged.allergies.filter((a) => a in ALLERGEN_KEYS) : [],
+    lang: ["en", "el"].includes(merged.lang) ? merged.lang : "",
+    theme: ["auto", "light", "dark"].includes(merged.theme) ? merged.theme : "auto",
+  };
+}
+
+// Recipes the user writes. Their ingredients are free text, matched like keywords (see ingredientMatches).
+function cleanRecipes(items) {
+  const lines = (x) => (Array.isArray(x) ? x.filter((v) => typeof v === "string" && v.trim()) : []);
+  return (Array.isArray(items) ? items : [])
+    .filter((r) => r && typeof r.name === "string" && Number.isFinite(r.id))
+    .map((r) => ({
+      id: r.id,
+      own: true,
+      name: r.name,
+      emoji: typeof r.emoji === "string" ? r.emoji : "🍲",
+      time: Number.isFinite(r.time) ? r.time : 20,
+      ingredients: lines(r.ingredients),
+      extra: lines(r.extra),
+      steps: lines(r.steps),
+      diets: lines(r.diets).filter((d) => d in DIET_KEYS),
+      allergens: lines(r.allergens).filter((a) => a in ALLERGEN_KEYS),
+      description: "",
+    }));
 }
 
 function freshStats() {
@@ -479,22 +522,25 @@ function loadStats() {
   return saved && saved.month === thisMonth() && Number.isFinite(saved.saved) ? saved : freshStats();
 }
 
-let profile = { ...DEFAULT_PROFILE, ...store.get("profile", {}) };
-if (!Array.isArray(profile.allergies)) profile.allergies = [];
+let profile = cleanProfile(store.get("profile", {}));
 if (!profile.lang) profile.lang = browserLang();
 setLanguage(profile.lang);
 let foods = loadFoods();
-let list = (store.get("list", []) || []).filter((item) => item && typeof item.name === "string");
+let list = cleanList(store.get("list", []));
 let stats = loadStats();
+let userRecipes = cleanRecipes(store.get("recipes", []));
+const allRecipes = () => recipes.concat(userRecipes);
+const findRecipe = (id) => allRecipes().find((x) => x.id === id);
 
 function saveAll() {
   store.set("foods", foods);
   store.set("profile", profile);
   store.set("list", list);
   store.set("stats", stats);
+  store.set("recipes", userRecipes.map(({ own, description, ...r }) => r));
 }
 
-let lastId = Math.max(0, ...foods.map((f) => f.id), ...list.map((i) => i.id));
+let lastId = Math.max(0, ...foods.map((f) => f.id), ...list.map((i) => i.id), ...userRecipes.map((r) => r.id));
 function newId() {
   lastId = Math.max(lastId + 1, Date.now());
   return lastId;
@@ -545,6 +591,20 @@ function basisText(est) {
     : t("basisCategory", state, categoryLabel(est.category).toLowerCase());
 }
 
+// The category a keyword belongs to, so "Chicken" files itself under Meat & fish.
+const KEYWORD_CATEGORY = {
+  "Meat & fish": ["chicken", "mince", "fish", "salmon", "beef", "pork", "ham"],
+  Dairy: ["milk", "yogurt", "feta", "cheese", "egg", "butter"],
+  Vegetables: ["spinach", "lettuce", "salad", "mushroom", "tomato", "pepper", "cucumber", "zucchini", "carrot", "potato", "onion"],
+  Fruit: ["lemon", "berry", "strawberry", "banana", "apple"],
+  Pantry: ["bread", "rice", "pasta"],
+};
+function guessCategory(name) {
+  const found = shelfRow(name);
+  if (!found) return null;
+  return Object.keys(KEYWORD_CATEGORY).find((c) => KEYWORD_CATEGORY[c].includes(found.key)) || null;
+}
+
 function emojiFor(name, category) {
   const found = shelfRow(name);
   return (found && KEYWORD_EMOJI[found.key]) || CATEGORIES[category].emoji;
@@ -554,8 +614,20 @@ const valueOf = (f) => (CATEGORIES[f.category] || CATEGORIES.Other).value;
 const money = (n) => euros.format(n);
 const isUrgent = (f) => daysLeft(f) <= 2;
 const needsAlert = (f) => daysLeft(f) <= 1;
-const hasIngredient = (keyword) => foods.some((f) => matches(f.name, keyword));
-const hasUrgentIngredient = (keyword) => foods.some((f) => matches(f.name, keyword) && isUrgent(f));
+const KNOWN_KEYWORDS = Object.keys(GREEK_KEYWORDS);
+
+// An ingredient is a keyword ("chicken") or, in the user's own recipes, free text ("chicken thighs", "tahini").
+// Free text containing a known keyword matches like that keyword; otherwise every typed word must be in the product name.
+function ingredientMatches(productName, ingredient) {
+  const key = KNOWN_KEYWORDS.includes(ingredient) ? ingredient : KNOWN_KEYWORDS.find((k) => matches(ingredient, k));
+  if (key) return matches(productName, key);
+  const want = wordsOf(ingredient);
+  const have = wordsOf(productName);
+  return want.length > 0 && want.every((w) => have.includes(w));
+}
+const hasIngredient = (ingredient) => foods.some((f) => ingredientMatches(f.name, ingredient));
+const hasUrgentIngredient = (ingredient) => foods.some((f) => ingredientMatches(f.name, ingredient) && isUrgent(f));
+const ingredientLabel = (r, ingredient) => (r.own ? ingredient : capitalize(keywordLabel(ingredient)));
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // A recipe clashes with the profile if it does not suit the diet or contains a chosen allergen.
@@ -573,7 +645,7 @@ function scoreRecipe(r) {
 }
 
 function rankedRecipes() {
-  return recipes
+  return allRecipes()
     .filter(allowed)
     .map((r) => ({ r, score: scoreRecipe(r) }))
     .sort((a, b) => b.score - a.score || a.r.time - b.r.time)
@@ -581,7 +653,7 @@ function rankedRecipes() {
 }
 
 function missingFor(r) {
-  return r.ingredients.filter((k) => !hasIngredient(k)).map((k) => capitalize(keywordLabel(k))).concat(r.extra.map(extraLabel));
+  return r.ingredients.filter((k) => !hasIngredient(k)).map((k) => ingredientLabel(r, k)).concat(r.extra.map(extraLabel));
 }
 
 function escapeHtml(s) {
@@ -598,6 +670,7 @@ function daysLabel(f) {
 }
 
 const STATE_ICONS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh" };
+const fraction = (x) => ({ 0.25: "¼", 0.5: "½", 0.75: "¾" })[x] || `${Math.round(x * 100)}%`;
 const quantityLabel = (f) => (!f.quantity ? categoryLabel(f.category) : f.quantity === "Not specified" ? t("notSpecified") : f.quantity);
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
@@ -613,10 +686,10 @@ function foodCard(f, withActions = false) {
     : "";
   return `
     <div class="food-card">
-      <div class="food-emoji" aria-hidden="true">${f.emoji || emojiFor(f.name, f.category)}</div>
+      <div class="food-emoji" aria-hidden="true">${escapeHtml(f.emoji || emojiFor(f.name, f.category))}</div>
       <div class="food-info">
         <strong>${name}</strong>
-        <small>${escapeHtml(quantityLabel(f))} · <span class="state">${icon(STATE_ICONS[f.state] || "fresh")}${escapeHtml(stateLabel(f.state))}</span></small>
+        <small>${escapeHtml(quantityLabel(f))} · ${f.left < 1 ? `<span class="left">${t("leftLabel", fraction(f.left))}</span> · ` : ""}<span class="state">${icon(STATE_ICONS[f.state] || "fresh")}${escapeHtml(stateLabel(f.state))}</span></small>
       </div>
       <span class="days ${isUrgent(f) ? "urgent" : ""} ${n < 0 ? "expired" : ""}" title="${t("expiresOn", formatDate(f.expires))}">${daysLabel(f)}</span>
       ${actions}
@@ -630,9 +703,9 @@ function recipeCard(r) {
   return `
     <article class="recipe-card">
       <div class="recipe-heading">
-        <div class="recipe-art" aria-hidden="true">${r.emoji}</div>
+        <div class="recipe-art" aria-hidden="true">${escapeHtml(r.emoji)}</div>
         <div>
-          <h3>${escapeHtml(recipeText(r).name)}</h3>
+          <h3>${escapeHtml(recipeText(r).name)}${r.own ? ` <span class="own-tag">${t("ownTag")}</span>` : ""}</h3>
           <p>${t("recipeMeta", r.time, available, r.ingredients.length)}</p>
         </div>
       </div>
@@ -644,7 +717,7 @@ function recipeCard(r) {
 }
 
 function hiddenNote(el) {
-  const hidden = recipes.filter((r) => !allowed(r)).length;
+  const hidden = allRecipes().filter((r) => !allowed(r)).length;
   el.hidden = hidden === 0;
   el.innerHTML = hidden
     ? `${t("hiddenNote", hidden)} <button class="text-link" data-screen="profile">${t("change")}</button>`
@@ -751,6 +824,7 @@ function renderList() {
 }
 
 function renderAll() {
+  renderInstall();
   renderHeader();
   renderAlerts();
   renderHome();
@@ -759,10 +833,21 @@ function renderAll() {
   renderList();
 }
 
-// Save after every change, then redraw.
-function update() {
+// Save after every change, then redraw. Redrawing replaces the buttons, so focus moves to `focusSelector` if it got lost.
+function update(focusSelector) {
   saveAll();
   renderAll();
+  const lost = !document.activeElement || document.activeElement === document.body;
+  const target = focusSelector && document.querySelector(focusSelector);
+  if (lost && target && target.offsetParent !== null) target.focus();
+}
+
+// After a product leaves the list, focus the same button on the next product (or the previous one).
+function neighbourAction(id, action) {
+  const buttons = [...document.querySelectorAll(`#inventory-list [data-${action}]`)];
+  const i = buttons.findIndex((b) => Number(b.dataset[action]) === id);
+  const next = buttons[i + 1] || buttons[i - 1];
+  return next ? `#inventory-list [data-${action}="${next.dataset[action]}"]` : "#fridge .section-head .btn";
 }
 
 /* ---------- Toast with undo ---------- */
@@ -829,22 +914,22 @@ function dietTags(r) {
 }
 
 function openRecipe(id) {
-  const r = recipes.find((x) => x.id === id);
+  const r = findRecipe(id);
   if (!r) return;
   const have = r.ingredients.filter(hasIngredient);
   const missing = missingFor(r);
   const text = recipeText(r);
   byId("recipe-modal-body").innerHTML = `
     <div class="modal-heading">
-      <div class="big-emoji" aria-hidden="true">${r.emoji}</div>
-      <h2 id="recipe-modal-title">${escapeHtml(text.name)}</h2>
+      <div class="big-emoji" aria-hidden="true">${escapeHtml(r.emoji)}</div>
+      <h2 id="recipe-modal-title" tabindex="-1">${escapeHtml(text.name)}</h2>
       <button type="button" class="modal-close" data-close-modal aria-label="${t("closeRecipe")}">✕</button>
     </div>
     <p class="sub">${t("modalMeta", r.time, have.length, r.ingredients.length)}</p>
     <p class="tags">${dietTags(r)}</p>
-    <p>${escapeHtml(text.description)}</p>
+    ${text.description ? `<p>${escapeHtml(text.description)}</p>` : ""}
     <strong class="detail-label">${t("youHave")}</strong>
-    <div class="pill-list">${have.map((k) => `<span class="pill">✓ ${escapeHtml(capitalize(keywordLabel(k)))}</span>`).join("") || `<span class="sub">${t("noneYet")}</span>`}</div>
+    <div class="pill-list">${have.map((k) => `<span class="pill">✓ ${escapeHtml(ingredientLabel(r, k))}</span>`).join("") || `<span class="sub">${t("noneYet")}</span>`}</div>
     <strong class="detail-label gap">${t("alsoNeed")}</strong>
     <div class="pill-list">${missing.map((i) => `<span class="pill missing">${escapeHtml(i)}</span>`).join("") || `<span class="sub">${t("nothingElse")}</span>`}</div>
     <h3>${t("howTo")}</h3>
@@ -852,8 +937,13 @@ function openRecipe(id) {
     <div class="modal-actions">
       <button type="button" class="btn" data-cook="${r.id}" ${have.length ? "" : "disabled"}>${t("cooked")}</button>
       <button type="button" class="btn outline" data-shop="${r.id}" ${missing.length ? "" : "disabled"}>${t("addMissing")}</button>
-    </div>`;
+    </div>
+    ${r.own ? `<div class="own-actions">
+      <button type="button" class="btn outline" data-edit-recipe="${r.id}">${t("editRecipe")}</button>
+      <button type="button" class="btn outline danger-text" data-delete-recipe="${r.id}">${t("deleteRecipe")}</button>
+    </div>` : ""}`;
   byId("recipe-modal").showModal();
+  byId("recipe-modal-title").focus();
 }
 
 function closeRecipe() {
@@ -881,51 +971,84 @@ function addSaving(amount) {
 }
 
 function removeFood(id) {
+  const next = neighbourAction(id, "remove");
   const taken = takeFood(id);
   if (!taken) return;
-  update();
+  update(next);
   showToast(t("removedToast", taken.food.name), () => {
     restoreFoods([taken]);
-    update();
+    update(`[data-remove="${id}"]`);
   });
 }
 
+// "Used" asks how much: a quarter, half, three quarters or all of what is left.
+let usingId = null;
+
 function useFood(id) {
-  const taken = takeFood(id);
-  if (!taken) return;
-  const value = daysLeft(taken.food) >= 0 ? valueOf(taken.food) : 0;
+  const f = foods.find((x) => x.id === id);
+  if (!f) return;
+  usingId = id;
+  byId("use-title").textContent = t("useTitle", f.name);
+  const parts = [0.25, 0.5, 0.75]
+    .filter((q) => q < f.left - 0.001)
+    .map((q) => `<button type="button" class="btn outline" data-use-amount="${q}">${t("useAmount", fraction(q))}</button>`);
+  const all = f.left < 1 ? t("useAllLeft", fraction(f.left)) : t("useAll");
+  byId("use-options").innerHTML = parts.join("") + `<button type="button" class="btn" data-use-amount="all">${all}</button>`;
+  byId("use-sheet").showModal();
+}
+
+function applyUse(choice) {
+  byId("use-sheet").close();
+  const f = foods.find((x) => x.id === usingId);
+  if (!f) return;
+  const amount = choice === "all" ? f.left : Math.min(Number(choice), f.left);
+  const value = daysLeft(f) >= 0 ? valueOf(f) * amount : 0;
+  const saved = value ? money(value) : "";
   addSaving(value);
-  update();
-  showToast(t("usedToast", taken.food.name, value ? money(value) : ""), () => {
-    restoreFoods([taken]);
+  if (amount >= f.left - 0.001) {
+    const next = neighbourAction(f.id, "used");
+    const taken = takeFood(f.id);
+    update(next);
+    showToast(t("usedToast", f.name, saved), () => {
+      restoreFoods([taken]);
+      addSaving(-value);
+      update(`[data-used="${f.id}"]`);
+    });
+    return;
+  }
+  const before = f.left;
+  f.left = Math.round((f.left - amount) * 100) / 100;
+  update(`[data-used="${f.id}"]`);
+  showToast(t("partUsedToast", f.name, fraction(f.left), saved), () => {
+    f.left = before;
     addSaving(-value);
-    update();
+    update(`[data-used="${f.id}"]`);
   });
 }
 
 // For each ingredient, use up the matching product that expires soonest.
 function cookRecipe(id) {
-  const r = recipes.find((x) => x.id === id);
+  const r = findRecipe(id);
   if (!r) return;
   const removed = [];
   let value = 0;
   r.ingredients.forEach((keyword) => {
-    const candidates = foods.filter((f) => matches(f.name, keyword));
+    const candidates = foods.filter((f) => ingredientMatches(f.name, keyword));
     if (!candidates.length) return;
     const soonest = candidates.reduce((a, b) => (b.expires < a.expires ? b : a));
     const taken = takeFood(soonest.id);
     removed.push(taken);
-    if (daysLeft(taken.food) >= 0) value += valueOf(taken.food);
+    if (daysLeft(taken.food) >= 0) value += valueOf(taken.food) * taken.food.left;
   });
   closeRecipe();
   if (!removed.length) return;
   addSaving(value);
-  update();
+  update(`[data-recipe="${id}"]`);
   const message = t("cookedToast", recipeText(r).name, removed.length, value ? money(value) : "");
   showToast(message, () => {
     restoreFoods(removed);
     addSaving(-value);
-    update();
+    update(`[data-recipe="${id}"]`);
   });
 }
 
@@ -945,7 +1068,7 @@ function addToList(names) {
 }
 
 function addMissingToList(id, button) {
-  const r = recipes.find((x) => x.id === id);
+  const r = findRecipe(id);
   if (!r) return;
   const added = addToList(missingFor(r));
   update();
@@ -957,14 +1080,62 @@ function clearList() {
   if (!list.length) return;
   const old = list;
   list = [];
-  update();
+  update("#list-input");
   showToast(t("listCleared"), () => {
     list = old;
     update();
   });
 }
 
+function productFromName(name) {
+  const category = guessCategory(name) || "Other";
+  const added = today();
+  const { expires } = estimate(name, category, "Unopened", added);
+  return { id: newId(), name, category, emoji: emojiFor(name, category), added, expires, quantity: "", state: "Unopened", overridden: false, left: 1 };
+}
+
 /* ---------- Add and edit form ---------- */
+
+// Inline form errors: the message sits under the field and is linked to it for screen readers.
+function showError(input, message) {
+  const id = `${input.id}-error`;
+  let el = byId(id);
+  if (!el && message) {
+    el = document.createElement("p");
+    el.id = id;
+    el.className = "field-error";
+    input.after(el);
+  }
+  if (el) {
+    el.textContent = message;
+    el.hidden = !message;
+  }
+  const ids = (input.getAttribute("aria-describedby") || "").split(" ").filter((x) => x && x !== id);
+  if (message) {
+    input.setAttribute("aria-invalid", "true");
+    ids.push(id);
+  } else input.removeAttribute("aria-invalid");
+  if (ids.length) input.setAttribute("aria-describedby", ids.join(" "));
+  else input.removeAttribute("aria-describedby");
+  return !message;
+}
+
+// Focus the first field with an error; returns true if there was one.
+function focusFirstError(form) {
+  const field = form.querySelector('[aria-invalid="true"]');
+  if (field) field.focus();
+  return Boolean(field);
+}
+
+let categoryTouched = false;
+
+// Until the user picks a category, guess it from the name.
+function guessFormCategory() {
+  if (categoryTouched) return;
+  const guess = guessCategory(byId("product-name").value);
+  byId("category-hint").hidden = !guess;
+  if (guess) byId("product-category").value = guess;
+}
 
 function formValues() {
   return {
@@ -997,6 +1168,9 @@ function updateEstimate() {
 function resetForm() {
   editingId = null;
   expiryTouched = false;
+  categoryTouched = false;
+  byId("category-hint").hidden = true;
+  byId("add-form").querySelectorAll("[aria-invalid]").forEach((el) => showError(el, ""));
   byId("add-form").reset();
   byId("product-date").value = today();
   renderHeader();
@@ -1019,12 +1193,21 @@ function startEdit(id) {
   byId("product-state").value = f.state;
   byId("product-expiry").value = f.expires;
   expiryTouched = Boolean(f.overridden);
+  categoryTouched = true;
+  byId("category-hint").hidden = true;
   updateEstimate();
   navigate("add");
 }
 
 function saveFood(event) {
   event.preventDefault();
+  const name = byId("product-name");
+  const date = byId("product-date");
+  const expiry = byId("product-expiry");
+  showError(name, name.value.trim() ? "" : t("errName"));
+  showError(date, isDate(date.value) ? "" : t("errDate"));
+  showError(expiry, isDate(expiry.value) ? "" : t("errExpiry"));
+  if (focusFirstError(byId("add-form"))) return;
   updateEstimate();
   const v = formValues();
   const est = estimate(v.name, v.category, v.state, v.added);
@@ -1038,7 +1221,7 @@ function saveFood(event) {
   };
   const index = foods.findIndex((f) => f.id === editingId);
   if (index !== -1) foods[index] = { ...foods[index], ...product };
-  else foods.push({ id: newId(), ...product });
+  else foods.push({ id: newId(), ...product, left: 1 });
   resetForm();
   update();
   navigate("fridge");
@@ -1051,13 +1234,18 @@ function fillProfile() {
   document.querySelectorAll('[name="lang"]').forEach((r) => (r.checked = r.value === lang));
   document.querySelectorAll('[name="diet"]').forEach((r) => (r.checked = r.value === profile.diet));
   document.querySelectorAll('[name="allergy"]').forEach((c) => (c.checked = profile.allergies.includes(c.value)));
+  document.querySelectorAll('[name="theme"]').forEach((r) => (r.checked = r.value === profile.theme));
   byId("reset-confirm").hidden = true;
+  byId("import-confirm").hidden = true;
+  byId("import-error").hidden = true;
 }
 
 function readProfile() {
   profile.name = byId("profile-name").value.trim();
   profile.diet = document.querySelector('[name="diet"]:checked')?.value || "none";
   profile.allergies = [...document.querySelectorAll('[name="allergy"]:checked')].map((c) => c.value);
+  profile.theme = document.querySelector('[name="theme"]:checked')?.value || "auto";
+  applyTheme();
   const chosen = document.querySelector('[name="lang"]:checked')?.value || lang;
   if (chosen !== lang) {
     profile.lang = chosen;
@@ -1069,8 +1257,9 @@ function readProfile() {
 
 function saveName(event) {
   event.preventDefault();
-  const name = byId("name-input").value.trim();
-  if (!name) return;
+  const input = byId("name-input");
+  const name = input.value.trim();
+  if (!showError(input, name ? "" : t("errYourName"))) return input.focus();
   profile.name = name;
   update();
 }
@@ -1084,12 +1273,201 @@ function resetAll() {
   foods = seedFoods();
   list = [];
   stats = freshStats();
-  profile = { ...DEFAULT_PROFILE, allergies: [], lang };
+  userRecipes = [];
+  profile = { ...cleanProfile({}), lang, theme: profile.theme };
   saveAll();
   resetForm();
   navigate("home");
   showToast(t("resetDone"));
 }
+
+// Light or dark: "auto" follows the phone's setting; the status bar colour follows the page.
+function applyTheme() {
+  const root = document.documentElement;
+  if (profile.theme === "light" || profile.theme === "dark") root.dataset.theme = profile.theme;
+  else delete root.dataset.theme;
+  const background = getComputedStyle(document.body).backgroundColor;
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    if (root.dataset.theme) meta.setAttribute("content", background);
+    else meta.setAttribute("content", meta.media.includes("dark") ? "#192D36" : "#EDF2F3");
+  });
+}
+
+/* ---------- Your own recipes ---------- */
+
+let editingRecipeId = null;
+const formLines = (id, split = /\n/) =>
+  byId(id).value.split(split).map((x) => x.trim()).filter(Boolean);
+const checkedValues = (name) => [...document.querySelectorAll(`[name="${name}"]:checked`)].map((c) => c.value);
+
+function openRecipeForm(id = null) {
+  const r = id ? findRecipe(id) : null;
+  editingRecipeId = r && r.own ? r.id : null;
+  const form = byId("recipe-form");
+  form.reset();
+  form.querySelectorAll("[aria-invalid]").forEach((el) => showError(el, ""));
+  byId("recipe-form-title").textContent = t(editingRecipeId ? "editRecipeTitle" : "recipeFormTitle");
+  if (editingRecipeId) {
+    byId("recipe-name").value = r.name;
+    byId("recipe-emoji").value = r.emoji;
+    byId("recipe-time").value = r.time;
+    byId("recipe-ingredients").value = r.ingredients.join("\n");
+    byId("recipe-extras").value = r.extra.join("\n");
+    byId("recipe-steps").value = r.steps.join("\n");
+    form.querySelectorAll('[name="recipe-diet"]').forEach((c) => (c.checked = r.diets.includes(c.value)));
+    form.querySelectorAll('[name="recipe-allergen"]').forEach((c) => (c.checked = r.allergens.includes(c.value)));
+  }
+  if (byId("recipe-modal").open) closeRecipe();
+  byId("recipe-form-sheet").showModal();
+  byId("recipe-name").focus();
+}
+
+function saveRecipe(event) {
+  event.preventDefault();
+  const name = byId("recipe-name");
+  const time = byId("recipe-time");
+  const minutes = Number(time.value);
+  const ingredients = formLines("recipe-ingredients", /[\n,]/);
+  const steps = formLines("recipe-steps");
+  showError(name, name.value.trim() ? "" : t("errRecipeName"));
+  showError(time, Number.isInteger(minutes) && minutes >= 1 && minutes <= 600 ? "" : t("errTime"));
+  showError(byId("recipe-ingredients"), ingredients.length ? "" : t("errIngredients"));
+  showError(byId("recipe-steps"), steps.length ? "" : t("errSteps"));
+  if (focusFirstError(byId("recipe-form"))) return;
+  const [recipe] = cleanRecipes([
+    {
+      id: editingRecipeId ?? newId(),
+      name: name.value.trim(),
+      emoji: byId("recipe-emoji").value,
+      time: minutes,
+      ingredients,
+      extra: formLines("recipe-extras", /[\n,]/),
+      steps,
+      diets: checkedValues("recipe-diet"),
+      allergens: checkedValues("recipe-allergen"),
+    },
+  ]);
+  const index = userRecipes.findIndex((r) => r.id === recipe.id);
+  if (index === -1) userRecipes.push(recipe);
+  else userRecipes[index] = recipe;
+  byId("recipe-form-sheet").close();
+  if (currentScreen !== "recipes") navigate("recipes");
+  update(`[data-recipe="${recipe.id}"]`);
+  showToast(t("recipeSaved", recipe.name));
+}
+
+function deleteRecipe(id) {
+  const index = userRecipes.findIndex((r) => r.id === id);
+  if (index === -1) return;
+  const [removed] = userRecipes.splice(index, 1);
+  closeRecipe();
+  update("#new-recipe");
+  showToast(t("recipeDeleted", removed.name), () => {
+    userRecipes.splice(index, 0, removed);
+    update(`[data-recipe="${removed.id}"]`);
+  });
+}
+
+/* ---------- Backup ---------- */
+
+// A backup is one JSON file. On phones it goes to the share sheet (save to Files, send to yourself); elsewhere it downloads.
+function exportBackup() {
+  const data = { app: "LastBite", version: 2, exported: new Date().toISOString(), foods, profile, list, stats, recipes: userRecipes };
+  const filename = `lastbite-backup-${today()}.json`;
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const file = typeof File === "function" ? new File([blob], filename, { type: "application/json" }) : null;
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file], title: "LastBite" }).then(() => showToast(t("exported")), () => {});
+    return;
+  }
+  const url = URL.createObjectURL(blob);
+  const link = Object.assign(document.createElement("a"), { href: url, download: filename });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(t("exported"));
+}
+
+let pendingImport = null;
+
+async function readBackup(file) {
+  byId("import-confirm").hidden = true;
+  byId("import-error").hidden = true;
+  pendingImport = null;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || data.app !== "LastBite" || !Array.isArray(data.foods)) throw new Error("not a LastBite backup");
+    pendingImport = data;
+    const day = String(data.exported || "").slice(0, 10);
+    byId("import-question").textContent = t("importConfirm", isDate(day) ? formatDate(day) : "?", cleanFoods(data.foods).length, cleanRecipes(data.recipes).length);
+    byId("import-confirm").hidden = false;
+    byId("import-confirm").querySelector("[data-import-confirm]").focus();
+  } catch {
+    byId("import-error").textContent = t("importError");
+    byId("import-error").hidden = false;
+  }
+}
+
+function applySettings() {
+  setLanguage(profile.lang || lang);
+  applyLanguage();
+  applyTheme();
+  fillProfile();
+}
+
+function importBackup() {
+  const data = pendingImport;
+  pendingImport = null;
+  if (!data) return;
+  const before = { foods, profile, list, stats, userRecipes };
+  foods = cleanFoods(data.foods);
+  list = cleanList(data.list);
+  userRecipes = cleanRecipes(data.recipes);
+  profile = cleanProfile(data.profile);
+  if (!profile.lang) profile.lang = lang;
+  stats = data.stats && data.stats.month === thisMonth() && Number.isFinite(data.stats.saved) ? data.stats : freshStats();
+  lastId = Math.max(lastId, ...foods.map((f) => f.id), ...list.map((i) => i.id), ...userRecipes.map((r) => r.id));
+  applySettings();
+  update();
+  showToast(t("restored"), () => {
+    ({ foods, profile, list, stats, userRecipes } = before);
+    applySettings();
+    update();
+  });
+}
+
+/* ---------- Installing the app ---------- */
+
+let installEvent = null;
+const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isAppleMobile = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+function renderInstall() {
+  byId("install-panel").hidden = isStandalone();
+  byId("install-button").hidden = !installEvent;
+  byId("install-help").textContent = installEvent ? "" : t(isAppleMobile() ? "installIos" : "installOther");
+}
+
+async function installApp() {
+  if (!installEvent) return;
+  installEvent.prompt();
+  await installEvent.userChoice.catch(() => null);
+  installEvent = null;
+  renderInstall();
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installEvent = event;
+  renderInstall();
+});
+window.addEventListener("appinstalled", () => {
+  installEvent = null;
+  renderInstall();
+  showToast(t("installed"));
+});
 
 // Swap the text written in index.html for the chosen language.
 function applyLanguage() {
@@ -1123,6 +1501,18 @@ const clickActions = {
   reset: () => (byId("reset-confirm").hidden = false),
   resetCancel: () => (byId("reset-confirm").hidden = true),
   resetConfirm: () => resetAll(),
+  useAmount: (value) => applyUse(value),
+  closeSheet: (value, el) => el.closest("dialog").close(),
+  newRecipe: () => openRecipeForm(),
+  editRecipe: (value) => openRecipeForm(Number(value)),
+  deleteRecipe: (value) => deleteRecipe(Number(value)),
+  export: () => exportBackup(),
+  importConfirm: () => importBackup(),
+  importCancel: () => {
+    pendingImport = null;
+    byId("import-confirm").hidden = true;
+  },
+  install: () => installApp(),
 };
 const toAttribute = (key) => "data-" + key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
 const clickSelector = Object.keys(clickActions).map((k) => `[${toAttribute(k)}]`).join(", ");
@@ -1150,9 +1540,32 @@ byId("food-search").addEventListener("input", renderInventory);
 byId("food-filter").addEventListener("change", renderInventory);
 byId("recipe-filter").addEventListener("change", renderRecipes);
 byId("add-form").addEventListener("submit", saveFood);
-["product-name", "product-category", "product-date", "product-state"].forEach((id) =>
-  byId(id).addEventListener("input", updateEstimate),
+byId("product-name").addEventListener("input", () => {
+  guessFormCategory();
+  updateEstimate();
+});
+byId("product-category").addEventListener("input", () => {
+  categoryTouched = true;
+  byId("category-hint").hidden = true;
+  updateEstimate();
+});
+["product-date", "product-state"].forEach((id) => byId(id).addEventListener("input", updateEstimate));
+// A field's error clears as soon as the user edits it.
+document.addEventListener("input", (event) => {
+  if (event.target.getAttribute && event.target.getAttribute("aria-invalid")) showError(event.target, "");
+});
+// A click on a sheet's backdrop closes it, as for the recipe window.
+document.querySelectorAll("dialog.sheet").forEach((sheet) =>
+  sheet.addEventListener("click", (event) => {
+    if (event.target === sheet) sheet.close();
+  }),
 );
+byId("recipe-form").addEventListener("submit", saveRecipe);
+byId("import-file").addEventListener("change", (event) => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (file) readBackup(file);
+});
 byId("product-expiry").addEventListener("input", () => {
   expiryTouched = true;
   updateEstimate();
@@ -1166,16 +1579,38 @@ byId("list-form").addEventListener("submit", (event) => {
   if (addToList([input.value])) update();
   input.value = "";
 });
+// Ticking an item means you bought it, so it goes into the fridge as an unopened product bought today.
 byId("shopping-list").addEventListener("change", (event) => {
   const item = list.find((i) => i.id === Number(event.target.dataset.toggle));
   if (!item) return;
+  const focus = `[data-toggle="${item.id}"]`;
   item.done = event.target.checked;
-  update();
+  if (!item.done) return update(focus);
+  const product = productFromName(item.name);
+  foods.push(product);
+  update(focus);
+  showToast(t("boughtToast", item.name), () => {
+    foods = foods.filter((f) => f.id !== product.id);
+    item.done = false;
+    update(focus);
+  });
 });
 
 /* ---------- Start ---------- */
 
 saveAll(); // stores the demo data on the first visit
+byId("name-form").noValidate = true;
+byId("name-input").enterKeyHint = "done";
+applyTheme();
 applyLanguage();
 resetForm();
 renderAll();
+
+// Offline support when served over http(s); in a sandboxed preview this is simply skipped.
+try {
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+} catch {
+  /* service workers unavailable */
+}

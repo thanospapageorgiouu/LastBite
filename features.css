@@ -1,1 +1,64 @@
 /* Styles for the V2.1 features (backup, recipes, partial use, install). Codex folds these into styles.css. */
+
+/* Bottom sheets: "How much did you use?" and the recipe form */
+.sheet {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  margin: auto 0 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--porcelain);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.sheet::backdrop { background: rgba(25, 45, 54, .45); }
+.sheet-body {
+  display: grid;
+  gap: .75rem;
+  padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+.sheet-body h2 { font-size: 1.25rem; }
+.use-options { display: grid; gap: .5rem; }
+.use-options .btn, .sheet-body > .btn { min-height: 48px; width: 100%; }
+.sheet textarea {
+  width: 100%;
+  min-height: 5rem;
+  padding: .625rem .75rem;
+  border: 1px solid var(--slate);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  background: var(--porcelain);
+  resize: vertical;
+}
+@media (min-width: 761px) {
+  .sheet { max-width: 34rem; margin: auto; border-radius: 12px; }
+}
+
+/* Helper text and inline errors */
+.hint { margin-top: .25rem; color: var(--slate); font-size: var(--meta, .8125rem); }
+.field-error { margin-top: .25rem; color: var(--plum); font-size: var(--label, .875rem); font-weight: 600; }
+[aria-invalid="true"] { border-color: var(--plum) !important; box-shadow: 0 0 0 1px var(--plum); }
+
+/* Amount left, own recipes, backup, install */
+.food-info .left { font-weight: 600; color: var(--ink); }
+.own-tag {
+  display: inline-block;
+  margin-inline-start: .375rem;
+  padding: 0 .375rem;
+  border: 1px solid var(--cobalt);
+  border-radius: 4px;
+  color: var(--cobalt);
+  font-size: .75rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.own-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.danger-text { color: var(--plum); border-color: var(--plum); }
+.backup-panel, .install-panel { margin-top: 1.5rem; }
+.backup-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.file-button { position: relative; cursor: pointer; }
+.file-button:focus-within { outline: 2px solid var(--cobalt); outline-offset: 2px; }

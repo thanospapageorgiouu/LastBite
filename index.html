@@ -149,6 +149,7 @@
           <h2 data-i18n="recipesTitle">Recipes for your ingredients</h2>
           <div class="sub" data-i18n="recipesSub">Ranked to help you use priority ingredients first.</div>
         </div>
+        <button class="btn" id="new-recipe" data-new-recipe data-i18n="newRecipe">＋ New recipe</button>
       </div>
 
       <div class="toolbar">
@@ -179,7 +180,7 @@
       <form class="toolbar" id="list-form">
         <div class="field">
           <label for="list-input" data-i18n="listLabel">Add an item to your list</label>
-          <input class="search" id="list-input" placeholder="Add an item…" data-i18n-ph="listPlaceholder" maxlength="60" />
+          <input class="search" id="list-input" placeholder="Add an item…" data-i18n-ph="listPlaceholder" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" />
         </div>
         <button type="submit" class="btn" data-i18n="add">Add</button>
       </form>
@@ -197,11 +198,11 @@
       </div>
 
       <div class="form-panel">
-        <form id="add-form">
+        <form id="add-form" novalidate>
           <div class="form-grid">
             <div class="field">
               <label for="product-name" data-i18n="productName">Product name</label>
-              <input id="product-name" placeholder="e.g. Greek yogurt" data-i18n-ph="productPlaceholder" maxlength="60" autocomplete="off" required />
+              <input id="product-name" placeholder="e.g. Greek yogurt" data-i18n-ph="productPlaceholder" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" required />
             </div>
             <div class="field">
               <label for="product-category" data-i18n="category">Category</label>
@@ -213,10 +214,11 @@
                 <option value="Pantry" data-i18n="catPantry">Pantry</option>
                 <option value="Other" data-i18n="catOther">Other</option>
               </select>
+              <p class="hint" id="category-hint" data-i18n="categoryGuessed" hidden>Category guessed from the name</p>
             </div>
             <div class="field">
               <label for="product-quantity" data-i18n="quantity">Quantity</label>
-              <input id="product-quantity" placeholder="e.g. 500 g" data-i18n-ph="quantityPlaceholder" maxlength="30" />
+              <input id="product-quantity" placeholder="e.g. 500 g" data-i18n-ph="quantityPlaceholder" maxlength="30" autocomplete="off" enterkeyhint="next" />
             </div>
             <div class="field">
               <label for="product-state" data-i18n="storageState">Storage state</label>
@@ -268,6 +270,12 @@
             <label><input type="radio" name="lang" value="el" /> <span class="choice-icon lang-code" aria-hidden="true">ΕΛ</span> <span lang="el">Ελληνικά</span></label>
           </fieldset>
           <fieldset class="field choices">
+            <legend data-i18n="appearance">Appearance</legend>
+            <label><input type="radio" name="theme" value="auto" /> <span class="choice-icon" aria-hidden="true">🌓</span> <span data-i18n="themeAuto">Automatic</span></label>
+            <label><input type="radio" name="theme" value="light" /> <span class="choice-icon" aria-hidden="true">☀️</span> <span data-i18n="themeLight">Light</span></label>
+            <label><input type="radio" name="theme" value="dark" /> <span class="choice-icon" aria-hidden="true">🌙</span> <span data-i18n="themeDark">Dark</span></label>
+          </fieldset>
+          <fieldset class="field choices">
             <legend data-i18n="diet">Diet</legend>
             <label><input type="radio" name="diet" value="none" /> <span class="choice-icon" aria-hidden="true">🍴</span> <span data-i18n="dietNone">No restrictions</span></label>
             <label><input type="radio" name="diet" value="vegetarian" /> <span class="choice-icon" aria-hidden="true">🥦</span> <span data-i18n="dietVegetarian">Vegetarian</span></label>
@@ -285,9 +293,31 @@
         </form>
       </div>
 
+      <div class="form-panel install-panel" id="install-panel" hidden>
+        <h3 data-i18n="installTitle">Install the app</h3>
+        <p class="sub" data-i18n="installText">Add LastBite to your home screen. It opens like an app and works offline.</p>
+        <button type="button" class="btn" id="install-button" data-install data-i18n="installButton" hidden>Install LastBite</button>
+        <p class="hint" id="install-help"></p>
+      </div>
+
+      <div class="form-panel backup-panel">
+        <h3 data-i18n="backupTitle">Backup</h3>
+        <p class="sub" data-i18n="backupText">Save your products, list, recipes and settings as a file, then open it on another phone or computer.</p>
+        <div class="backup-actions">
+          <button type="button" class="btn outline" data-export data-i18n="exportBackup">Export backup</button>
+          <label class="btn outline file-button"><input type="file" id="import-file" accept="application/json,.json" class="sr-only" /><span data-i18n="importBackup">Import backup</span></label>
+        </div>
+        <p class="field-error" id="import-error" role="alert" hidden></p>
+        <div class="confirm" id="import-confirm" hidden>
+          <p id="import-question"></p>
+          <button type="button" class="btn danger" data-import-confirm data-i18n="importYes">Yes, replace my data</button>
+          <button type="button" class="btn outline" data-import-cancel data-i18n="cancel">Cancel</button>
+        </div>
+      </div>
+
       <div class="form-panel danger-zone">
         <h3 data-i18n="resetTitle">Reset all data</h3>
-        <p class="sub" data-i18n="resetSub">Deletes your products, shopping list, profile and savings, then brings back the demo products.</p>
+        <p class="sub" data-i18n="resetSub">Deletes your products, shopping list, recipes, profile and savings, then brings back the demo products.</p>
         <button type="button" class="btn outline" data-reset data-i18n="resetButton">Reset all data</button>
         <div class="confirm" id="reset-confirm" hidden>
           <p data-i18n="resetQuestion">Are you sure? This cannot be undone.</p>
@@ -309,6 +339,70 @@
 
 <dialog class="modal" id="recipe-modal" aria-labelledby="recipe-modal-title">
   <div class="modal-body" id="recipe-modal-body"></div>
+</dialog>
+
+<dialog class="sheet" id="use-sheet" aria-labelledby="use-title">
+  <div class="sheet-body">
+    <h2 id="use-title"></h2>
+    <p class="sub" data-i18n="useHint">Food used before it expires counts towards Waste avoided.</p>
+    <div class="use-options" id="use-options"></div>
+    <button type="button" class="btn outline" data-close-sheet data-i18n="cancel">Cancel</button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="recipe-form-sheet" aria-labelledby="recipe-form-title">
+  <form class="sheet-body" id="recipe-form" novalidate>
+    <h2 id="recipe-form-title" data-i18n="recipeFormTitle">New recipe</h2>
+    <div class="field">
+      <label for="recipe-name" data-i18n="recipeName">Recipe name</label>
+      <input id="recipe-name" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" placeholder="e.g. Lentil soup" data-i18n-ph="recipeNamePh" />
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="recipe-emoji" data-i18n="recipeEmoji">Icon</label>
+        <select id="recipe-emoji">
+          <option>🍲</option><option>🥗</option><option>🍝</option><option>🍳</option><option>🥘</option><option>🍛</option>
+          <option>🥪</option><option>🌯</option><option>🍜</option><option>🥣</option><option>🍰</option><option>🍽️</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="recipe-time" data-i18n="recipeTime">Time in minutes</label>
+        <input id="recipe-time" type="number" inputmode="numeric" min="1" max="600" step="1" value="20" enterkeyhint="next" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="recipe-ingredients" data-i18n="recipeIngredients">Main ingredients</label>
+      <p class="hint" id="recipe-ingredients-help" data-i18n="recipeIngredientsHelp">One per line. They are matched with your fridge, for example chicken or tomato.</p>
+      <textarea id="recipe-ingredients" rows="4" aria-describedby="recipe-ingredients-help" autocapitalize="none"></textarea>
+    </div>
+    <div class="field">
+      <label for="recipe-extras" data-i18n="recipeExtras">Also needed (optional)</label>
+      <p class="hint" id="recipe-extras-help" data-i18n="recipeExtrasHelp">One per line, for example olive oil.</p>
+      <textarea id="recipe-extras" rows="2" aria-describedby="recipe-extras-help" autocapitalize="sentences"></textarea>
+    </div>
+    <div class="field">
+      <label for="recipe-steps" data-i18n="recipeSteps">Steps</label>
+      <p class="hint" id="recipe-steps-help" data-i18n="recipeStepsHelp">One step per line.</p>
+      <textarea id="recipe-steps" rows="5" aria-describedby="recipe-steps-help" autocapitalize="sentences"></textarea>
+    </div>
+    <fieldset class="field choices">
+      <legend data-i18n="recipeSuits">Suits</legend>
+      <label><input type="checkbox" name="recipe-diet" value="vegetarian" /> <span class="choice-icon" aria-hidden="true">🥦</span> <span data-i18n="dietVegetarian">Vegetarian</span></label>
+      <label><input type="checkbox" name="recipe-diet" value="vegan" /> <span class="choice-icon" aria-hidden="true">🌱</span> <span data-i18n="dietVegan">Vegan</span></label>
+    </fieldset>
+    <fieldset class="field choices">
+      <legend data-i18n="recipeContains">Contains</legend>
+      <label><input type="checkbox" name="recipe-allergen" value="dairy" /> <span class="choice-icon" aria-hidden="true">🥛</span> <span data-i18n="allergyDairy">Dairy</span></label>
+      <label><input type="checkbox" name="recipe-allergen" value="eggs" /> <span class="choice-icon" aria-hidden="true">🥚</span> <span data-i18n="allergyEggs">Eggs</span></label>
+      <label><input type="checkbox" name="recipe-allergen" value="gluten" /> <span class="choice-icon" aria-hidden="true">🌾</span> <span data-i18n="allergyGluten">Gluten</span></label>
+      <label><input type="checkbox" name="recipe-allergen" value="nuts" /> <span class="choice-icon" aria-hidden="true">🥜</span> <span data-i18n="allergyNuts">Nuts</span></label>
+      <label><input type="checkbox" name="recipe-allergen" value="fish" /> <span class="choice-icon" aria-hidden="true">🐟</span> <span data-i18n="allergyFish">Fish</span></label>
+    </fieldset>
+    <div class="form-actions">
+      <button type="button" class="btn outline" data-close-sheet data-i18n="cancel">Cancel</button>
+      <button type="submit" class="btn" data-i18n="saveRecipe">Save recipe</button>
+    </div>
+  </form>
 </dialog>
 
 <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
