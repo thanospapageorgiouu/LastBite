@@ -1,27 +1,75 @@
-// LastBite: mockup logic
-// Demo data only. The mockup does not run a real ML model or food-safety assessment.
+// LastBite: track what is in your fridge and use it before it goes off.
+// Everything runs in the browser. Data is kept in localStorage; there is no server.
 
-/* ---------- Data ---------- */
+/* ---------- Reference data ---------- */
 
-let foods = [
-  { id: 1, name: "Chicken breast", emoji: "🍗", category: "Meat & fish", days: 1, quantity: "400 g", state: "Opened" },
-  { id: 2, name: "Mushrooms", emoji: "🍄", category: "Vegetables", days: 2, quantity: "250 g", state: "Fresh" },
-  { id: 3, name: "Spinach", emoji: "🥬", category: "Vegetables", days: 2, quantity: "1 bag", state: "Opened" },
-  { id: 4, name: "Milk", emoji: "🥛", category: "Dairy", days: 3, quantity: "1 litre", state: "Opened" },
-  { id: 5, name: "Feta cheese", emoji: "🧀", category: "Dairy", days: 7, quantity: "200 g", state: "Unopened" },
-  { id: 6, name: "Tomatoes", emoji: "🍅", category: "Vegetables", days: 5, quantity: "4 pieces", state: "Fresh" },
-  { id: 7, name: "Eggs", emoji: "🥚", category: "Dairy", days: 12, quantity: "6 pieces", state: "Unopened" },
-  { id: 8, name: "Rice", emoji: "🍚", category: "Pantry", days: 90, quantity: "500 g", state: "Unopened" },
+const STATES = ["Unopened", "Opened", "Fresh produce"];
+const STATE_WORDS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh" };
+
+// Days of shelf life for [Unopened, Opened, Fresh produce]. The values are deliberately cautious.
+// Rows are checked top to bottom and the first match wins, so "Feta cheese" matches feta, not cheese.
+const SHELF_LIFE = [
+  { keys: ["chicken", "mince", "fish", "salmon"], days: [2, 1, 2] },
+  { keys: ["beef", "pork"], days: [4, 3, 3] },
+  { keys: ["ham"], days: [14, 4, 4] },
+  { keys: ["milk"], days: [7, 3, 3] },
+  { keys: ["yogurt"], days: [14, 5, 5] },
+  { keys: ["feta"], days: [30, 7, 7] },
+  { keys: ["cheese"], days: [60, 21, 21] },
+  { keys: ["egg"], days: [21, 21, 21] },
+  { keys: ["butter"], days: [60, 30, 30] },
+  { keys: ["spinach", "lettuce", "salad"], days: [5, 3, 5] },
+  { keys: ["mushroom"], days: [5, 3, 5] },
+  { keys: ["tomato", "pepper", "cucumber", "zucchini"], days: [7, 2, 7] },
+  { keys: ["carrot", "lemon"], days: [21, 5, 21] },
+  { keys: ["potato", "onion"], days: [30, 5, 30] },
+  { keys: ["berry", "strawberry"], days: [3, 2, 3] },
+  { keys: ["banana"], days: [5, 1, 5] },
+  { keys: ["apple"], days: [30, 2, 30] },
+  { keys: ["bread"], days: [5, 4, 4] },
+  { keys: ["rice", "pasta"], days: [365, 180, 180] },
 ];
 
+// Fallback shelf life when no keyword matches, and what using one item before it expires is worth.
+const CATEGORIES = {
+  Vegetables: { emoji: "🥬", days: [7, 3, 5], value: 1.5 },
+  Fruit: { emoji: "🍎", days: [7, 2, 5], value: 1.5 },
+  Dairy: { emoji: "🥛", days: [10, 4, 4], value: 2 },
+  "Meat & fish": { emoji: "🍗", days: [2, 2, 2], value: 4 },
+  Pantry: { emoji: "🍚", days: [180, 60, 30], value: 1 },
+  Other: { emoji: "🥫", days: [7, 3, 5], value: 2 },
+};
+
+const KEYWORD_EMOJI = {
+  chicken: "🍗", mince: "🥩", fish: "🐟", salmon: "🐟", beef: "🥩", pork: "🥩", ham: "🥓",
+  milk: "🥛", yogurt: "🥣", feta: "🧀", cheese: "🧀", egg: "🥚", butter: "🧈",
+  spinach: "🥬", lettuce: "🥬", salad: "🥗", mushroom: "🍄", tomato: "🍅", pepper: "🫑",
+  cucumber: "🥒", zucchini: "🥒", carrot: "🥕", lemon: "🍋", potato: "🥔", onion: "🧅",
+  berry: "🫐", strawberry: "🍓", banana: "🍌", apple: "🍎", bread: "🍞", rice: "🍚", pasta: "🍝",
+};
+
+const DEMO_FOODS = [
+  ["Chicken breast", "🍗", "Meat & fish", 1, "400 g", "Opened"],
+  ["Mushrooms", "🍄", "Vegetables", 2, "250 g", "Fresh produce"],
+  ["Spinach", "🥬", "Vegetables", 2, "1 bag", "Opened"],
+  ["Milk", "🥛", "Dairy", 3, "1 litre", "Opened"],
+  ["Feta cheese", "🧀", "Dairy", 7, "200 g", "Unopened"],
+  ["Tomatoes", "🍅", "Vegetables", 5, "4 pieces", "Fresh produce"],
+  ["Eggs", "🥚", "Dairy", 12, "6 pieces", "Unopened"],
+  ["Rice", "🍚", "Pantry", 90, "500 g", "Unopened"],
+];
+
+// `ingredients` are keywords matched against product names. `diets` lists the diets a recipe suits.
 const recipes = [
   {
     id: 1,
     name: "Creamy chicken & mushroom pasta",
     emoji: "🍝",
     time: 25,
-    ingredients: ["Chicken breast", "Mushrooms", "Milk"],
+    ingredients: ["chicken", "mushroom", "milk"],
     extra: ["Pasta", "Garlic"],
+    diets: [],
+    allergens: ["dairy", "gluten"],
     description: "A comforting one-pan style pasta that uses two ingredients from your priority list.",
     steps: [
       "Cook pasta according to its package instructions.",
@@ -35,8 +83,10 @@ const recipes = [
     name: "Spinach and feta omelette",
     emoji: "🍳",
     time: 15,
-    ingredients: ["Spinach", "Feta cheese", "Eggs"],
+    ingredients: ["spinach", "feta", "egg"],
     extra: ["Olive oil"],
+    diets: ["vegetarian"],
+    allergens: ["dairy", "eggs"],
     description: "A quick meal that gives your spinach a delicious second life.",
     steps: [
       "Wash and prepare the spinach.",
@@ -50,8 +100,10 @@ const recipes = [
     name: "Chicken rice bowl",
     emoji: "🥗",
     time: 30,
-    ingredients: ["Chicken breast", "Rice", "Tomatoes"],
+    ingredients: ["chicken", "rice", "tomato"],
     extra: ["Lemon", "Herbs"],
+    diets: [],
+    allergens: [],
     description: "A balanced bowl using the chicken that should be used first.",
     steps: [
       "Cook rice according to the package.",
@@ -65,8 +117,10 @@ const recipes = [
     name: "Mushroom & spinach toast",
     emoji: "🥪",
     time: 12,
-    ingredients: ["Mushrooms", "Spinach", "Feta cheese"],
+    ingredients: ["mushroom", "spinach", "feta"],
     extra: ["Bread"],
+    diets: ["vegetarian"],
+    allergens: ["dairy", "gluten"],
     description: "A fast lunch with ingredients already waiting in your fridge.",
     steps: [
       "Slice and sauté mushrooms.",
@@ -80,30 +134,412 @@ const recipes = [
     name: "Tomato and feta salad",
     emoji: "🥗",
     time: 10,
-    ingredients: ["Tomatoes", "Feta cheese"],
+    ingredients: ["tomato", "feta"],
     extra: ["Olive oil", "Oregano"],
+    diets: ["vegetarian"],
+    allergens: ["dairy"],
     description: "A simple fresh option for a busy day.",
     steps: ["Chop tomatoes and feta.", "Combine in a bowl.", "Add olive oil and oregano."],
+  },
+  {
+    id: 6,
+    name: "Strapatsada",
+    emoji: "🍳",
+    time: 15,
+    ingredients: ["egg", "tomato", "feta"],
+    extra: ["Olive oil", "Oregano"],
+    diets: ["vegetarian"],
+    allergens: ["dairy", "eggs"],
+    description: "Greek scrambled eggs cooked in grated tomato. Ready in one pan.",
+    steps: [
+      "Grate the tomatoes and cook them in olive oil until most of the liquid is gone.",
+      "Pour in the beaten eggs and stir gently over low heat.",
+      "Crumble in the feta just before the eggs set.",
+      "Finish with oregano and black pepper.",
+    ],
+  },
+  {
+    id: 7,
+    name: "Greek salad",
+    emoji: "🥗",
+    time: 10,
+    ingredients: ["tomato", "cucumber", "feta", "onion", "pepper"],
+    extra: ["Olives", "Olive oil", "Oregano"],
+    diets: ["vegetarian"],
+    allergens: ["dairy"],
+    description: "The classic horiatiki. A good way to use tomatoes and cucumber before they go soft.",
+    steps: [
+      "Cut the tomatoes and cucumber into chunks.",
+      "Slice the onion and pepper thinly.",
+      "Add the olives and put the feta on top in one piece.",
+      "Dress with olive oil and oregano.",
+    ],
+  },
+  {
+    id: 8,
+    name: "Spanakorizo",
+    emoji: "🍚",
+    time: 35,
+    ingredients: ["spinach", "rice", "onion"],
+    extra: ["Lemon", "Dill", "Olive oil"],
+    diets: ["vegetarian", "vegan"],
+    allergens: [],
+    description: "Spinach rice with lemon and dill. It takes a whole bag of spinach.",
+    steps: [
+      "Soften the chopped onion in olive oil.",
+      "Add the spinach and stir until it wilts.",
+      "Stir in the rice and twice its volume of hot water, then simmer for about 20 minutes.",
+      "Finish with dill and plenty of lemon juice.",
+    ],
+  },
+  {
+    id: 9,
+    name: "Chicken souvlaki wrap",
+    emoji: "🌯",
+    time: 30,
+    ingredients: ["chicken", "yogurt", "tomato", "onion"],
+    extra: ["Pita bread", "Garlic", "Oregano"],
+    diets: [],
+    allergens: ["dairy", "gluten"],
+    description: "Marinated chicken in warm pita with a quick garlic yogurt sauce.",
+    steps: [
+      "Cut the chicken into cubes and toss with oregano, salt and a spoon of yogurt.",
+      "Cook in a hot pan until cooked through.",
+      "Mix the rest of the yogurt with grated garlic.",
+      "Fill warm pitas with chicken, sauce, tomato and onion.",
+    ],
+  },
+  {
+    id: 10,
+    name: "Tzatziki with pita",
+    emoji: "🥒",
+    time: 10,
+    ingredients: ["yogurt", "cucumber"],
+    extra: ["Garlic", "Olive oil", "Pita bread"],
+    diets: ["vegetarian"],
+    allergens: ["dairy", "gluten"],
+    description: "A thick yogurt dip that turns half a cucumber into a snack.",
+    steps: [
+      "Grate the cucumber and squeeze out the water.",
+      "Mix it with the yogurt, grated garlic and a little olive oil.",
+      "Season with salt and serve with warm pita.",
+    ],
+  },
+  {
+    id: 11,
+    name: "Zucchini and feta fritters",
+    emoji: "🧆",
+    time: 30,
+    ingredients: ["zucchini", "feta", "egg"],
+    extra: ["Flour", "Dill", "Spring onion"],
+    diets: ["vegetarian"],
+    allergens: ["dairy", "eggs", "gluten"],
+    description: "Crisp kolokithokeftedes. Good for zucchini that is starting to soften.",
+    steps: [
+      "Grate the zucchini, salt it and squeeze out the water after 10 minutes.",
+      "Mix with crumbled feta, egg, dill, spring onion and enough flour to bind.",
+      "Fry spoonfuls in a little oil until golden on both sides.",
+    ],
+  },
+  {
+    id: 12,
+    name: "Vegetable fried rice",
+    emoji: "🥘",
+    time: 20,
+    ingredients: ["rice", "egg", "pepper", "carrot"],
+    extra: ["Soy sauce", "Spring onion"],
+    diets: ["vegetarian"],
+    allergens: ["eggs", "gluten"],
+    description: "Best made with leftover cooked rice, so it is a good use for yesterday's batch.",
+    steps: [
+      "Dice the carrot and pepper and stir-fry them in a hot pan.",
+      "Push them aside, scramble the eggs, then mix everything together.",
+      "Add the cold cooked rice and soy sauce and fry until hot.",
+      "Top with spring onion.",
+    ],
+  },
+  {
+    id: 13,
+    name: "Pasta with fresh tomato sauce",
+    emoji: "🍝",
+    time: 25,
+    ingredients: ["tomato", "onion"],
+    extra: ["Pasta", "Garlic", "Olive oil", "Basil"],
+    diets: ["vegetarian", "vegan"],
+    allergens: ["gluten"],
+    description: "Soft tomatoes make the best sauce, so this is the place for them.",
+    steps: [
+      "Soften the chopped onion and garlic in olive oil.",
+      "Add the chopped tomatoes and simmer for 15 minutes.",
+      "Cook the pasta and toss it with the sauce.",
+      "Finish with basil.",
+    ],
+  },
+  {
+    id: 14,
+    name: "Banana pancakes",
+    emoji: "🥞",
+    time: 15,
+    ingredients: ["banana", "egg", "milk"],
+    extra: ["Flour", "Cinnamon"],
+    diets: ["vegetarian"],
+    allergens: ["dairy", "eggs", "gluten"],
+    description: "Brown bananas are sweeter, so they work better here than fresh ones.",
+    steps: [
+      "Mash the banana and whisk in the egg and milk.",
+      "Stir in the flour and a pinch of cinnamon.",
+      "Cook small pancakes in a lightly oiled pan, about a minute per side.",
+    ],
+  },
+  {
+    id: 15,
+    name: "Yogurt bowl with fruit",
+    emoji: "🥣",
+    time: 5,
+    ingredients: ["yogurt", "banana", "berry"],
+    extra: ["Honey", "Walnuts"],
+    diets: ["vegetarian"],
+    allergens: ["dairy", "nuts"],
+    description: "Breakfast in five minutes, and berries rarely last longer than a few days anyway.",
+    steps: [
+      "Spoon the yogurt into a bowl.",
+      "Top with sliced banana and the berries.",
+      "Add honey and chopped walnuts.",
+    ],
+  },
+  {
+    id: 16,
+    name: "Ham and cheese toastie",
+    emoji: "🥪",
+    time: 10,
+    ingredients: ["ham", "cheese", "bread"],
+    extra: ["Mustard"],
+    diets: [],
+    allergens: ["dairy", "gluten"],
+    description: "A quick lunch that also uses up bread that is getting dry.",
+    steps: [
+      "Spread a little mustard on two slices of bread.",
+      "Fill with ham and cheese.",
+      "Toast in a pan or sandwich press until the cheese melts.",
+    ],
+  },
+  {
+    id: 17,
+    name: "Baked potatoes with yogurt",
+    emoji: "🥔",
+    time: 60,
+    ingredients: ["potato", "yogurt"],
+    extra: ["Olive oil", "Chives"],
+    diets: ["vegetarian"],
+    allergens: ["dairy"],
+    description: "Mostly oven time. A cool yogurt topping instead of sour cream.",
+    steps: [
+      "Prick the potatoes, rub them with olive oil and salt.",
+      "Bake at 200 °C for about 50 minutes, until soft inside.",
+      "Split them open and top with yogurt and chopped chives.",
+    ],
+  },
+  {
+    id: 18,
+    name: "Salmon with lemon rice",
+    emoji: "🐟",
+    time: 30,
+    ingredients: ["salmon", "lemon", "rice"],
+    extra: ["Dill", "Olive oil"],
+    diets: [],
+    allergens: ["fish"],
+    description: "Fresh salmon only keeps a day or two, so cook it first.",
+    steps: [
+      "Cook the rice and stir in lemon zest and juice.",
+      "Season the salmon and cook it skin side down for about 4 minutes, then turn it.",
+      "Serve on the rice with dill and a squeeze of lemon.",
+    ],
   },
 ];
 
 const screenTitles = {
-  home: ["Good morning, Alex 👋", "Here's what needs your attention today."],
   fridge: ["My fridge", "Manage your ingredients and their estimated freshness."],
   recipes: ["Smart recipes", "Find something delicious using what you already have."],
+  list: ["Shopping list", "What you still need to buy."],
   add: ["Add a product", "Keep your fridge up to date."],
+  profile: ["Your profile", "Your name, diet and allergies."],
 };
 
-const categoryEmoji = { Vegetables: "🥬", Fruit: "🍎", Dairy: "🥛", "Meat & fish": "🍗", Pantry: "🍚", Other: "🥫" };
+/* ---------- Dates (always local, never UTC) ---------- */
 
-/* ---------- Helpers ---------- */
+function isoDate(date) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+function parseDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+const today = () => isoDate(new Date());
+const thisMonth = () => today().slice(0, 7);
+function addDays(iso, n) {
+  const date = parseDate(iso);
+  date.setDate(date.getDate() + n);
+  return isoDate(date);
+}
+// Rounding absorbs the hour lost or gained when daylight saving time changes.
+const daysBetween = (from, to) => Math.round((parseDate(to) - parseDate(from)) / 86400000);
+const daysLeft = (f) => daysBetween(today(), f.expires);
+
+const dateFormat = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" });
+const formatDate = (iso) => dateFormat.format(parseDate(iso));
+function relativeDays(n) {
+  if (n === 0) return "today";
+  if (n === 1) return "tomorrow";
+  if (n === -1) return "yesterday";
+  return n > 0 ? `in ${n} days` : `${-n} days ago`;
+}
+
+/* ---------- Saving ---------- */
+
+// Storage can be blocked (private mode, strict settings). The app then keeps working in memory.
+const store = {
+  get(key, fallback) {
+    try {
+      const raw = localStorage.getItem("lastbite." + key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem("lastbite." + key, JSON.stringify(value));
+    } catch {
+      /* not saved, but the app carries on */
+    }
+  },
+};
+
+const DEFAULT_PROFILE = { name: "", skippedName: false, diet: "none", allergies: [] };
+const isDate = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+function seedFoods() {
+  const start = today();
+  return DEMO_FOODS.map(([name, emoji, category, days, quantity, state], i) => ({
+    id: i + 1,
+    name,
+    emoji,
+    category,
+    added: start,
+    expires: addDays(start, days),
+    quantity,
+    state,
+    overridden: true,
+  }));
+}
+
+function loadFoods() {
+  const saved = store.get("foods", null);
+  if (!Array.isArray(saved)) return seedFoods();
+  return saved.filter((f) => f && typeof f.name === "string" && isDate(f.expires) && isDate(f.added));
+}
+
+function freshStats() {
+  return { month: thisMonth(), saved: 0 };
+}
+
+function loadStats() {
+  const saved = store.get("stats", null);
+  return saved && saved.month === thisMonth() && Number.isFinite(saved.saved) ? saved : freshStats();
+}
+
+let foods = loadFoods();
+let profile = { ...DEFAULT_PROFILE, ...store.get("profile", {}) };
+if (!Array.isArray(profile.allergies)) profile.allergies = [];
+let list = (store.get("list", []) || []).filter((item) => item && typeof item.name === "string");
+let stats = loadStats();
+
+function saveAll() {
+  store.set("foods", foods);
+  store.set("profile", profile);
+  store.set("list", list);
+  store.set("stats", stats);
+}
+
+let lastId = Math.max(0, ...foods.map((f) => f.id), ...list.map((i) => i.id));
+function newId() {
+  lastId = Math.max(lastId + 1, Date.now());
+  return lastId;
+}
+
+/* ---------- Matching and estimates ---------- */
 
 const byId = (id) => document.getElementById(id);
-const emojiFor = (category) => categoryEmoji[category] || "🥫";
-const isUrgent = (food) => food.days <= 2;
-const hasIngredient = (name) => foods.some((f) => f.name === name);
-const hasUrgentIngredient = (name) => foods.some((f) => f.name === name && isUrgent(f));
-const today = () => new Date().toISOString().slice(0, 10);
+
+function singular(word) {
+  if (word.length > 4 && word.endsWith("ies")) return word.slice(0, -3) + "y";
+  if (/(oes|ches|shes|sses|xes)$/.test(word)) return word.slice(0, -2);
+  if (word.endsWith("s") && !word.endsWith("ss")) return word.slice(0, -1);
+  return word;
+}
+const wordsOf = (text) => text.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean).map(singular);
+
+// Whole-word match that ignores case and plural endings: "Chicken breast" and "chicken thighs" match "chicken".
+const matches = (productName, keyword) => wordsOf(productName).includes(singular(keyword));
+
+function shelfRow(name) {
+  for (const row of SHELF_LIFE) {
+    const key = row.keys.find((k) => matches(name, k));
+    if (key) return { row, key };
+  }
+  return null;
+}
+
+function estimate(name, category, state, added) {
+  const i = Math.max(0, STATES.indexOf(state));
+  const found = shelfRow(name);
+  const days = found ? found.row.days[i] : CATEGORIES[category].days[i];
+  const basis = found
+    ? `${STATE_WORDS[state]} ${found.key}`
+    : `${STATE_WORDS[state]} ${category.toLowerCase()}, category default`;
+  return { expires: addDays(added, days), days, basis };
+}
+
+function emojiFor(name, category) {
+  const found = shelfRow(name);
+  return (found && KEYWORD_EMOJI[found.key]) || CATEGORIES[category].emoji;
+}
+
+const valueOf = (f) => (CATEGORIES[f.category] || CATEGORIES.Other).value;
+const money = (n) => `€${n.toFixed(2)}`;
+const isUrgent = (f) => daysLeft(f) <= 2;
+const needsAlert = (f) => daysLeft(f) <= 1;
+const hasIngredient = (keyword) => foods.some((f) => matches(f.name, keyword));
+const hasUrgentIngredient = (keyword) => foods.some((f) => matches(f.name, keyword) && isUrgent(f));
+const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+// A recipe clashes with the profile if it does not suit the diet or contains a chosen allergen.
+function allowed(r) {
+  if (profile.diet !== "none" && !r.diets.includes(profile.diet)) return false;
+  return !r.allergens.some((a) => profile.allergies.includes(a));
+}
+
+// Ingredients you have score 2 points, priority ones (2 days or fewer left) score 4.
+function scoreRecipe(r) {
+  return r.ingredients.reduce((sum, keyword) => {
+    if (hasUrgentIngredient(keyword)) return sum + 4;
+    return sum + (hasIngredient(keyword) ? 2 : 0);
+  }, 0);
+}
+
+function rankedRecipes() {
+  return recipes
+    .filter(allowed)
+    .map((r) => ({ r, score: scoreRecipe(r) }))
+    .sort((a, b) => b.score - a.score || a.r.time - b.r.time)
+    .map((x) => x.r);
+}
+
+function missingFor(r) {
+  return r.ingredients.filter((k) => !hasIngredient(k)).map(capitalize).concat(r.extra);
+}
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -111,19 +547,32 @@ function escapeHtml(s) {
 
 /* ---------- Templates ---------- */
 
-function foodCard(f, removable = false) {
-  const removeButton = removable
-    ? `<button data-remove="${f.id}" aria-label="Remove ${escapeHtml(f.name)}">✕</button>`
+function daysLabel(f) {
+  const n = daysLeft(f);
+  if (n < 0) return "Expired";
+  if (n === 0) return "Today";
+  return `${n}d left`;
+}
+
+function foodCard(f, withActions = false) {
+  const name = escapeHtml(f.name);
+  const n = daysLeft(f);
+  const actions = withActions
+    ? `<div class="card-actions">
+        <button type="button" data-edit="${f.id}" aria-label="Edit ${name}" title="Edit">✎</button>
+        <button type="button" data-used="${f.id}" aria-label="Mark ${name} as used" title="Used">✓</button>
+        <button type="button" data-remove="${f.id}" aria-label="Remove ${name}" title="Remove">✕</button>
+      </div>`
     : "";
   return `
     <div class="food-card">
-      <div class="food-emoji">${f.emoji || emojiFor(f.category)}</div>
+      <div class="food-emoji" aria-hidden="true">${f.emoji || emojiFor(f.name, f.category)}</div>
       <div class="food-info">
-        <strong>${escapeHtml(f.name)}</strong>
-        <small>${escapeHtml(f.quantity || f.category)} · ${escapeHtml(f.state || "Fresh")}</small>
+        <strong>${name}</strong>
+        <small>${escapeHtml(f.quantity || f.category)} · ${escapeHtml(f.state)}</small>
       </div>
-      <span class="days ${isUrgent(f) ? "urgent" : ""}">${f.days}d left</span>
-      ${removeButton}
+      <span class="days ${isUrgent(f) ? "urgent" : ""} ${n < 0 ? "expired" : ""}" title="Expires ${formatDate(f.expires)}">${daysLabel(f)}</span>
+      ${actions}
     </div>`;
 }
 
@@ -131,157 +580,513 @@ function recipeCard(r) {
   const available = r.ingredients.filter(hasIngredient).length;
   const urgent = r.ingredients.filter(hasUrgentIngredient).length;
   const match = urgent
-    ? `★ Uses ${urgent} priority ingredient${urgent > 1 ? "s" : ""}`
+    ? `★ Uses ${plural(urgent, "priority ingredient")}`
     : `${Math.round((available / r.ingredients.length) * 100)}% ingredient match`;
   return `
     <article class="recipe-card">
-      <div class="recipe-art">${r.emoji}</div>
+      <div class="recipe-art" aria-hidden="true">${r.emoji}</div>
       <div class="recipe-body">
-        <h4>${r.name}</h4>
+        <h4>${escapeHtml(r.name)}</h4>
         <p>${r.time} min · ${available}/${r.ingredients.length} ingredients available</p>
-        <span class="match">${match}</span>
+        <span class="match ${urgent ? "priority" : ""}">${match}</span>
         <button class="text-link" data-recipe="${r.id}">View recipe →</button>
       </div>
     </article>`;
 }
 
+function hiddenNote(el) {
+  const hidden = recipes.filter((r) => !allowed(r)).length;
+  el.hidden = hidden === 0;
+  el.innerHTML = hidden
+    ? `${plural(hidden, "recipe")} hidden by your preferences. <button class="text-link" data-screen="profile">Change</button>`
+    : "";
+}
+
 /* ---------- Rendering ---------- */
 
+function greeting() {
+  const hour = new Date().getHours();
+  const hello = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  return profile.name ? `${hello}, ${profile.name}` : hello;
+}
+
+function renderHeader() {
+  let title, subtitle;
+  if (currentScreen === "home") [title, subtitle] = [greeting(), "Here's what needs your attention today."];
+  else if (currentScreen === "add" && editingId !== null) [title, subtitle] = ["Edit product", "Change the details and save."];
+  else [title, subtitle] = screenTitles[currentScreen];
+  byId("page-title").textContent = title;
+  byId("page-subtitle").textContent = subtitle;
+  byId("avatar").textContent = profile.name ? profile.name.charAt(0).toUpperCase() : "?";
+}
+
+function renderAlerts() {
+  const alerts = foods.filter(needsAlert).sort((a, b) => daysLeft(a) - daysLeft(b));
+  const banner = byId("alert-banner");
+  banner.hidden = alerts.length === 0;
+  banner.innerHTML = alerts.length
+    ? `<strong>Check these now</strong>
+       <ul>${alerts
+         .map((f) => {
+           const n = daysLeft(f);
+           const when = n < 0 ? "expired" : n === 0 ? "expires today" : "expires tomorrow";
+           return `<li><span>${escapeHtml(f.name)}</span> ${when}</li>`;
+         })
+         .join("")}</ul>
+       <button class="text-link" data-screen="fridge">Open fridge →</button>`
+    : "";
+  document.querySelectorAll("[data-alert-count]").forEach((badge) => {
+    badge.hidden = alerts.length === 0;
+    badge.innerHTML = `${alerts.length}<span class="sr-only"> need attention</span>`;
+  });
+}
+
 function renderHome() {
+  if (stats.month !== thisMonth()) stats = freshStats();
+  byId("name-form").hidden = Boolean(profile.name || profile.skippedName);
   byId("total-count").textContent = foods.length;
   byId("urgent-count").textContent = foods.filter(isUrgent).length;
-  const priority = foods.slice().sort((a, b) => a.days - b.days).slice(0, 4);
+  byId("saved-amount").textContent = money(stats.saved);
+  const priority = foods.slice().sort((a, b) => daysLeft(a) - daysLeft(b)).slice(0, 4);
   byId("priority-list").innerHTML = priority.length
     ? priority.map((f) => foodCard(f)).join("")
     : '<div class="empty">Your fridge is empty. Add your first product.</div>';
-  byId("home-recipes").innerHTML = recipes.slice(0, 3).map(recipeCard).join("");
+  const picked = rankedRecipes().slice(0, 3);
+  byId("home-recipes").innerHTML =
+    picked.map(recipeCard).join("") || '<div class="empty">No recipes match your preferences.</div>';
+  hiddenNote(byId("home-hidden"));
 }
 
 function renderInventory() {
   const query = byId("food-search").value.toLowerCase();
   const filter = byId("food-filter").value;
-  const list = foods
+  const shown = foods
     .filter((f) => f.name.toLowerCase().includes(query))
     .filter((f) => filter === "all" || (filter === "urgent" ? isUrgent(f) : !isUrgent(f)))
-    .sort((a, b) => a.days - b.days);
-  byId("inventory-list").innerHTML = list.length
-    ? list.map((f) => foodCard(f, true)).join("")
+    .sort((a, b) => daysLeft(a) - daysLeft(b));
+  byId("inventory-list").innerHTML = shown.length
+    ? shown.map((f) => foodCard(f, true)).join("")
     : '<div class="empty">No products match. Try another search or add a product.</div>';
-}
-
-// Ingredients you have score 2 points, priority ones (≤ 2 days left) score 4.
-function scoreRecipe(r) {
-  return r.ingredients.reduce((sum, name) => {
-    const f = foods.find((x) => x.name === name);
-    return sum + (f ? (isUrgent(f) ? 4 : 2) : 0);
-  }, 0);
 }
 
 function renderRecipes() {
   const filter = byId("recipe-filter").value;
-  let list = recipes.slice().sort((a, b) => scoreRecipe(b) - scoreRecipe(a));
-  if (filter === "quick") list = list.filter((r) => r.time <= 25);
-  if (filter === "urgent") list = list.filter((r) => r.ingredients.some(hasUrgentIngredient));
+  let shown = rankedRecipes();
+  if (filter === "quick") shown = shown.filter((r) => r.time <= 25);
+  if (filter === "urgent") shown = shown.filter((r) => r.ingredients.some(hasUrgentIngredient));
   byId("recipe-list").innerHTML =
-    list.map(recipeCard).join("") || '<div class="empty">No recipes found for this filter.</div>';
+    shown.map(recipeCard).join("") || '<div class="empty">No recipes found for this filter.</div>';
+  hiddenNote(byId("recipes-hidden"));
 }
 
-function showRecipe(id) {
-  const r = recipes.find((x) => x.id === id);
-  if (!r) return;
-  const have = r.ingredients.filter(hasIngredient);
-  const missing = r.ingredients.filter((i) => !hasIngredient(i)).concat(r.extra);
-  const detail = byId("recipe-detail");
-  detail.innerHTML = `
-    <div class="recipe-detail">
-      <div class="big-emoji">${r.emoji}</div>
-      <h3>${r.name}</h3>
-      <p class="sub">${r.time} minutes · ${have.length} of ${r.ingredients.length} main ingredients available</p>
-      <p>${r.description}</p>
-      <strong class="detail-label">You have</strong>
-      <div>${have.map((i) => `<span class="pill">✓ ${i}</span>`).join("") || "No main ingredients available yet"}</div>
-      <strong class="detail-label gap">You'll also need</strong>
-      <div>${missing.map((i) => `<span class="pill missing">${i}</span>`).join("")}</div>
-      <h4>How to make it</h4>
-      <ol>${r.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
-      <button class="btn outline small" data-close-recipe>Close recipe</button>
-    </div>`;
-  detail.scrollIntoView({ behavior: "smooth", block: "start" });
+function renderList() {
+  byId("shopping-list").innerHTML = list.length
+    ? list
+        .map(
+          (item) => `
+      <li class="list-item ${item.done ? "done" : ""}">
+        <label><input type="checkbox" data-toggle="${item.id}" ${item.done ? "checked" : ""} /> <span>${escapeHtml(item.name)}</span></label>
+      </li>`,
+        )
+        .join("")
+    : '<li class="empty">Your list is empty. Open a recipe and add what you are missing.</li>';
+  byId("clear-list").disabled = list.length === 0;
 }
 
 function renderAll() {
+  renderHeader();
+  renderAlerts();
   renderHome();
   renderInventory();
   renderRecipes();
+  renderList();
+}
+
+// Save after every change, then redraw.
+function update() {
+  saveAll();
+  renderAll();
+}
+
+/* ---------- Toast with undo ---------- */
+
+let toastTimer = null;
+let undoAction = null;
+
+function showToast(message, undo = null) {
+  undoAction = undo;
+  byId("toast-region").innerHTML = `
+    <div class="toast">
+      <span>${escapeHtml(message)}</span>
+      ${undo ? '<span aria-hidden="true">·</span><button type="button" class="toast-action" data-undo>Undo</button>' : ""}
+    </div>`;
+  startToastTimer();
+}
+function startToastTimer() {
+  clearTimeout(toastTimer);
+  if (byId("toast-region").firstElementChild) toastTimer = setTimeout(hideToast, 6000);
+}
+function hideToast() {
+  clearTimeout(toastTimer);
+  undoAction = null;
+  byId("toast-region").innerHTML = "";
+}
+function runUndo() {
+  const undo = undoAction;
+  hideToast();
+  if (undo) undo();
 }
 
 /* ---------- Actions ---------- */
 
+let currentScreen = "home";
+let editingId = null;
+let expiryTouched = false;
+
 function navigate(screen) {
+  currentScreen = screen;
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === screen));
-  document
-    .querySelectorAll(".nav [data-screen], .mobile-nav [data-screen]")
-    .forEach((b) => b.classList.toggle("active", b.dataset.screen === screen));
-  const [title, subtitle] = screenTitles[screen];
-  byId("page-title").textContent = title;
-  byId("page-subtitle").textContent = subtitle;
-  if (screen === "fridge") renderInventory();
-  if (screen === "recipes") renderRecipes();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.querySelectorAll(".nav [data-screen], .mobile-nav [data-screen]").forEach((b) => {
+    const active = b.dataset.screen === screen;
+    b.classList.toggle("active", active);
+    if (active) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+  if (screen === "profile") fillProfile();
+  renderAll();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 }
 
-// Recipe cards also appear on the Overview, but the detail panel lives on the Recipes screen.
 function openRecipe(id) {
-  if (!byId("recipes").classList.contains("active")) navigate("recipes");
-  showRecipe(id);
+  const r = recipes.find((x) => x.id === id);
+  if (!r) return;
+  const have = r.ingredients.filter(hasIngredient);
+  const missing = missingFor(r);
+  byId("recipe-modal-body").innerHTML = `
+    <button type="button" class="modal-close" data-close-modal aria-label="Close recipe">✕</button>
+    <div class="big-emoji" aria-hidden="true">${r.emoji}</div>
+    <h3 id="recipe-modal-title">${escapeHtml(r.name)}</h3>
+    <p class="sub">${r.time} minutes · ${have.length} of ${r.ingredients.length} main ingredients available</p>
+    <p>${escapeHtml(r.description)}</p>
+    <strong class="detail-label">You have</strong>
+    <div>${have.map((k) => `<span class="pill">✓ ${escapeHtml(capitalize(k))}</span>`).join("") || '<span class="sub">No main ingredients available yet</span>'}</div>
+    <strong class="detail-label gap">You'll also need</strong>
+    <div>${missing.map((i) => `<span class="pill missing">${escapeHtml(i)}</span>`).join("") || '<span class="sub">Nothing else</span>'}</div>
+    <h4>How to make it</h4>
+    <ol>${r.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+    <div class="modal-actions">
+      <button type="button" class="btn" data-cook="${r.id}" ${have.length ? "" : "disabled"}>I cooked this</button>
+      <button type="button" class="btn outline" data-shop="${r.id}" ${missing.length ? "" : "disabled"}>Add missing to shopping list</button>
+    </div>`;
+  byId("recipe-modal").showModal();
 }
 
 function closeRecipe() {
-  byId("recipe-detail").innerHTML = "";
+  byId("recipe-modal").close();
+}
+
+function takeFood(id) {
+  const index = foods.findIndex((f) => f.id === id);
+  if (index === -1) return null;
+  const [food] = foods.splice(index, 1);
+  return { food, index };
+}
+
+// Put removed products back in their original positions (in reverse order of removal).
+function restoreFoods(removed) {
+  removed
+    .slice()
+    .reverse()
+    .forEach(({ food, index }) => foods.splice(index, 0, food));
+}
+
+function addSaving(amount) {
+  if (stats.month !== thisMonth()) stats = freshStats();
+  stats.saved = Math.round((stats.saved + amount) * 100) / 100;
 }
 
 function removeFood(id) {
-  foods = foods.filter((f) => f.id !== id);
-  renderAll();
+  const taken = takeFood(id);
+  if (!taken) return;
+  update();
+  showToast(`${taken.food.name} removed`, () => {
+    restoreFoods([taken]);
+    update();
+  });
 }
 
-function addFood(event) {
-  event.preventDefault();
-  const category = byId("product-category").value;
-  foods.push({
-    id: Date.now(),
-    name: byId("product-name").value.trim(),
-    category,
-    emoji: emojiFor(category),
-    days: Number(byId("product-days").value),
-    quantity: byId("product-quantity").value || "Not specified",
-    state: byId("product-state").value,
+function useFood(id) {
+  const taken = takeFood(id);
+  if (!taken) return;
+  const value = daysLeft(taken.food) >= 0 ? valueOf(taken.food) : 0;
+  addSaving(value);
+  update();
+  showToast(`${taken.food.name} used${value ? `, ${money(value)} saved` : ""}`, () => {
+    restoreFoods([taken]);
+    addSaving(-value);
+    update();
   });
-  event.target.reset();
-  byId("product-days").value = 5;
-  byId("product-date").value = today(); // reset() empties the date field, so fill it again
-  renderAll();
+}
+
+// For each ingredient, use up the matching product that expires soonest.
+function cookRecipe(id) {
+  const r = recipes.find((x) => x.id === id);
+  if (!r) return;
+  const removed = [];
+  let value = 0;
+  r.ingredients.forEach((keyword) => {
+    const candidates = foods.filter((f) => matches(f.name, keyword));
+    if (!candidates.length) return;
+    const soonest = candidates.reduce((a, b) => (b.expires < a.expires ? b : a));
+    const taken = takeFood(soonest.id);
+    removed.push(taken);
+    if (daysLeft(taken.food) >= 0) value += valueOf(taken.food);
+  });
+  closeRecipe();
+  if (!removed.length) return;
+  addSaving(value);
+  update();
+  const message = `${r.name} cooked, ${plural(removed.length, "item")} used${value ? `, ${money(value)} saved` : ""}`;
+  showToast(message, () => {
+    restoreFoods(removed);
+    addSaving(-value);
+    update();
+  });
+}
+
+const listKey = (name) => wordsOf(name).join(" ");
+
+function addToList(names) {
+  const existing = new Set(list.map((item) => listKey(item.name)));
+  let added = 0;
+  names.forEach((name) => {
+    const key = listKey(name);
+    if (!key || existing.has(key)) return;
+    existing.add(key);
+    list.push({ id: newId(), name: name.trim(), done: false });
+    added++;
+  });
+  return added;
+}
+
+function addMissingToList(id, button) {
+  const r = recipes.find((x) => x.id === id);
+  if (!r) return;
+  const added = addToList(missingFor(r));
+  update();
+  button.textContent = added ? `✓ Added ${plural(added, "item")} to your list` : "✓ Already on your list";
+  button.disabled = true;
+}
+
+function clearList() {
+  if (!list.length) return;
+  const old = list;
+  list = [];
+  update();
+  showToast("List cleared", () => {
+    list = old;
+    update();
+  });
+}
+
+/* ---------- Add and edit form ---------- */
+
+function formValues() {
+  return {
+    name: byId("product-name").value.trim(),
+    category: byId("product-category").value,
+    added: byId("product-date").value || today(),
+    quantity: byId("product-quantity").value.trim(),
+    state: byId("product-state").value,
+  };
+}
+
+// Recalculate the estimate. Once the user has typed their own expiry date, leave it alone.
+function updateEstimate() {
+  const v = formValues();
+  const est = estimate(v.name, v.category, v.state, v.added);
+  const expiryInput = byId("product-expiry");
+  if (!expiryTouched || !expiryInput.value) {
+    expiryTouched = false;
+    expiryInput.value = est.expires;
+  }
+  const expires = expiryInput.value;
+  const n = daysBetween(today(), expires);
+  const own = expiryTouched && expires !== est.expires;
+  byId("estimate-preview").innerHTML = `
+    ${n < 0 ? "Expired" : "Expires"} <strong>${formatDate(expires)}</strong>, ${relativeDays(n)}
+    <span class="basis">(${own ? `your date; the estimate was ${formatDate(est.expires)}` : `based on: ${escapeHtml(est.basis)}`})</span>
+    ${own ? '<button type="button" class="text-link" data-use-estimate>Use the estimate</button>' : ""}`;
+}
+
+function resetForm() {
+  editingId = null;
+  expiryTouched = false;
+  byId("add-form").reset();
+  byId("product-date").value = today();
+  byId("add-heading").textContent = "Add something to your fridge";
+  byId("add-submit").textContent = "Add to my fridge";
+  updateEstimate();
+}
+
+function startAdd() {
+  if (editingId !== null) resetForm();
+  navigate("add");
+}
+
+function startEdit(id) {
+  const f = foods.find((x) => x.id === id);
+  if (!f) return;
+  editingId = id;
+  byId("product-name").value = f.name;
+  byId("product-category").value = f.category;
+  byId("product-date").value = f.added;
+  byId("product-quantity").value = f.quantity === "Not specified" ? "" : f.quantity;
+  byId("product-state").value = f.state;
+  byId("product-expiry").value = f.expires;
+  expiryTouched = Boolean(f.overridden);
+  byId("add-heading").textContent = "Edit product";
+  byId("add-submit").textContent = "Save changes";
+  updateEstimate();
+  navigate("add");
+}
+
+function saveFood(event) {
+  event.preventDefault();
+  updateEstimate();
+  const v = formValues();
+  const est = estimate(v.name, v.category, v.state, v.added);
+  const expires = byId("product-expiry").value;
+  const product = {
+    ...v,
+    quantity: v.quantity || "Not specified",
+    emoji: emojiFor(v.name, v.category),
+    expires,
+    overridden: expiryTouched && expires !== est.expires,
+  };
+  const index = foods.findIndex((f) => f.id === editingId);
+  if (index !== -1) foods[index] = { ...foods[index], ...product };
+  else foods.push({ id: newId(), ...product });
+  resetForm();
+  update();
   navigate("fridge");
+}
+
+/* ---------- Profile ---------- */
+
+function fillProfile() {
+  byId("profile-name").value = profile.name;
+  document.querySelectorAll('[name="diet"]').forEach((r) => (r.checked = r.value === profile.diet));
+  document.querySelectorAll('[name="allergy"]').forEach((c) => (c.checked = profile.allergies.includes(c.value)));
+  byId("reset-confirm").hidden = true;
+}
+
+function readProfile() {
+  profile.name = byId("profile-name").value.trim();
+  profile.diet = document.querySelector('[name="diet"]:checked')?.value || "none";
+  profile.allergies = [...document.querySelectorAll('[name="allergy"]:checked')].map((c) => c.value);
+  update();
+}
+
+function saveName(event) {
+  event.preventDefault();
+  const name = byId("name-input").value.trim();
+  if (!name) return;
+  profile.name = name;
+  update();
+}
+
+function skipName() {
+  profile.skippedName = true;
+  update();
+}
+
+function resetAll() {
+  foods = seedFoods();
+  list = [];
+  stats = freshStats();
+  profile = { ...DEFAULT_PROFILE, allergies: [] };
+  saveAll();
+  resetForm();
+  navigate("home");
+  showToast("All data was reset to the demo products");
 }
 
 /* ---------- Events ---------- */
 
 // A single click listener handles every button that carries a data-* action.
+const clickActions = {
+  screen: (value) => (value === "add" ? startAdd() : navigate(value)),
+  recipe: (value) => openRecipe(Number(value)),
+  edit: (value) => startEdit(Number(value)),
+  used: (value) => useFood(Number(value)),
+  remove: (value) => removeFood(Number(value)),
+  cook: (value) => cookRecipe(Number(value)),
+  shop: (value, el) => addMissingToList(Number(value), el),
+  closeModal: () => closeRecipe(),
+  undo: () => runUndo(),
+  useEstimate: () => {
+    expiryTouched = false;
+    updateEstimate();
+  },
+  skipName: () => skipName(),
+  clearList: () => clearList(),
+  reset: () => (byId("reset-confirm").hidden = false),
+  resetCancel: () => (byId("reset-confirm").hidden = true),
+  resetConfirm: () => resetAll(),
+};
+const toAttribute = (key) => "data-" + key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+const clickSelector = Object.keys(clickActions).map((k) => `[${toAttribute(k)}]`).join(", ");
+
 document.addEventListener("click", (event) => {
-  const el = event.target.closest("[data-screen], [data-recipe], [data-remove], [data-close-recipe]");
-  if (!el) return;
-  if (el.dataset.screen) navigate(el.dataset.screen);
-  else if (el.dataset.recipe) openRecipe(Number(el.dataset.recipe));
-  else if (el.dataset.remove) removeFood(Number(el.dataset.remove));
-  else if (el.hasAttribute("data-close-recipe")) closeRecipe();
+  const el = event.target.closest(clickSelector);
+  if (!el || el.disabled) return;
+  const key = Object.keys(clickActions).find((k) => k in el.dataset);
+  clickActions[key](el.dataset[key], el);
 });
+
+// A click on the backdrop lands on the <dialog> itself, not on its content.
+byId("recipe-modal").addEventListener("click", (event) => {
+  if (event.target === event.currentTarget) closeRecipe();
+});
+
+// Hovering or focusing the toast pauses its timer, so there is always time to press Undo.
+const toastRegion = byId("toast-region");
+toastRegion.addEventListener("mouseenter", () => clearTimeout(toastTimer));
+toastRegion.addEventListener("mouseleave", startToastTimer);
+toastRegion.addEventListener("focusin", () => clearTimeout(toastTimer));
+toastRegion.addEventListener("focusout", startToastTimer);
 
 byId("food-search").addEventListener("input", renderInventory);
 byId("food-filter").addEventListener("change", renderInventory);
 byId("recipe-filter").addEventListener("change", renderRecipes);
-byId("add-form").addEventListener("submit", addFood);
+byId("add-form").addEventListener("submit", saveFood);
+["product-name", "product-category", "product-date", "product-state"].forEach((id) =>
+  byId(id).addEventListener("input", updateEstimate),
+);
+byId("product-expiry").addEventListener("input", () => {
+  expiryTouched = true;
+  updateEstimate();
+});
+byId("name-form").addEventListener("submit", saveName);
+byId("profile-form").addEventListener("input", readProfile);
+byId("profile-form").addEventListener("submit", (event) => event.preventDefault());
+byId("list-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = byId("list-input");
+  if (addToList([input.value])) update();
+  input.value = "";
+});
+byId("shopping-list").addEventListener("change", (event) => {
+  const item = list.find((i) => i.id === Number(event.target.dataset.toggle));
+  if (!item) return;
+  item.done = event.target.checked;
+  update();
+});
 
 /* ---------- Start ---------- */
 
-byId("product-date").value = today();
+saveAll(); // stores the demo data on the first visit
+resetForm();
 renderAll();

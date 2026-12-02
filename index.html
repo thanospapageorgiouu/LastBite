@@ -4,20 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f5f7ef" />
-  <title>LastBite: smart food management</title>
+  <meta name="description" content="LastBite tracks what is in your fridge and suggests recipes that use food before it goes off." />
+  <title>LastBite: use your food before it goes off</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥬</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
 </head>
 <body>
 <div class="app">
   <aside>
-    <div class="brand"><span class="brand-mark">✳</span> lastbite</div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> lastbite</div>
     <div class="nav-label">Workspace</div>
-    <nav class="nav">
-      <button class="active" data-screen="home"><span>⌂</span> Overview</button>
-      <button data-screen="fridge"><span>▣</span> My fridge</button>
-      <button data-screen="recipes"><span>♨</span> Smart recipes</button>
-      <button data-screen="add"><span>＋</span> Add product</button>
+    <nav class="nav" aria-label="Main">
+      <button class="active" data-screen="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span> Overview</button>
+      <button data-screen="fridge"><span class="nav-icon" aria-hidden="true">▣</span> My fridge <span class="nav-badge" data-alert-count hidden></span></button>
+      <button data-screen="recipes"><span class="nav-icon" aria-hidden="true">♨</span> Smart recipes</button>
+      <button data-screen="list"><span class="nav-icon" aria-hidden="true">☑</span> Shopping list</button>
+      <button data-screen="add"><span class="nav-icon" aria-hidden="true">＋</span> Add product</button>
     </nav>
     <div class="side-note">
       <strong>Less waste, more taste.</strong><br />
@@ -29,14 +32,24 @@
     <header class="top">
       <div>
         <div class="eyebrow">Your kitchen, made smarter</div>
-        <h1 id="page-title">Good morning, Alex 👋</h1>
+        <h1 id="page-title">Good morning</h1>
         <div class="sub" id="page-subtitle">Here's what needs your attention today.</div>
       </div>
-      <div class="avatar">A</div>
+      <button class="avatar" id="avatar" data-screen="profile" aria-label="Open your profile">?</button>
     </header>
 
     <!-- ========== Overview ========== -->
     <section class="screen active" id="home">
+      <form class="name-card" id="name-form" hidden>
+        <label for="name-input">What should we call you?</label>
+        <p class="sub">We use it to greet you. You can change it later in your profile.</p>
+        <div class="name-row">
+          <input id="name-input" autocomplete="given-name" maxlength="40" placeholder="Your first name" required />
+          <button type="submit" class="btn">Save</button>
+          <button type="button" class="btn outline" data-skip-name>Skip</button>
+        </div>
+      </form>
+
       <div class="hero">
         <div>
           <div class="eyebrow">YOUR DAILY FOOD PLAN</div>
@@ -44,13 +57,15 @@
           <p>You have ingredients that are best used soon. Let's turn them into something delicious.</p>
           <button class="btn light" data-screen="recipes">See today's recipes →</button>
         </div>
-        <div class="hero-icon">🥬</div>
+        <div class="hero-icon" aria-hidden="true">🥬</div>
       </div>
 
+      <div class="alert" id="alert-banner" hidden></div>
+
       <div class="stats">
-        <div class="stat"><span class="label">In your fridge</span><strong id="total-count">8</strong><small>tracked ingredients</small></div>
-        <div class="stat"><span class="label">Use soon</span><strong id="urgent-count">3</strong><small>within the next 2 days</small></div>
-        <div class="stat"><span class="label">Waste avoided</span><strong>€18.40</strong><small>estimated this month</small></div>
+        <div class="stat"><span class="label">In your fridge</span><strong id="total-count">0</strong><small>tracked ingredients</small></div>
+        <div class="stat"><span class="label">Use soon</span><strong id="urgent-count">0</strong><small>within the next 2 days</small></div>
+        <div class="stat"><span class="label">Waste avoided</span><strong id="saved-amount">€0.00</strong><small>estimated, from food used before it expired</small></div>
       </div>
 
       <div class="section-head">
@@ -64,6 +79,7 @@
         <button class="text-link" data-screen="recipes">All recipes →</button>
       </div>
       <div class="recipe-grid" id="home-recipes"></div>
+      <p class="hidden-note" id="home-hidden" hidden></p>
     </section>
 
     <!-- ========== My fridge ========== -->
@@ -77,8 +93,8 @@
       </div>
 
       <div class="toolbar">
-        <input class="search" id="food-search" placeholder="Search ingredients..." />
-        <select id="food-filter" class="narrow">
+        <input class="search" id="food-search" type="search" placeholder="Search ingredients..." aria-label="Search ingredients" />
+        <select id="food-filter" class="narrow" aria-label="Filter products">
           <option value="all">All products</option>
           <option value="urgent">Use soon</option>
           <option value="fresh">Still fresh</option>
@@ -86,7 +102,7 @@
       </div>
 
       <div class="inventory" id="inventory-list"></div>
-      <div class="notice">Shelf-life dates are illustrative estimates for this prototype. Always follow the product label and check food condition; an app estimate cannot confirm food safety.</div>
+      <div class="notice">Expiry dates are estimates from a simple rule table. Always follow the product label and check the food itself; an app estimate cannot confirm food safety.</div>
     </section>
 
     <!-- ========== Smart recipes ========== -->
@@ -99,7 +115,7 @@
       </div>
 
       <div class="toolbar">
-        <select id="recipe-filter">
+        <select id="recipe-filter" aria-label="Filter recipes">
           <option value="all">All recipes</option>
           <option value="quick">Under 25 minutes</option>
           <option value="urgent">Uses priority ingredients</option>
@@ -107,14 +123,32 @@
       </div>
 
       <div class="recipe-grid spaced" id="recipe-list"></div>
-      <div id="recipe-detail"></div>
+      <p class="hidden-note" id="recipes-hidden" hidden></p>
     </section>
 
-    <!-- ========== Add product ========== -->
+    <!-- ========== Shopping list ========== -->
+    <section class="screen" id="list">
+      <div class="section-head flush">
+        <div>
+          <h3>Shopping list</h3>
+          <div class="sub">Missing ingredients from recipes land here.</div>
+        </div>
+        <button class="btn outline" id="clear-list" data-clear-list>Clear list</button>
+      </div>
+
+      <form class="toolbar" id="list-form">
+        <input class="search" id="list-input" placeholder="Add an item..." aria-label="Add an item to your list" maxlength="60" />
+        <button type="submit" class="btn">Add</button>
+      </form>
+
+      <ul class="shopping-list" id="shopping-list"></ul>
+    </section>
+
+    <!-- ========== Add or edit product ========== -->
     <section class="screen" id="add">
       <div class="section-head flush">
         <div>
-          <h3>Add something to your fridge</h3>
+          <h3 id="add-heading">Add something to your fridge</h3>
           <div class="sub">Tell LastBite what you bought or opened.</div>
         </div>
       </div>
@@ -124,7 +158,7 @@
           <div class="form-grid">
             <div class="field">
               <label for="product-name">Product name</label>
-              <input id="product-name" placeholder="e.g. Greek yogurt" required />
+              <input id="product-name" placeholder="e.g. Greek yogurt" maxlength="60" required />
             </div>
             <div class="field">
               <label for="product-category">Category</label>
@@ -138,44 +172,96 @@
               </select>
             </div>
             <div class="field">
-              <label for="product-date">Purchase / opened date</label>
+              <label for="product-date">Date bought or opened</label>
               <input id="product-date" type="date" required />
-            </div>
-            <div class="field">
-              <label for="product-days">Estimated days remaining</label>
-              <input id="product-days" type="number" min="1" max="365" value="5" required />
-            </div>
-            <div class="field">
-              <label for="product-quantity">Quantity</label>
-              <input id="product-quantity" placeholder="e.g. 500 g" />
             </div>
             <div class="field">
               <label for="product-state">Storage state</label>
               <select id="product-state">
-                <option>Opened</option>
                 <option>Unopened</option>
-                <option>Fresh</option>
+                <option>Opened</option>
+                <option>Fresh produce</option>
               </select>
+            </div>
+            <div class="field">
+              <label for="product-quantity">Quantity</label>
+              <input id="product-quantity" placeholder="e.g. 500 g" maxlength="30" />
+            </div>
+            <div class="field">
+              <label for="product-expiry">Expiry date</label>
+              <input id="product-expiry" type="date" aria-describedby="estimate-preview" />
             </div>
           </div>
 
-          <div class="notice">For this demo, enter an estimated number of days. A future version can calculate this using a trained prediction model and storage conditions.</div>
+          <p class="estimate" id="estimate-preview" aria-live="polite"></p>
 
           <div class="form-actions">
             <button type="button" class="btn outline" data-screen="fridge">Cancel</button>
-            <button type="submit" class="btn">Add to my fridge</button>
+            <button type="submit" class="btn" id="add-submit">Add to my fridge</button>
           </div>
         </form>
+      </div>
+    </section>
+
+    <!-- ========== Profile ========== -->
+    <section class="screen" id="profile">
+      <div class="section-head flush">
+        <div>
+          <h3>Your profile</h3>
+          <div class="sub">Changes are saved as you make them.</div>
+        </div>
+      </div>
+
+      <div class="form-panel">
+        <form id="profile-form">
+          <div class="field">
+            <label for="profile-name">Name</label>
+            <input id="profile-name" autocomplete="given-name" maxlength="40" placeholder="Your first name" />
+          </div>
+          <fieldset class="field choices">
+            <legend>Diet</legend>
+            <label><input type="radio" name="diet" value="none" /> No restrictions</label>
+            <label><input type="radio" name="diet" value="vegetarian" /> Vegetarian</label>
+            <label><input type="radio" name="diet" value="vegan" /> Vegan</label>
+          </fieldset>
+          <fieldset class="field choices">
+            <legend>Allergies</legend>
+            <label><input type="checkbox" name="allergy" value="dairy" /> Dairy</label>
+            <label><input type="checkbox" name="allergy" value="eggs" /> Eggs</label>
+            <label><input type="checkbox" name="allergy" value="gluten" /> Gluten</label>
+            <label><input type="checkbox" name="allergy" value="nuts" /> Nuts</label>
+            <label><input type="checkbox" name="allergy" value="fish" /> Fish</label>
+          </fieldset>
+          <p class="sub">Recipes that clash with your diet or allergies are hidden.</p>
+        </form>
+      </div>
+
+      <div class="form-panel danger-zone">
+        <h4>Reset all data</h4>
+        <p class="sub">Deletes your products, shopping list, profile and savings, then brings back the demo products.</p>
+        <button type="button" class="btn outline" data-reset>Reset all data</button>
+        <div class="confirm" id="reset-confirm" hidden>
+          <p>Are you sure? This cannot be undone.</p>
+          <button type="button" class="btn danger" data-reset-confirm>Yes, reset everything</button>
+          <button type="button" class="btn outline" data-reset-cancel>Cancel</button>
+        </div>
       </div>
     </section>
   </main>
 </div>
 
-<nav class="mobile-nav">
-  <button class="active" data-screen="home"><span>⌂</span>Home</button>
-  <button data-screen="fridge"><span>▣</span>Fridge</button>
-  <button data-screen="recipes"><span>♨</span>Recipes</button>
-  <button data-screen="add"><span>＋</span>Add</button>
+<nav class="mobile-nav" aria-label="Main">
+  <button class="active" data-screen="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Home</button>
+  <button data-screen="fridge"><span class="nav-icon" aria-hidden="true">▣</span>Fridge <span class="nav-badge" data-alert-count hidden></span></button>
+  <button data-screen="recipes"><span class="nav-icon" aria-hidden="true">♨</span>Recipes</button>
+  <button data-screen="list"><span class="nav-icon" aria-hidden="true">☑</span>List</button>
+  <button data-screen="add"><span class="nav-icon" aria-hidden="true">＋</span>Add</button>
 </nav>
+
+<dialog class="modal" id="recipe-modal" aria-labelledby="recipe-modal-title">
+  <div class="modal-body" id="recipe-modal-body"></div>
+</dialog>
+
+<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
 </body>
 </html>
