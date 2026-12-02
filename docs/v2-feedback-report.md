@@ -1,67 +1,67 @@
-# LastBite V2: user feedback report
+# LastBite V2 user feedback report
 
 1 December 2026
 
 ## 1. How we collected feedback
 
-Four teams from our class tried V1 of LastBite and answered a short set of questions about it. V1 was a static web prototype (HTML, CSS and JavaScript) that still used the old name, FreshMind. It is commit `5590e2c` in this repository.
+Four teams from our class tried the first version of LastBite. They saw it under its original name, FreshMind. The prototype was built in HTML, CSS and JavaScript, and you can find it at commit `5590e2c`.
 
-We asked every team the same four questions:
+We asked each team four questions.
 
 1. Who do you think this app is for?
 2. What did you try to do first?
 3. Where did you hesitate, get stuck or give up?
 4. What do you think should be added?
 
-Team 3 also told us what they liked most and what they would change or remove. Team 4 sent one free-form answer, which we sorted under the same questions. All four teams wrote in Greek. Sections 2 to 5 are our English translations, and the appendix has their original text.
+Team 3 also told us what they liked most and what they would change or remove. Team 4 wrote one response covering all four questions. Everyone replied in Greek. Our English summaries are in sections 2 to 5, and the original replies are in the appendix.
 
 ## 2. Team 1
 
-Team 1 thought the app is for people who want to spend only a little time cooking and want to avoid wasting food. The first thing they did was look at the suggested recipes. They didn't hesitate or get stuck anywhere and said everything was very clear. They suggested adding a page for managing the account and personal details, such as changing your name or password.
+Team 1 went straight to the suggested recipes. They thought the app would suit people who want to cook quickly and waste less food. They said the app was clear and got through it without getting stuck. Their suggestion was an account page where people could change their name or password.
 
 ## 3. Team 2
 
-Team 2 thought the app is for people who cook at home, such as students and young couples, who buy food and often forget it in the fridge until it goes off. These people want to throw away less and find something to cook without much effort.
+Team 2 pictured students and young couples who cook at home. They could use the app to find something to make with the food they might otherwise forget in the fridge.
 
-They started with "Use these first" on the home page and then pressed "See today's recipes". They opened "Creamy chicken & mushroom pasta" and after that tried to add one of their own products from "Add".
+They started with "Use these first" on the home page, tapped "See today's recipes" and opened "Creamy chicken & mushroom pasta". Then they tried adding a product of their own.
 
-They got stuck in four places:
+They ran into four problems.
 
-- "Add product" asked them to type how many days the product keeps. They expected the app to work this out, since that is supposed to be the smart part. The purchase date didn't seem to be used anywhere.
-- They added "Chicken" and it didn't show up in any recipe, because the recipes expect exactly "Chicken breast".
+- "Add product" asked how many days the product would keep. They expected the app to work that out and couldn't see what it did with the purchase date.
+- They added "Chicken", but the recipes looked for the exact name "Chicken breast".
 - "View recipe" on the home page took them to the Recipes tab and opened the recipe below the list, so they had to scroll down to find it.
-- In the fridge, ✕ deletes a product straight away with no confirmation or undo, and there is no way to edit a product.
+- In the fridge, ✕ deleted a product straight away. There was no confirmation, undo or way to edit a product.
 
-They suggested:
+They suggested a few ways to fix this.
 
-- Predicting how many days each product keeps from its category, whether it has been opened and the purchase date, and letting the user correct the estimate.
-- Matching ingredients more loosely ("Chicken" should count as "Chicken breast") and adding more recipes.
-- An "I used it" button so that "Waste avoided" really changes. At the moment it always shows €18.40.
-- Opening each recipe on its own screen or in a pop-up window.
-- A README in the repo, and the same name for the repo and the app (LastBite or FreshMind).
+- Estimate shelf life from the category, whether the product is open and when it was bought. Let the user correct the estimate.
+- Accept more than one name for an ingredient and add more recipes.
+- Add an "I used it" button so the "Waste avoided" figure changes. In V1 it always showed €18.40.
+- Open each recipe on its own screen or in a pop-up window.
+- Add a README and pick one name for the app and repo, either LastBite or FreshMind.
 
 They found the idea very useful and liked the clean design and the way the app goes from "what expires first" straight to a recipe.
 
 ## 4. Team 3
 
-Team 3 thought the app is for people who cook at home and throw food away because they forget what's in the fridge or when it expires. They saw it as a good fit for students and young people living alone who want to save money.
+Team 3 also saw a use for the app among people who cook at home and forget what's in the fridge or when it expires. They mentioned students and young people living alone who want to save money.
 
-They started on the home page with the products to "use first", opened a recipe to see what they could cook, and then tried to add their own product.
+They checked what to use first, opened a recipe and tried adding a product.
 
-They got stuck in five places:
+Five things tripped them up.
 
-- Adding a product asks how many days are left before it spoils. They didn't know what to enter, and the purchase date they filled in made no difference.
-- Opening a recipe from the home page moved them to another page (Recipes) and scrolled down, and at first they didn't know where they were.
-- ✕ deletes a product immediately with no confirmation or undo. They hit it by accident once.
+- They didn't know how many days to enter when adding a product. The date they had filled in made no difference.
+- Opening a recipe from the home page jumped to the Recipes tab and scrolled down. For a moment they didn't know where they were.
+- They tapped ✕ by accident and lost a product. There was no confirmation or undo.
 - Refreshing the page lost the products they had added.
-- The name confused them: the repo is called LastBite, but the app says FreshMind.
+- Seeing LastBite on the repo and FreshMind in the app confused them.
 
 They suggested:
 
-- Estimating the days left automatically from the type of product and the date it was bought or opened. Even a simple table would help, for example opened milk = 3 days.
+- Estimating the days left from the type of product and the date it was bought or opened. A simple table would do, with a rule like three days for opened milk.
 - An "I cooked this" button on each recipe that removes the ingredients you used from the fridge.
 - A notification when something expires within 1 or 2 days.
-- More recipes, or recipes that change with the products you add. At the moment it is always the same five.
+- More recipes, or suggestions that change as you add products. V1 always showed the same five.
 - A Greek version, since the app is also meant for Greek users.
 
 They liked:
@@ -81,11 +81,11 @@ They would change:
 
 ## 5. Team 4
 
-Team 4 described the idea as interesting and fairly original, since it tackles an everyday problem, food waste. They especially liked that the app combines shelf-life estimates with recipe suggestions that favour ingredients close to expiry. They found the interface simple, attractive and well organised, with nothing extra to confuse the user, and said they could see themselves using it every day.
+Team 4 found the idea fairly original. They liked that the app uses shelf-life estimates to suggest recipes for ingredients close to expiry. The screens looked good and were easy to follow. They could see themselves using the app every day.
 
-They thought it is mainly for students, families and anyone who cooks at home and wants to organise their food better, save money and waste less. The first thing they would do is check which products are close to expiry and which recipes use them, and after that add a new product.
+They had students, families and other home cooks in mind, especially people who want to keep track of their food, save money and waste less. They would first check what was close to expiring and what they could cook with it. Then they would add a product.
 
-They expected users to struggle when adding a product, because you have to know yourself how many days it has left. They suggested the app make a first estimate, and they noted that a product can't be edited once it has been added.
+They expected people to get stuck guessing how many days a product had left. They also noticed that once you added a product, there was no way to edit it.
 
 They suggested:
 
@@ -96,11 +96,9 @@ They suggested:
 - Recipe filters for dietary preferences and allergies.
 - A shopping list made from the ingredients a suggested recipe is missing.
 
-They ended by saying the app has plenty of room to grow and could be useful in everyday life.
-
 ## 6. What came up most
 
-Having to type the shelf life by hand was the most common complaint, raised by three of the four teams. Seven other points came from two teams each. Of the 16 points below, V2 handles 13 fully and 2 partly.
+Three of the four teams got stuck on the same field. They were asked to guess how long their food would keep. Seven other points came up twice. Of the 16 points in the table, V2 covers 13 in full and two in part.
 
 | Point raised | Team 1 | Team 2 | Team 3 | Team 4 | In V2 |
 | --- | --- | --- | --- | --- | --- |
@@ -121,141 +119,115 @@ Having to type the shelf life by hand was the most common complaint, raised by t
 | Greek version |  |  | ✓ |  | Yes |
 | Add products by scanning a barcode |  |  |  | ✓ | No |
 
-Going back through the code, we found two more problems that no team mentioned. Days left never count down: V1 stores a fixed number of days for each product, so something showing "1d left" still shows it a week later. And "Picked for your fridge" on the home page always shows the first three recipes in the list, whatever is in the fridge.
+We found two more problems when we went back through the V1 code. A product marked "1d left" still showed the same thing a week later because the app saved a fixed number of days. "Picked for your fridge" always showed the first three recipes, whatever you had in the fridge.
 
-The teams agreed on what already works: the "Use these first" list, the ★ marker on recipes that use priority ingredients, the lists of ingredients you have and are missing, the bottom menu on phones and the food-safety warning. We left all of these as they were.
+The feedback also helped us decide what to carry into V2. "Use these first", the ★ marker, the ingredient lists, the bottom menu and the reminder to check the food label all stayed.
 
 ## 7. What we changed in V2
 
-We started with the problems that stopped testers in the middle of a task and the points that more than one team raised. Then we added smaller features that build on those changes. After testing that build ourselves, we made LastBite a phone app first and a website second, and added the features in 7.14 to 7.19, which came from our own review.
+We started with the problems that stopped people in the middle of a task or came up in more than one reply. When we tried that build ourselves, we decided to design for the phone first. Sections 7.14 to 7.19 cover that second round of changes.
 
 ### 7.1 Shelf life is estimated automatically (Teams 2, 3 and 4)
 
-The Add form no longer asks how many days a product has left. You enter the name, the category, the storage state (unopened, opened or fresh produce) and the date you bought or opened it, and the app looks up a shelf life. It checks the name first, for common items such as opened milk (3 days) or raw chicken (2 days), and otherwise uses a default for the category and storage state. Before you save, the form shows the estimated expiry date and what it was based on, and you can change it.
+When you add food, LastBite estimates its expiry date from the name, category, storage state (unopened, opened or fresh produce) and the date you bought or opened it. The app looks up common foods by name. Unopened chicken gets two days and opened milk gets three. If the name doesn't match, it uses the usual shelf life for that category and storage state. The form shows where the estimate came from and lets you change the date before saving.
 
-Each product now stores an expiry date instead of a fixed number of days. Days left are worked out from today's date, so they count down, and a product shows "Expired" once its date has passed.
-
-Three teams didn't know what to type here and expected the app to do it for them. We used a lookup table because we have no data to train a prediction model on, and with a table we can show where each estimate comes from. Labels and fridges vary, so the user can always override the estimate. This change also puts the purchase date to use and fixes the days that never counted down. The food-safety warning stays.
+We had no data to train a prediction model, and a lookup table lets us explain each estimate. LastBite saves the expiry date, counts down to it and shows "Expired" after it passes. The on-screen warning asks you to check the food label.
 
 ### 7.2 Data is saved between visits (Team 3)
 
-The fridge, profile, shopping list and waste counter are now kept in the browser's local storage. On a first visit the app loads demo products dated from today, and the Profile page can reset them.
-
-Without saving, the edits, the waste counter and the shopping list would all be lost on refresh. Local storage needs no server, so the app can stay a set of static files.
+Refreshing the page now keeps your fridge, profile, shopping list and waste counter. The browser stores them locally, so the app can run from a set of static files. On your first visit, LastBite fills the fridge with demo products dated from that day. You can restore them from Profile.
 
 ### 7.3 Products can be edited, and deletes can be undone (Teams 2, 3 and 4)
 
-Each product in the fridge has an edit button that opens the Add form with its details filled in, and saving recalculates the expiry date unless you set your own. The ✕ button still removes a product straight away, but an "Undo" message stays on screen for about six seconds.
+The edit button reopens the Add form with the product's details filled in. LastBite recalculates the estimate when you save and keeps any expiry date you entered yourself.
 
-We chose undo over a confirmation pop-up. A pop-up slows down every deliberate delete, and people soon learn to click through it without reading. Undo covers the accidental tap Team 3 described and doesn't add a step. Since edits reuse the Add form, there is only one form to learn.
+After you remove a product with ✕, you have about six seconds to tap "Undo". That gives people a way to recover from the accidental tap Team 3 described, and a deliberate delete still takes one tap.
 
 ### 7.4 "Used", "I cooked this" and a working waste counter (Teams 2 and 3)
 
-Each product gets a "Used" button, and each recipe gets an "I cooked this" button that removes the recipe's ingredients from the fridge, with undo. When you use something before it expires, the "Waste avoided" counter goes up by an average price for its category, such as €4 for meat and fish or €2 for dairy. The counter starts at €0.00, resets every month and is labelled as an estimate.
+Tap "Used" on a product to record what you used. On a recipe, "I cooked this" removes one matching product for each ingredient you have, using the product with the earliest expiry date. Both actions offer undo.
 
-A number that never moves makes people doubt the rest of the app. Team 3 suggested labelling it as an example instead, but a working counter gives people a reason to use food in time. We use category averages because asking for a price on every product would mean more typing, and the teams wanted less.
+"Waste avoided" starts at €0.00 and resets each month. When you use food before its expiry date passes, the counter adds an estimate based on its category, such as €4 for meat and fish or €2 for dairy. Using category values saves you from having to enter a price for every item.
 
 ### 7.5 Recipes open in a window (Teams 2 and 3)
 
-A recipe now opens in a window on top of whatever screen you are on. You can close it with its button, the Esc key or a click outside it, and you are back where you started.
-
-Both teams lost their place when V1 switched tabs and scrolled down. Team 2 suggested a separate screen or a window, and Team 3 asked for a window over the same page. We went with the window because it works the same from every screen and never moves you away from what you were looking at.
+Teams 2 and 3 lost their place when V1 switched tabs and scrolled down to the recipe. A recipe now opens over the page you were on. You can close it with the close button, the Esc key or a tap outside the window, and carry on where you left off.
 
 ### 7.6 One name, LastBite, and a README (Teams 2 and 3)
 
-The app is now called LastBite everywhere, from the browser tab to the logo. The repository has a README that explains what the app does, how to run it, what changed from V1 to V2 and what it can't do yet.
+We already called the repo LastBite and had shared links under that name, so we used it in the app too. We added a README with setup instructions, a summary of the V2 changes and the app's current limits.
 
-We kept LastBite because the repository and the links we had already shared use it, and renaming the repository would break them. The name also says what the app is for: eating food down to the last bite so it doesn't get thrown out.
+### 7.7 More recipes and better ingredient matching (Teams 2 and 3, plus a problem we found)
 
-### 7.7 More recipes, looser matching and real ranking (Teams 2 and 3, plus a problem we found)
-
-The recipe list grows from 5 to 18, including Greek dishes such as strapatsada and Greek salad. Ingredients now match by keyword and ignore capitals and plurals, so "Chicken", "chicken thighs" and "Chicken breast" all count as chicken. "Picked for your fridge" on the home page uses the same ranking as the Recipes tab, with priority ingredients first.
-
-With five fixed recipes and exact names, adding a product rarely changed the suggestions. That hid the main idea of the app, which is recipes that follow what's in your fridge. People also name the same food in different ways, so exact matching failed as soon as someone typed "Chicken".
+We went from five recipes to 18, including strapatsada and Greek salad. The app matches ingredients by keyword and ignores capitals and plurals. That means "Chicken", "chicken thighs" and "Chicken breast" all count as chicken. Home and Recipes now rank dishes the same way, putting the ones that use priority ingredients first.
 
 ### 7.8 Expiry alerts inside the app (Teams 3 and 4, partly)
 
-The home page shows a banner listing anything that expires today or tomorrow or has already expired. The Fridge button in the menu shows how many items that is.
-
-The banner appears every time you open the app. Section 8 explains why V2 doesn't send phone notifications.
+When you open the app, the home page lists products that expire today, expire tomorrow or have already expired. The Fridge button shows the count. Section 8 covers the request for phone notifications.
 
 ### 7.9 A greeting that follows the time of day, and a profile page (Teams 1 and 3, partly)
 
-The greeting now says good morning before 12:00, good afternoon until 18:00 and good evening after that. On a first visit the app asks for your name. A new Profile page, opened from the avatar, lets you change your name, set your diet and allergies, and reset your data. The avatar shows your initial.
-
-Team 3 saw "Good morning" in the evening, and the hard-coded name made the app feel like a mock-up. The Profile page covers the part of Team 1's request that works without user accounts. Section 8 explains why passwords are left out.
+The first time you open LastBite, it asks what to call you. The greeting uses that name and changes from good morning to good afternoon at 12:00, then to good evening at 18:00. Tap the avatar, which shows your initial, to change your name, set dietary preferences and allergies or reset the demo data. Profile covers the local settings Team 1 asked for. Section 8 covers accounts and passwords.
 
 ### 7.10 Diet and allergy filters (Team 4)
 
-Every recipe is tagged with the diets it suits (vegetarian, vegan) and the allergens it contains (dairy, eggs, gluten, nuts, fish). Recipes that clash with your profile are hidden, and a note says how many.
-
-We were writing new recipes anyway, so tagging them cost little, and the filter stops the app from suggesting food you can't eat.
+We tagged the recipes for vegetarian and vegan diets and for five allergens (dairy, eggs, gluten, nuts and fish). The app hides recipes whose tags conflict with your profile and tells you how many it hid.
 
 ### 7.11 Shopping list (Team 4)
 
-The recipe window has an "Add missing to shopping list" button, and a new List tab in the menu holds the list. You can tick items off, type in your own, or clear the whole list, and clearing it can be undone like a delete.
+The recipe already showed which ingredients you were missing. Now "Add missing to shopping list" copies them to the List tab. You can add your own items, tick them off or clear the list. Clearing it offers undo.
 
-The recipe view already worked out which ingredients were missing, so this needed very little extra code.
+### 7.12 A new look (our own review)
 
-### 7.12 A new look (not requested by the teams)
+We kept the layout the teams liked and used the fridge itself for the design. In the light theme, the colours are cool white and blue. "Use these first" looks like a paper note held up by souvenir magnets, including a Greek temple and Mount Fuji. The logo and app icon are a raviolo with a bite taken out of it.
 
-V2 also has a new visual design. The colours are now the cool white and blue of a fridge door instead of V1's green. The "Use these first" list looks like a sheet of paper stuck to the fridge, held up by souvenir magnets from different countries. The logo is a raviolo with a bite taken out of it, which also becomes the app icon. The menus, the fridge buttons, the diets and the allergies all have icons, so they are quicker to scan. Every button is large enough to tap easily on a phone, and the text colours meet the WCAG AA contrast level.
-
-No team asked for this. We wanted LastBite to look more like its own app and less like a generic dashboard, but we kept the clean layout the teams liked. Everything they mentioned is still there and works the same way: the "Use these first" list, the ★ marker, the ingredient lists, the bottom menu and the food-safety warning.
+We added icons to the menus, fridge buttons and diet and allergy labels. We sized the controls for tapping on a phone and used WCAG AA as our target for text contrast.
 
 ### 7.13 A Greek version (Team 3)
 
-The Profile page has a language setting with English and Ελληνικά. Everything on screen switches, including the 18 recipes, dates and prices, and the demo products load with Greek names. Greek product names count for the shelf-life estimate and the recipes, with accents and plural endings ignored, so "Ντομάτες" and "ντοματα" both count as tomato. On a first visit the app starts in Greek if the browser is set to Greek.
+Team 3 asked for Greek, so we added English and Ελληνικά to the language setting in Profile once the V2 wording had settled. The setting changes the 18 built-in recipes, dates and prices as well as the interface. On a first visit, LastBite follows the browser's language. If it is Greek, the demo products appear with Greek names too.
 
-All four teams wrote to us in Greek, and Team 3 asked for a Greek version. We first left it out because the app's text was still changing. Once the V2 features were finished, the text was stable enough to translate. Products you have already added keep the names you typed, so switching language never changes what is in your fridge.
+Greek names work for shelf-life estimates and recipe matching. For example, "Ντομάτες" and "ντοματα" both count as tomato. Products you add keep the names you typed when you switch languages.
 
 ### 7.14 A phone app first (our own review)
 
-Most people will use LastBite on a phone while standing at the fridge or in a shop, so we rebuilt the layout for phones first and widened it for computers afterwards. The menu at the bottom is now the main way around the app, and recipes, the "Used" question and the recipe form slide up from the bottom of the screen. LastBite can be added to the home screen, where it opens like an app and keeps working without an internet connection. It also has a dark theme that follows the phone's setting or can be chosen on the Profile page.
+We designed around two places we expect people to use LastBite, at the fridge and in the shop. On a phone, the bottom menu stays within reach, and recipes, the "Used" options and the recipe form open from the bottom of the screen. The layout widens on desktop. The app can follow the device's theme, or you can switch between light and dark in Profile.
 
-This needed no server. A web app can be installed from the browser with two small files: a manifest that gives its name and icon, and a service worker that keeps a copy of the app on the phone. The bottom menu was one of the things the teams liked, so we made the rest of the app work the same way.
+On supported browsers, you can add LastBite to your home screen. A manifest gives it the name and icon you see on the phone. A service worker saves a copy after an online visit so the app can open offline. The website and installed app run from the same files.
 
 ### 7.15 Less typing when adding food (builds on 7.1)
 
-The Add form now guesses the category from the name, so "Chicken" files itself under meat and fish and the waste counter uses the right value. You can still pick another category, and the app then leaves your choice alone. Ticking an item on the shopping list now puts it in the fridge as an unopened product bought today, with an estimated expiry date, and the message offers Undo.
+The Add form suggests a category when you type a name. For "Chicken", it selects meat and fish, so the waste counter uses €4.00 for a whole item. If you choose a different category, the form keeps your choice.
 
-Three teams wanted less typing. A wrong category also made the waste counter wrong, because "Chicken" under vegetables counted as €1.50 instead of €4.00. Linking the list to the fridge saves typing the same product twice.
+Ticking an item off the shopping list also saves typing it again. LastBite adds it to the fridge as unopened and bought today, estimates its expiry date and offers "Undo".
 
 ### 7.16 Using part of a product (our own review)
 
-The "Used" button now asks how much you used: about a quarter, half, three quarters or all of it. The fridge card then shows what is left, for example "½ left", and the waste counter adds only the share you used.
-
-With V2 as first built, using half a carton of milk meant either removing it or doing nothing. Both made the fridge and the waste counter wrong. Quarters are rough on purpose, because nobody weighs their milk.
+In our first V2 build, using half a carton of milk meant either removing the whole carton or leaving it as it was. Now you can mark a quarter, half, three quarters or all of a product as used. The card can show "½ left", and the counter adds only the value of the half you used. Quarters let you make a quick estimate without measuring.
 
 ### 7.17 Your own recipes (builds on 7.7)
 
-You can now add, edit and delete your own recipes on the Recipes screen. You give each one a name, a time, its main ingredients, anything else it needs, its steps, and the diets and allergens that apply. Your recipes are matched with the fridge and ranked in the same way as the built-in ones, and they carry a "Yours" label.
-
-Teams 2 and 3 found five recipes too few. Eighteen is better, but no fixed list fits everyone, and students often cook the same few dishes from home.
+The Recipes tab lets you add the dishes you cook at home. Enter a name, the cooking time, ingredients and extras, the steps and any diet or allergen tags. The app marks the recipe "Yours" and ranks it alongside the built-in ones based on what's in your fridge. You can edit or remove it from the recipe window.
 
 ### 7.18 Backup between devices (Team 1, partly)
 
-The Profile page can export everything, meaning products, the shopping list, your recipes and your settings, as one file. On a phone the file goes to the share menu, so you can save it to your files or send it to yourself. Importing the file on another phone or computer brings all of it back after a confirmation, and the app checks that the file really is a LastBite backup.
-
-Data still lives in one browser, as 8 explains. A backup file covers the most common need behind Team 1's account request, moving your data to a new phone, without a server or passwords.
+You can move your LastBite data to another device with a backup file from Profile. It includes your fridge, shopping list, recipes, settings and waste counter. Supported phones open the share menu so you can save the file or send it to yourself. On the other device, LastBite checks the file and asks you to confirm before replacing the local data.
 
 ### 7.19 Keyboard and screen reader fixes (our own review)
 
-After you mark a product as used or remove it, the keyboard focus now moves to the same button on the next product instead of getting lost. Recipe windows put the focus on the recipe's name, so a screen reader reads it first. The forms show their own error messages under each field and move the focus to the first problem, instead of the browser's small pop-up bubbles.
-
-We found these while checking the app against accessibility guidelines. They matter most to people who use a keyboard or a screen reader, but clear error messages help everyone.
+After you remove or use up a product, keyboard focus goes to the matching button on a neighbouring card when there is one. When you open a recipe, focus goes to the title so a screen reader can announce it. Forms show errors below the relevant fields and move focus to the first one that needs fixing.
 
 ## 8. Suggestions we didn't take
 
-Three suggestions are not in V2, although simpler features partly cover all three. Each one would need a server or a much bigger build than a static prototype, so the README lists all three as future work.
+The README lists three suggestions for future versions.
 
-Team 1 asked for a page to change the account name and password. V2 has no user accounts and no server, and all data stays in your own browser. A password screen would protect nothing, because anyone using that browser can read the stored data, so it would only give a false sense of security. Real accounts need a server that stores passwords safely and handles logins. The Profile page keeps the part that works locally, changing your name and preferences (7.9), and the backup file lets you move your data to another device by hand (7.18).
+Team 1 asked to change their name and password from an account page. Profile lets you change your name and preferences (7.9), and a backup file transfers them if you change devices (7.18). V2 keeps your data in the browser. Accounts would require a service to handle logins and store credentials securely.
 
-Teams 3 and 4 asked for phone notifications. For a notification to arrive while the app is closed, the browser needs a background script (a service worker), a server has to send the message, and the user has to grant permission. That is a lot of work for one feature, so V2 shows the same warning as a banner inside the app (7.8). Installing the app (7.14) brings this closer, since an installed web app can receive notifications, but a server would still have to send them.
+Teams 3 and 4 asked for phone notifications. We added an expiry banner that appears inside the app (7.8). To get a push notification while the app is closed, you'd need to grant permission and a server would need to send the message to the service worker.
 
-Team 4 suggested adding products by scanning a barcode. That needs camera access and an outside product database. A barcode also identifies only the product. It says nothing about when you bought or opened it or when it expires, so scanning would save typing the name and little else. The automatic estimate in 7.1 already removes the field testers found hardest, and the guessed category (7.15) removes another.
+Team 4 suggested scanning barcodes. That would need camera access and a product database. The barcode could tell us the product name. We'd still need the date it was bought or opened to make an expiry estimate, so we started with the automatic estimate (7.1) and the category suggestion (7.15).
 
-We also left out three ideas of our own. Swiping a fridge card to remove it or mark it as used would feel natural on a phone, but every action would still need a visible button for people who cannot swipe, so we kept the buttons for now. Keeping two devices in step automatically would need a server, so the backup file does it by hand. Exact amounts in grams or pieces would make "Used" more precise, but they mean more typing, which is what the teams asked us to cut.
+We considered swiping fridge cards to remove them or mark food as used. Since those actions need visible buttons for people who can't swipe, we kept the buttons. Automatic sync would need a server, so for now you can move data with a backup file. We also considered tracking grams or individual pieces. That would be more precise, but the teams had asked for less typing.
 
 ## Appendix: original responses in Greek
 
