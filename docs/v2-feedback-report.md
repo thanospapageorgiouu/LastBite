@@ -127,7 +127,7 @@ The teams agreed on what already works: the "Use these first" list, the ★ mark
 
 ## 7. What we changed in V2
 
-We started with the problems that stopped testers in the middle of a task and the points that more than one team raised. Then we added smaller features that build on those changes.
+We started with the problems that stopped testers in the middle of a task and the points that more than one team raised. Then we added smaller features that build on those changes. After testing that build ourselves, we made LastBite a phone app first and a website second, and added the features in 7.14 to 7.19, which came from our own review.
 
 ### 7.1 Shelf life is estimated automatically (Teams 2, 3 and 4)
 
@@ -199,7 +199,7 @@ The recipe view already worked out which ingredients were missing, so this neede
 
 ### 7.12 A new look (not requested by the teams)
 
-V2 also has a new visual design. The colours are now the cool white and blue of a fridge door instead of V1's green, and the "Use these first" heading sits on a strip of yellow tape, the way people label food in a shared fridge. The menus, the fridge buttons, the diets and the allergies all have icons, so they are quicker to scan. Every button is large enough to tap easily on a phone, and the text colours meet the WCAG AA contrast level.
+V2 also has a new visual design. The colours are now the cool white and blue of a fridge door instead of V1's green. The "Use these first" list looks like a sheet of paper stuck to the fridge, held up by souvenir magnets from different countries. The logo is a raviolo with a bite taken out of it, which also becomes the app icon. The menus, the fridge buttons, the diets and the allergies all have icons, so they are quicker to scan. Every button is large enough to tap easily on a phone, and the text colours meet the WCAG AA contrast level.
 
 No team asked for this. We wanted LastBite to look more like its own app and less like a generic dashboard, but we kept the clean layout the teams liked. Everything they mentioned is still there and works the same way: the "Use these first" list, the ★ marker, the ingredient lists, the bottom menu and the food-safety warning.
 
@@ -209,15 +209,53 @@ The Profile page has a language setting with English and Ελληνικά. Every
 
 All four teams wrote to us in Greek, and Team 3 asked for a Greek version. We first left it out because the app's text was still changing. Once the V2 features were finished, the text was stable enough to translate. Products you have already added keep the names you typed, so switching language never changes what is in your fridge.
 
+### 7.14 A phone app first (our own review)
+
+Most people will use LastBite on a phone while standing at the fridge or in a shop, so we rebuilt the layout for phones first and widened it for computers afterwards. The menu at the bottom is now the main way around the app, and recipes, the "Used" question and the recipe form slide up from the bottom of the screen. LastBite can be added to the home screen, where it opens like an app and keeps working without an internet connection. It also has a dark theme that follows the phone's setting or can be chosen on the Profile page.
+
+This needed no server. A web app can be installed from the browser with two small files: a manifest that gives its name and icon, and a service worker that keeps a copy of the app on the phone. The bottom menu was one of the things the teams liked, so we made the rest of the app work the same way.
+
+### 7.15 Less typing when adding food (builds on 7.1)
+
+The Add form now guesses the category from the name, so "Chicken" files itself under meat and fish and the waste counter uses the right value. You can still pick another category, and the app then leaves your choice alone. Ticking an item on the shopping list now puts it in the fridge as an unopened product bought today, with an estimated expiry date, and the message offers Undo.
+
+Three teams wanted less typing. A wrong category also made the waste counter wrong, because "Chicken" under vegetables counted as €1.50 instead of €4.00. Linking the list to the fridge saves typing the same product twice.
+
+### 7.16 Using part of a product (our own review)
+
+The "Used" button now asks how much you used: about a quarter, half, three quarters or all of it. The fridge card then shows what is left, for example "½ left", and the waste counter adds only the share you used.
+
+With V2 as first built, using half a carton of milk meant either removing it or doing nothing. Both made the fridge and the waste counter wrong. Quarters are rough on purpose, because nobody weighs their milk.
+
+### 7.17 Your own recipes (builds on 7.7)
+
+You can now add, edit and delete your own recipes on the Recipes screen. You give each one a name, a time, its main ingredients, anything else it needs, its steps, and the diets and allergens that apply. Your recipes are matched with the fridge and ranked in the same way as the built-in ones, and they carry a "Yours" label.
+
+Teams 2 and 3 found five recipes too few. Eighteen is better, but no fixed list fits everyone, and students often cook the same few dishes from home.
+
+### 7.18 Backup between devices (Team 1, partly)
+
+The Profile page can export everything, meaning products, the shopping list, your recipes and your settings, as one file. On a phone the file goes to the share menu, so you can save it to your files or send it to yourself. Importing the file on another phone or computer brings all of it back after a confirmation, and the app checks that the file really is a LastBite backup.
+
+Data still lives in one browser, as 8 explains. A backup file covers the most common need behind Team 1's account request, moving your data to a new phone, without a server or passwords.
+
+### 7.19 Keyboard and screen reader fixes (our own review)
+
+After you mark a product as used or remove it, the keyboard focus now moves to the same button on the next product instead of getting lost. Recipe windows put the focus on the recipe's name, so a screen reader reads it first. The forms show their own error messages under each field and move the focus to the first problem, instead of the browser's small pop-up bubbles.
+
+We found these while checking the app against accessibility guidelines. They matter most to people who use a keyboard or a screen reader, but clear error messages help everyone.
+
 ## 8. Suggestions we didn't take
 
-Three suggestions are not in V2, although simpler features partly cover two of them. Each one would need a server or a much bigger build than a static prototype, so the README lists all three as future work.
+Three suggestions are not in V2, although simpler features partly cover all three. Each one would need a server or a much bigger build than a static prototype, so the README lists all three as future work.
 
-Team 1 asked for a page to change the account name and password. V2 has no user accounts and no server, and all data stays in your own browser. A password screen would protect nothing, because anyone using that browser can read the stored data, so it would only give a false sense of security. Real accounts need a server that stores passwords safely and handles logins. The Profile page keeps the part that works locally, changing your name and preferences (7.9).
+Team 1 asked for a page to change the account name and password. V2 has no user accounts and no server, and all data stays in your own browser. A password screen would protect nothing, because anyone using that browser can read the stored data, so it would only give a false sense of security. Real accounts need a server that stores passwords safely and handles logins. The Profile page keeps the part that works locally, changing your name and preferences (7.9), and the backup file lets you move your data to another device by hand (7.18).
 
-Teams 3 and 4 asked for phone notifications. For a notification to arrive while the app is closed, the browser needs a background script (a service worker), a server has to send the message, and the user has to grant permission. That is a lot of work for one feature, so V2 shows the same warning as a banner inside the app (7.8).
+Teams 3 and 4 asked for phone notifications. For a notification to arrive while the app is closed, the browser needs a background script (a service worker), a server has to send the message, and the user has to grant permission. That is a lot of work for one feature, so V2 shows the same warning as a banner inside the app (7.8). Installing the app (7.14) brings this closer, since an installed web app can receive notifications, but a server would still have to send them.
 
-Team 4 suggested adding products by scanning a barcode. That needs camera access and an outside product database. A barcode also identifies only the product. It says nothing about when you bought or opened it or when it expires, so scanning would save typing the name and little else. The automatic estimate in 7.1 already removes the field testers found hardest.
+Team 4 suggested adding products by scanning a barcode. That needs camera access and an outside product database. A barcode also identifies only the product. It says nothing about when you bought or opened it or when it expires, so scanning would save typing the name and little else. The automatic estimate in 7.1 already removes the field testers found hardest, and the guessed category (7.15) removes another.
+
+We also left out three ideas of our own. Swiping a fridge card to remove it or mark it as used would feel natural on a phone, but every action would still need a visible button for people who cannot swipe, so we kept the buttons for now. Keeping two devices in step automatically would need a server, so the backup file does it by hand. Exact amounts in grams or pieces would make "Used" more precise, but they mean more typing, which is what the teams asked us to cut.
 
 ## Appendix: original responses in Greek
 
