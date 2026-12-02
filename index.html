@@ -25,6 +25,7 @@
     <symbol id="i-fridge" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14"/><path d="M8.5 5.5v2"/><path d="M8.5 13v3"/></symbol>
     <symbol id="i-recipes" viewBox="0 0 24 24"><path d="M4 11h16v3.5a5.5 5.5 0 0 1-5.5 5.5h-5A5.5 5.5 0 0 1 4 14.5z"/><path d="M2 11h20"/><path d="M9 7.5c0-1.2 1.2-1.6 1.2-3"/><path d="M14 7.5c0-1.2 1.2-1.6 1.2-3"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6.5h10"/><path d="M10 12h10"/><path d="M10 17.5h10"/><path d="m3.5 6.5 1.5 1.5 2.5-3"/><path d="m3.5 12 1.5 1.5 2.5-3"/><path d="m3.5 17.5 1.5 1.5 2.5-3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4"/><path d="M16 3v4"/></symbol>
     <symbol id="i-add" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
     <symbol id="i-used" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/></symbol>
@@ -272,14 +273,20 @@
             </div>
             <div class="field">
               <label for="product-date" data-i18n="dateBought">Date bought or opened</label>
-              <input id="product-date" type="date" required />
+              <div class="date-field">
+                <input id="product-date" type="date" required />
+                <span class="date-shown" aria-hidden="true"><span class="date-text"></span><svg class="icon"><use href="#i-calendar"/></svg></span>
+              </div>
             </div>
           </div>
 
           <p class="estimate" id="estimate-preview" aria-live="polite"></p>
           <div class="field">
             <label for="product-expiry" data-i18n="expiryDate">Expiry date</label>
-            <input id="product-expiry" type="date" aria-describedby="estimate-preview" />
+            <div class="date-field">
+              <input id="product-expiry" type="date" aria-describedby="estimate-preview" />
+              <span class="date-shown" aria-hidden="true"><span class="date-text"></span><svg class="icon"><use href="#i-calendar"/></svg></span>
+            </div>
           </div>
           <div class="notice" data-i18n="notice">Expiry dates are estimates from a simple rule table. Always follow the product label and check the food itself; an app estimate cannot confirm food safety.</div>
 

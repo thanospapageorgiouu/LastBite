@@ -201,6 +201,8 @@ The Add form suggests a category when you type a name. For "Chicken", it selects
 
 Ticking an item off the shopping list also saves typing it again. LastBite adds it to the fridge as unopened and bought today, estimates its expiry date and offers "Undo".
 
+Dates on the form read day, month and year (05/12/2026) in both languages, and you pick them from the phone's calendar. The calendar greys out days that make no sense: a purchase date after today or an expiry date before today. An estimate can still fall in the past, for example for chicken bought five days ago, so the app can warn you that it has probably gone off.
+
 ### 7.16 Using part of a product (our own review)
 
 In our first V2 build, using half a carton of milk meant either removing the whole carton or leaving it as it was. Now you can mark a quarter, half, three quarters or all of a product as used. The card can show "½ left", and the counter adds only the value of the half you used. Quarters let you make a quick estimate without measuring.

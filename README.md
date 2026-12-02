@@ -4,7 +4,7 @@ LastBite is a small phone app that keeps track of the food in your fridge, estim
 
 ## Features
 
-- Add a product with its name, storage state and the date you bought or opened it. LastBite guesses the category, estimates the expiry date from a table of common foods, shows what the estimate is based on, and lets you set your own date instead.
+- Add a product with its name, storage state and the date you bought or opened it. LastBite guesses the category, estimates the expiry date from a table of common foods, shows what the estimate is based on, and lets you set your own date instead. Dates read day/month/year, and the calendar won't offer a purchase date after today or an expiry date before today.
 - See what to use first on the home page. A banner lists anything that expires today or tomorrow or has already expired, and the Fridge menu item shows how many there are.
 - Edit products, mark all or part of them as used, or remove them. A message with an Undo button stays up for six seconds after each change.
 - Browse 18 recipes, including Greek dishes, ranked by how many of their ingredients you have and how soon those expire. Ingredients match by keyword, so "Chicken", "chicken thighs" and "Chicken breast" all count as chicken.

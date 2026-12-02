@@ -418,6 +418,8 @@ const daysBetween = (from, to) => Math.round((parseDate(to) - parseDate(from)) /
 const daysLeft = (f) => daysBetween(today(), f.expires);
 
 const formatDate = (iso) => dateFormat.format(parseDate(iso));
+// Form fields show dates as dd/mm/yyyy in both languages.
+const numericDate = (iso) => iso.split("-").reverse().join("/");
 function relativeDays(n) {
   if (n === 0) return t("relToday");
   if (n === 1) return t("relTomorrow");
@@ -1104,7 +1106,7 @@ function showError(input, message) {
     el = document.createElement("p");
     el.id = id;
     el.className = "field-error";
-    input.after(el);
+    (input.closest(".date-field") || input).after(el);
   }
   if (el) {
     el.textContent = message;
@@ -1156,6 +1158,7 @@ function updateEstimate() {
     expiryTouched = false;
     expiryInput.value = est.expires;
   }
+  limitDates();
   const expires = expiryInput.value;
   const n = daysBetween(today(), expires);
   const own = expiryTouched && expires !== est.expires;
@@ -1163,6 +1166,21 @@ function updateEstimate() {
     ${t(n < 0 ? "expiredWord" : "expiresWord")} <strong>${formatDate(expires)}</strong>, ${relativeDays(n)}
     <span class="basis">(${own ? t("yourDate", formatDate(est.expires)) : escapeHtml(t("basedOn", basisText(est)))})</span>
     ${own ? `<button type="button" class="text-link" data-use-estimate>${t("useEstimate")}</button>` : ""}`;
+}
+
+// Nothing can be bought in the future, and an expiry date you pick can't be before today.
+// The calendar greys out the other days. An estimate can still land in the past (food bought
+// days ago), so the app can warn that it has probably gone off.
+function limitDates() {
+  const now = today();
+  byId("product-date").max = now;
+  byId("product-expiry").min = now;
+  document.querySelectorAll(".date-field input").forEach((input) => {
+    const shown = input.nextElementSibling;
+    const ok = isDate(input.value);
+    shown.querySelector(".date-text").textContent = ok ? numericDate(input.value) : t("datePlaceholder");
+    shown.classList.toggle("is-empty", !ok);
+  });
 }
 
 function resetForm() {
@@ -1205,8 +1223,12 @@ function saveFood(event) {
   const date = byId("product-date");
   const expiry = byId("product-expiry");
   showError(name, name.value.trim() ? "" : t("errName"));
-  showError(date, isDate(date.value) ? "" : t("errDate"));
-  showError(expiry, isDate(expiry.value) ? "" : t("errExpiry"));
+  const now = today();
+  // Editing a product that has already expired keeps its old date unless the user changes it.
+  const before = foods.find((f) => f.id === editingId)?.expires;
+  const tooEarly = expiryTouched && expiry.value < now && expiry.value !== before;
+  showError(date, !isDate(date.value) ? t("errDate") : date.value > now ? t("errDateFuture") : "");
+  showError(expiry, !isDate(expiry.value) ? t("errExpiry") : tooEarly ? t("errExpiryPast") : "");
   if (focusFirstError(byId("add-form"))) return;
   updateEstimate();
   const v = formValues();
@@ -1494,6 +1516,7 @@ const clickActions = {
   undo: () => runUndo(),
   useEstimate: () => {
     expiryTouched = false;
+    showError(byId("product-expiry"), "");
     updateEstimate();
   },
   skipName: () => skipName(),
@@ -1566,6 +1589,21 @@ byId("import-file").addEventListener("change", (event) => {
   event.target.value = "";
   if (file) readBackup(file);
 });
+// The date fields are for picking only: typed digits would land in the browser's hidden boxes,
+// which are often month first. Enter or Space opens the calendar; Alt+Down still works too.
+document.querySelectorAll(".date-field input").forEach((input) =>
+  input.addEventListener("keydown", (event) => {
+    if (["Tab", "Escape"].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    if (event.key === "Enter" || event.key === " ") {
+      try {
+        input.showPicker();
+      } catch {
+        // Not allowed here (for example inside a preview frame); a click still opens it.
+      }
+    }
+  }),
+);
 byId("product-expiry").addEventListener("input", () => {
   expiryTouched = true;
   updateEstimate();
