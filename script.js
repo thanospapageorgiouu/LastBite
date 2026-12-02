@@ -1,4 +1,4 @@
-// FreshMind — mockup logic
+// LastBite: mockup logic
 // Demo data only. The mockup does not run a real ML model or food-safety assessment.
 
 /* ---------- Data ---------- */
