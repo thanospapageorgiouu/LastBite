@@ -357,13 +357,44 @@ const recipes = [
   },
 ];
 
+// Title and subtitle keys for each screen's header (text in i18n.js).
 const screenTitles = {
-  fridge: ["My fridge", "Manage your ingredients and their estimated freshness."],
-  recipes: ["Smart recipes", "Find something delicious using what you already have."],
-  list: ["Shopping list", "What you still need to buy."],
-  add: ["Add a product", "Keep your fridge up to date."],
-  profile: ["Your profile", "Your name, diet and allergies."],
+  fridge: ["titleFridge", "subFridge"],
+  recipes: ["titleRecipes", "subRecipes"],
+  list: ["titleList", "subList"],
+  add: ["titleAdd", "subAdd"],
+  profile: ["titleProfile", "subProfile"],
 };
+
+/* ---------- Language ---------- */
+
+// Stored values (categories, states, recipe keywords) stay in English; only what is shown is translated.
+const CATEGORY_KEYS = { Vegetables: "catVegetables", Fruit: "catFruit", Dairy: "catDairy", "Meat & fish": "catMeat", Pantry: "catPantry", Other: "catOther" };
+const STATE_KEYS = { Unopened: "stateUnopened", Opened: "stateOpened", "Fresh produce": "stateFresh" };
+const DIET_KEYS = { vegetarian: "dietVegetarian", vegan: "dietVegan" };
+const ALLERGEN_KEYS = { dairy: "allergyDairy", eggs: "allergyEggs", gluten: "allergyGluten", nuts: "allergyNuts", fish: "allergyFish" };
+
+const browserLang = () => ((navigator.languages || [navigator.language]).some((l) => /^el\b/i.test(l)) ? "el" : "en");
+let lang = "en";
+let dateFormat, euros;
+
+function setLanguage(code) {
+  lang = code === "el" ? "el" : "en";
+  const locale = lang === "el" ? "el-GR" : "en-GB";
+  dateFormat = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" });
+  euros = new Intl.NumberFormat(lang === "el" ? "el-GR" : "en-IE", { style: "currency", currency: "EUR" });
+}
+
+function t(key, ...args) {
+  const value = STRINGS[lang][key] ?? STRINGS.en[key] ?? key;
+  return typeof value === "function" ? value(...args) : value;
+}
+
+const categoryLabel = (c) => t(CATEGORY_KEYS[c] || "catOther");
+const stateLabel = (s) => t(STATE_KEYS[s] || "stateFresh");
+const keywordLabel = (k) => (lang === "el" ? KEYWORD_LABELS_EL[k] || k : k);
+const extraLabel = (x) => (lang === "el" ? EXTRA_LABELS_EL[x] || x : x);
+const recipeText = (r) => (lang === "el" && RECIPES_EL[r.id]) || r;
 
 /* ---------- Dates (always local, never UTC) ---------- */
 
@@ -386,13 +417,12 @@ function addDays(iso, n) {
 const daysBetween = (from, to) => Math.round((parseDate(to) - parseDate(from)) / 86400000);
 const daysLeft = (f) => daysBetween(today(), f.expires);
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" });
 const formatDate = (iso) => dateFormat.format(parseDate(iso));
 function relativeDays(n) {
-  if (n === 0) return "today";
-  if (n === 1) return "tomorrow";
-  if (n === -1) return "yesterday";
-  return n > 0 ? `in ${n} days` : `${-n} days ago`;
+  if (n === 0) return t("relToday");
+  if (n === 1) return t("relTomorrow");
+  if (n === -1) return t("relYesterday");
+  return n > 0 ? t("relIn", n) : t("relAgo", -n);
 }
 
 /* ---------- Saving ---------- */
@@ -416,19 +446,19 @@ const store = {
   },
 };
 
-const DEFAULT_PROFILE = { name: "", skippedName: false, diet: "none", allergies: [] };
+const DEFAULT_PROFILE = { name: "", skippedName: false, diet: "none", allergies: [], lang: "" };
 const isDate = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
 
 function seedFoods() {
   const start = today();
   return DEMO_FOODS.map(([name, emoji, category, days, quantity, state], i) => ({
     id: i + 1,
-    name,
+    name: lang === "el" ? DEMO_FOODS_EL[i][0] : name,
     emoji,
     category,
     added: start,
     expires: addDays(start, days),
-    quantity,
+    quantity: lang === "el" ? DEMO_FOODS_EL[i][1] : quantity,
     state,
     overridden: true,
   }));
@@ -449,9 +479,11 @@ function loadStats() {
   return saved && saved.month === thisMonth() && Number.isFinite(saved.saved) ? saved : freshStats();
 }
 
-let foods = loadFoods();
 let profile = { ...DEFAULT_PROFILE, ...store.get("profile", {}) };
 if (!Array.isArray(profile.allergies)) profile.allergies = [];
+if (!profile.lang) profile.lang = browserLang();
+setLanguage(profile.lang);
+let foods = loadFoods();
 let list = (store.get("list", []) || []).filter((item) => item && typeof item.name === "string");
 let stats = loadStats();
 
@@ -478,10 +510,17 @@ function singular(word) {
   if (word.endsWith("s") && !word.endsWith("ss")) return word.slice(0, -1);
   return word;
 }
-const wordsOf = (text) => text.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean).map(singular);
+// Lowercase, without accents, and with Greek final sigma made regular, so "Ντομάτες" and "ντοματες" are the same word.
+const normalize = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ς/g, "σ");
+const wordsOf = (text) => normalize(text).split(/[^\p{L}]+/u).filter(Boolean).map(singular);
+const GREEK_WORDS = Object.fromEntries(Object.entries(GREEK_KEYWORDS).map(([k, words]) => [k, words.map(normalize)]));
 
 // Whole-word match that ignores case and plural endings: "Chicken breast" and "chicken thighs" match "chicken".
-const matches = (productName, keyword) => wordsOf(productName).includes(singular(keyword));
+// Greek names match through their listed singular and plural forms: "Στήθος κοτόπουλο" matches "chicken".
+function matches(productName, keyword) {
+  const words = wordsOf(productName);
+  return words.includes(singular(keyword)) || (GREEK_WORDS[keyword] || []).some((w) => words.includes(w));
+}
 
 function shelfRow(name) {
   for (const row of SHELF_LIFE) {
@@ -495,10 +534,15 @@ function estimate(name, category, state, added) {
   const i = Math.max(0, STATES.indexOf(state));
   const found = shelfRow(name);
   const days = found ? found.row.days[i] : CATEGORIES[category].days[i];
-  const basis = found
-    ? `${STATE_WORDS[state]} ${found.key}`
-    : `${STATE_WORDS[state]} ${category.toLowerCase()}, category default`;
-  return { expires: addDays(added, days), days, basis };
+  return { expires: addDays(added, days), days, key: found && found.key, category, state };
+}
+
+// What the estimate was based on, e.g. "opened milk" or "γάλα (ανοιγμένο)".
+function basisText(est) {
+  const state = lang === "el" ? stateLabel(est.state).toLowerCase() : STATE_WORDS[est.state];
+  return est.key
+    ? t("basisKeyword", state, keywordLabel(est.key))
+    : t("basisCategory", state, categoryLabel(est.category).toLowerCase());
 }
 
 function emojiFor(name, category) {
@@ -507,14 +551,12 @@ function emojiFor(name, category) {
 }
 
 const valueOf = (f) => (CATEGORIES[f.category] || CATEGORIES.Other).value;
-const euros = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
 const money = (n) => euros.format(n);
 const isUrgent = (f) => daysLeft(f) <= 2;
 const needsAlert = (f) => daysLeft(f) <= 1;
 const hasIngredient = (keyword) => foods.some((f) => matches(f.name, keyword));
 const hasUrgentIngredient = (keyword) => foods.some((f) => matches(f.name, keyword) && isUrgent(f));
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 // A recipe clashes with the profile if it does not suit the diet or contains a chosen allergen.
 function allowed(r) {
@@ -539,7 +581,7 @@ function rankedRecipes() {
 }
 
 function missingFor(r) {
-  return r.ingredients.filter((k) => !hasIngredient(k)).map(capitalize).concat(r.extra);
+  return r.ingredients.filter((k) => !hasIngredient(k)).map((k) => capitalize(keywordLabel(k))).concat(r.extra.map(extraLabel));
 }
 
 function escapeHtml(s) {
@@ -550,12 +592,13 @@ function escapeHtml(s) {
 
 function daysLabel(f) {
   const n = daysLeft(f);
-  if (n < 0) return "Expired";
-  if (n === 0) return "Today";
-  return `${n}d left`;
+  if (n < 0) return t("badgeExpired");
+  if (n === 0) return t("badgeToday");
+  return t("badgeDays", n);
 }
 
 const STATE_ICONS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh" };
+const quantityLabel = (f) => (!f.quantity ? categoryLabel(f.category) : f.quantity === "Not specified" ? t("notSpecified") : f.quantity);
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
 function foodCard(f, withActions = false) {
@@ -563,9 +606,9 @@ function foodCard(f, withActions = false) {
   const n = daysLeft(f);
   const actions = withActions
     ? `<div class="card-actions">
-        <button type="button" data-edit="${f.id}" aria-label="Edit ${name}" title="Edit">${icon("edit")}</button>
-        <button type="button" data-used="${f.id}" aria-label="Mark ${name} as used" title="Used">${icon("used")}</button>
-        <button type="button" data-remove="${f.id}" aria-label="Remove ${name}" title="Remove">${icon("remove")}</button>
+        <button type="button" data-edit="${f.id}" aria-label="${t("editAria", name)}" title="${t("edit")}">${icon("edit")}</button>
+        <button type="button" data-used="${f.id}" aria-label="${t("usedAria", name)}" title="${t("used")}">${icon("used")}</button>
+        <button type="button" data-remove="${f.id}" aria-label="${t("removeAria", name)}" title="${t("remove")}">${icon("remove")}</button>
       </div>`
     : "";
   return `
@@ -573,9 +616,9 @@ function foodCard(f, withActions = false) {
       <div class="food-emoji" aria-hidden="true">${f.emoji || emojiFor(f.name, f.category)}</div>
       <div class="food-info">
         <strong>${name}</strong>
-        <small>${escapeHtml(f.quantity || f.category)} · <span class="state">${icon(STATE_ICONS[f.state] || "fresh")}${escapeHtml(f.state)}</span></small>
+        <small>${escapeHtml(quantityLabel(f))} · <span class="state">${icon(STATE_ICONS[f.state] || "fresh")}${escapeHtml(stateLabel(f.state))}</span></small>
       </div>
-      <span class="days ${isUrgent(f) ? "urgent" : ""} ${n < 0 ? "expired" : ""}" title="Expires ${formatDate(f.expires)}">${daysLabel(f)}</span>
+      <span class="days ${isUrgent(f) ? "urgent" : ""} ${n < 0 ? "expired" : ""}" title="${t("expiresOn", formatDate(f.expires))}">${daysLabel(f)}</span>
       ${actions}
     </div>`;
 }
@@ -583,21 +626,19 @@ function foodCard(f, withActions = false) {
 function recipeCard(r) {
   const available = r.ingredients.filter(hasIngredient).length;
   const urgent = r.ingredients.filter(hasUrgentIngredient).length;
-  const match = urgent
-    ? `★ Uses ${plural(urgent, "priority ingredient")}`
-    : `${Math.round((available / r.ingredients.length) * 100)}% ingredient match`;
+  const match = urgent ? t("usesPriority", urgent) : t("matchPercent", Math.round((available / r.ingredients.length) * 100));
   return `
     <article class="recipe-card">
       <div class="recipe-heading">
         <div class="recipe-art" aria-hidden="true">${r.emoji}</div>
         <div>
-          <h3>${escapeHtml(r.name)}</h3>
-          <p>${r.time} min · ${available}/${r.ingredients.length} ingredients available</p>
+          <h3>${escapeHtml(recipeText(r).name)}</h3>
+          <p>${t("recipeMeta", r.time, available, r.ingredients.length)}</p>
         </div>
       </div>
       <div class="recipe-footer">
         <span class="match ${urgent ? "priority" : ""}">${match}</span>
-        <button class="text-link" data-recipe="${r.id}">View recipe →</button>
+        <button class="text-link" data-recipe="${r.id}">${t("viewRecipe")}</button>
       </div>
     </article>`;
 }
@@ -606,7 +647,7 @@ function hiddenNote(el) {
   const hidden = recipes.filter((r) => !allowed(r)).length;
   el.hidden = hidden === 0;
   el.innerHTML = hidden
-    ? `${plural(hidden, "recipe")} hidden by your preferences. <button class="text-link" data-screen="profile">Change</button>`
+    ? `${t("hiddenNote", hidden)} <button class="text-link" data-screen="profile">${t("change")}</button>`
     : "";
 }
 
@@ -614,18 +655,26 @@ function hiddenNote(el) {
 
 function greeting() {
   const hour = new Date().getHours();
-  const hello = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-  return profile.name ? `${hello}, ${profile.name}` : hello;
+  const hello = t(hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening");
+  return profile.name ? `${hello}, ${vocative(profile.name)}` : hello;
+}
+
+// Greek greetings use the vocative case for names: Δημήτρης becomes Δημήτρη, Ανδρέας becomes Ανδρέα.
+function vocative(name) {
+  if (lang !== "el" || !/[\u0370-\u03ff\u1f00-\u1fff]/.test(name)) return name;
+  return name.replace(/(ης|ας)$/u, (end) => end.charAt(0));
 }
 
 function renderHeader() {
   let title, subtitle;
-  if (currentScreen === "home") [title, subtitle] = [greeting(), "Here's what needs your attention today."];
-  else if (currentScreen === "add" && editingId !== null) [title, subtitle] = ["Edit product", "Change the details and save."];
-  else [title, subtitle] = screenTitles[currentScreen];
+  if (currentScreen === "home") [title, subtitle] = [greeting(), t("subHome")];
+  else if (currentScreen === "add" && editingId !== null) [title, subtitle] = [t("titleEdit"), t("subEdit")];
+  else [title, subtitle] = screenTitles[currentScreen].map((key) => t(key));
   byId("page-title").textContent = title;
   byId("page-subtitle").textContent = subtitle;
   byId("avatar").textContent = profile.name ? profile.name.charAt(0).toUpperCase() : "?";
+  byId("add-heading").textContent = editingId !== null ? t("titleEdit") : t("addHeading");
+  byId("add-submit").textContent = editingId !== null ? t("saveChanges") : t("addSubmit");
 }
 
 function renderAlerts() {
@@ -633,19 +682,19 @@ function renderAlerts() {
   const banner = byId("alert-banner");
   banner.hidden = alerts.length === 0;
   banner.innerHTML = alerts.length
-    ? `<strong>Check these now</strong>
+    ? `<strong>${t("checkNow")}</strong>
        <ul>${alerts
          .map((f) => {
            const n = daysLeft(f);
-           const when = n < 0 ? "expired" : n === 0 ? "expires today" : "expires tomorrow";
+           const when = t(n < 0 ? "alertExpired" : n === 0 ? "alertToday" : "alertTomorrow");
            return `<li><span>${escapeHtml(f.name)}</span> ${when}</li>`;
          })
          .join("")}</ul>
-       <button class="text-link" data-screen="fridge">Open fridge →</button>`
+       <button class="text-link" data-screen="fridge">${t("openFridge")}</button>`
     : "";
   document.querySelectorAll("[data-alert-count]").forEach((badge) => {
     badge.hidden = alerts.length === 0;
-    badge.innerHTML = `${alerts.length}<span class="sr-only"> need attention</span>`;
+    badge.innerHTML = `${alerts.length}<span class="sr-only">${t("needAttention")}</span>`;
   });
 }
 
@@ -658,10 +707,10 @@ function renderHome() {
   const priority = foods.slice().sort((a, b) => daysLeft(a) - daysLeft(b)).slice(0, 4);
   byId("priority-list").innerHTML = priority.length
     ? priority.map((f) => foodCard(f)).join("")
-    : '<div class="empty">Your fridge is empty. Add your first product.</div>';
+    : `<div class="empty">${t("emptyFridge")}</div>`;
   const picked = rankedRecipes().slice(0, 3);
   byId("home-recipes").innerHTML =
-    picked.map(recipeCard).join("") || '<div class="empty">No recipes match your preferences.</div>';
+    picked.map(recipeCard).join("") || `<div class="empty">${t("noPreferredRecipes")}</div>`;
   hiddenNote(byId("home-hidden"));
 }
 
@@ -674,7 +723,7 @@ function renderInventory() {
     .sort((a, b) => daysLeft(a) - daysLeft(b));
   byId("inventory-list").innerHTML = shown.length
     ? shown.map((f) => foodCard(f, true)).join("")
-    : '<div class="empty">No products match. Try another search or add a product.</div>';
+    : `<div class="empty">${t("noProductsMatch")}</div>`;
 }
 
 function renderRecipes() {
@@ -683,7 +732,7 @@ function renderRecipes() {
   if (filter === "quick") shown = shown.filter((r) => r.time <= 25);
   if (filter === "urgent") shown = shown.filter((r) => r.ingredients.some(hasUrgentIngredient));
   byId("recipe-list").innerHTML =
-    shown.map(recipeCard).join("") || '<div class="empty">No recipes found for this filter.</div>';
+    shown.map(recipeCard).join("") || `<div class="empty">${t("noRecipesFilter")}</div>`;
   hiddenNote(byId("recipes-hidden"));
 }
 
@@ -697,7 +746,7 @@ function renderList() {
       </li>`,
         )
         .join("")
-    : '<li class="empty">Your list is empty. Open a recipe and add what you are missing.</li>';
+    : `<li class="empty">${t("emptyList")}</li>`;
   byId("clear-list").disabled = list.length === 0;
 }
 
@@ -726,7 +775,7 @@ function showToast(message, undo = null) {
   byId("toast-region").innerHTML = `
     <div class="toast">
       <span>${escapeHtml(message)}</span>
-      ${undo ? '<span aria-hidden="true">·</span><button type="button" class="toast-action" data-undo>Undo</button>' : ""}
+      ${undo ? `<span aria-hidden="true">·</span><button type="button" class="toast-action" data-undo>${t("undo")}</button>` : ""}
     </div>`;
   startToastTimer();
 }
@@ -771,11 +820,11 @@ const ALLERGEN_ICONS = { dairy: "🥛", eggs: "🥚", gluten: "🌾", nuts: "�
 
 // Diet and allergen tags for the recipe window, with the same icons as the Profile screen.
 function dietTags(r) {
-  const suits = r.diets.map((d) => `<span class="tag"><span aria-hidden="true">${DIET_ICONS[d]}</span> ${capitalize(d)}</span>`);
-  const contains = r.allergens.map((a) => `<span class="tag allergen"><span aria-hidden="true">${ALLERGEN_ICONS[a]}</span> ${capitalize(a)}</span>`);
+  const suits = r.diets.map((d) => `<span class="tag"><span aria-hidden="true">${DIET_ICONS[d]}</span> ${t(DIET_KEYS[d])}</span>`);
+  const contains = r.allergens.map((a) => `<span class="tag allergen"><span aria-hidden="true">${ALLERGEN_ICONS[a]}</span> ${t(ALLERGEN_KEYS[a])}</span>`);
   return [
-    suits.length ? `<span class="tag-label">Suits</span> ${suits.join("")}` : "",
-    `<span class="tag-label">Contains</span> ${contains.join("") || '<span class="tag">No listed allergens</span>'}`,
+    suits.length ? `<span class="tag-label">${t("suits")}</span> ${suits.join("")}` : "",
+    `<span class="tag-label">${t("contains")}</span> ${contains.join("") || `<span class="tag">${t("noAllergens")}</span>`}`,
   ].join(" ");
 }
 
@@ -784,24 +833,25 @@ function openRecipe(id) {
   if (!r) return;
   const have = r.ingredients.filter(hasIngredient);
   const missing = missingFor(r);
+  const text = recipeText(r);
   byId("recipe-modal-body").innerHTML = `
     <div class="modal-heading">
       <div class="big-emoji" aria-hidden="true">${r.emoji}</div>
-      <h2 id="recipe-modal-title">${escapeHtml(r.name)}</h2>
-      <button type="button" class="modal-close" data-close-modal aria-label="Close recipe">✕</button>
+      <h2 id="recipe-modal-title">${escapeHtml(text.name)}</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="${t("closeRecipe")}">✕</button>
     </div>
-    <p class="sub">${r.time} minutes · ${have.length} of ${r.ingredients.length} main ingredients available</p>
+    <p class="sub">${t("modalMeta", r.time, have.length, r.ingredients.length)}</p>
     <p class="tags">${dietTags(r)}</p>
-    <p>${escapeHtml(r.description)}</p>
-    <strong class="detail-label">You have</strong>
-    <div class="pill-list">${have.map((k) => `<span class="pill">✓ ${escapeHtml(capitalize(k))}</span>`).join("") || '<span class="sub">No main ingredients available yet</span>'}</div>
-    <strong class="detail-label gap">You'll also need</strong>
-    <div class="pill-list">${missing.map((i) => `<span class="pill missing">${escapeHtml(i)}</span>`).join("") || '<span class="sub">Nothing else</span>'}</div>
-    <h3>How to make it</h3>
-    <ol>${r.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+    <p>${escapeHtml(text.description)}</p>
+    <strong class="detail-label">${t("youHave")}</strong>
+    <div class="pill-list">${have.map((k) => `<span class="pill">✓ ${escapeHtml(capitalize(keywordLabel(k)))}</span>`).join("") || `<span class="sub">${t("noneYet")}</span>`}</div>
+    <strong class="detail-label gap">${t("alsoNeed")}</strong>
+    <div class="pill-list">${missing.map((i) => `<span class="pill missing">${escapeHtml(i)}</span>`).join("") || `<span class="sub">${t("nothingElse")}</span>`}</div>
+    <h3>${t("howTo")}</h3>
+    <ol>${text.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
     <div class="modal-actions">
-      <button type="button" class="btn" data-cook="${r.id}" ${have.length ? "" : "disabled"}>I cooked this</button>
-      <button type="button" class="btn outline" data-shop="${r.id}" ${missing.length ? "" : "disabled"}>Add missing to shopping list</button>
+      <button type="button" class="btn" data-cook="${r.id}" ${have.length ? "" : "disabled"}>${t("cooked")}</button>
+      <button type="button" class="btn outline" data-shop="${r.id}" ${missing.length ? "" : "disabled"}>${t("addMissing")}</button>
     </div>`;
   byId("recipe-modal").showModal();
 }
@@ -834,7 +884,7 @@ function removeFood(id) {
   const taken = takeFood(id);
   if (!taken) return;
   update();
-  showToast(`${taken.food.name} removed`, () => {
+  showToast(t("removedToast", taken.food.name), () => {
     restoreFoods([taken]);
     update();
   });
@@ -846,7 +896,7 @@ function useFood(id) {
   const value = daysLeft(taken.food) >= 0 ? valueOf(taken.food) : 0;
   addSaving(value);
   update();
-  showToast(`${taken.food.name} used${value ? `, ${money(value)} saved` : ""}`, () => {
+  showToast(t("usedToast", taken.food.name, value ? money(value) : ""), () => {
     restoreFoods([taken]);
     addSaving(-value);
     update();
@@ -871,7 +921,7 @@ function cookRecipe(id) {
   if (!removed.length) return;
   addSaving(value);
   update();
-  const message = `${r.name} cooked, ${plural(removed.length, "item")} used${value ? `, ${money(value)} saved` : ""}`;
+  const message = t("cookedToast", recipeText(r).name, removed.length, value ? money(value) : "");
   showToast(message, () => {
     restoreFoods(removed);
     addSaving(-value);
@@ -899,7 +949,7 @@ function addMissingToList(id, button) {
   if (!r) return;
   const added = addToList(missingFor(r));
   update();
-  button.textContent = added ? `✓ Added ${plural(added, "item")} to your list` : "✓ Already on your list";
+  button.textContent = added ? t("addedToList", added) : t("alreadyOnList");
   button.disabled = true;
 }
 
@@ -908,7 +958,7 @@ function clearList() {
   const old = list;
   list = [];
   update();
-  showToast("List cleared", () => {
+  showToast(t("listCleared"), () => {
     list = old;
     update();
   });
@@ -939,9 +989,9 @@ function updateEstimate() {
   const n = daysBetween(today(), expires);
   const own = expiryTouched && expires !== est.expires;
   byId("estimate-preview").innerHTML = `
-    ${n < 0 ? "Expired" : "Expires"} <strong>${formatDate(expires)}</strong>, ${relativeDays(n)}
-    <span class="basis">(${own ? `your date; the estimate was ${formatDate(est.expires)}` : `based on: ${escapeHtml(est.basis)}`})</span>
-    ${own ? '<button type="button" class="text-link" data-use-estimate>Use the estimate</button>' : ""}`;
+    ${t(n < 0 ? "expiredWord" : "expiresWord")} <strong>${formatDate(expires)}</strong>, ${relativeDays(n)}
+    <span class="basis">(${own ? t("yourDate", formatDate(est.expires)) : escapeHtml(t("basedOn", basisText(est)))})</span>
+    ${own ? `<button type="button" class="text-link" data-use-estimate>${t("useEstimate")}</button>` : ""}`;
 }
 
 function resetForm() {
@@ -949,8 +999,7 @@ function resetForm() {
   expiryTouched = false;
   byId("add-form").reset();
   byId("product-date").value = today();
-  byId("add-heading").textContent = "Add something to your fridge";
-  byId("add-submit").textContent = "Add to my fridge";
+  renderHeader();
   updateEstimate();
 }
 
@@ -970,8 +1019,6 @@ function startEdit(id) {
   byId("product-state").value = f.state;
   byId("product-expiry").value = f.expires;
   expiryTouched = Boolean(f.overridden);
-  byId("add-heading").textContent = "Edit product";
-  byId("add-submit").textContent = "Save changes";
   updateEstimate();
   navigate("add");
 }
@@ -1001,6 +1048,7 @@ function saveFood(event) {
 
 function fillProfile() {
   byId("profile-name").value = profile.name;
+  document.querySelectorAll('[name="lang"]').forEach((r) => (r.checked = r.value === lang));
   document.querySelectorAll('[name="diet"]').forEach((r) => (r.checked = r.value === profile.diet));
   document.querySelectorAll('[name="allergy"]').forEach((c) => (c.checked = profile.allergies.includes(c.value)));
   byId("reset-confirm").hidden = true;
@@ -1010,6 +1058,12 @@ function readProfile() {
   profile.name = byId("profile-name").value.trim();
   profile.diet = document.querySelector('[name="diet"]:checked')?.value || "none";
   profile.allergies = [...document.querySelectorAll('[name="allergy"]:checked')].map((c) => c.value);
+  const chosen = document.querySelector('[name="lang"]:checked')?.value || lang;
+  if (chosen !== lang) {
+    profile.lang = chosen;
+    setLanguage(chosen);
+    applyLanguage();
+  }
   update();
 }
 
@@ -1030,11 +1084,21 @@ function resetAll() {
   foods = seedFoods();
   list = [];
   stats = freshStats();
-  profile = { ...DEFAULT_PROFILE, allergies: [] };
+  profile = { ...DEFAULT_PROFILE, allergies: [], lang };
   saveAll();
   resetForm();
   navigate("home");
-  showToast("All data was reset to the demo products");
+  showToast(t("resetDone"));
+}
+
+// Swap the text written in index.html for the chosen language.
+function applyLanguage() {
+  document.documentElement.lang = lang;
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
+  document.querySelectorAll("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
+  if (byId("add-form")) updateEstimate();
 }
 
 /* ---------- Events ---------- */
@@ -1112,5 +1176,6 @@ byId("shopping-list").addEventListener("change", (event) => {
 /* ---------- Start ---------- */
 
 saveAll(); // stores the demo data on the first visit
+applyLanguage();
 resetForm();
 renderAll();
