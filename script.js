@@ -507,7 +507,8 @@ function emojiFor(name, category) {
 }
 
 const valueOf = (f) => (CATEGORIES[f.category] || CATEGORIES.Other).value;
-const money = (n) => `€${n.toFixed(2)}`;
+const euros = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+const money = (n) => euros.format(n);
 const isUrgent = (f) => daysLeft(f) <= 2;
 const needsAlert = (f) => daysLeft(f) <= 1;
 const hasIngredient = (keyword) => foods.some((f) => matches(f.name, keyword));
