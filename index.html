@@ -2,180 +2,464 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5f7ef" />
-  <title>FreshMind — Smart food management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#EDF2F3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#192D36" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="apple-mobile-web-app-title" content="LastBite" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="description" content="LastBite tracks what is in your fridge and suggests recipes that use food before it goes off." />
+  <title>LastBite: use your food before it goes off</title>
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
+<svg class="icon-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></symbol>
+    <symbol id="i-fridge" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14"/><path d="M8.5 5.5v2"/><path d="M8.5 13v3"/></symbol>
+    <symbol id="i-recipes" viewBox="0 0 24 24"><path d="M4 11h16v3.5a5.5 5.5 0 0 1-5.5 5.5h-5A5.5 5.5 0 0 1 4 14.5z"/><path d="M2 11h20"/><path d="M9 7.5c0-1.2 1.2-1.6 1.2-3"/><path d="M14 7.5c0-1.2 1.2-1.6 1.2-3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6.5h10"/><path d="M10 12h10"/><path d="M10 17.5h10"/><path d="m3.5 6.5 1.5 1.5 2.5-3"/><path d="m3.5 12 1.5 1.5 2.5-3"/><path d="m3.5 17.5 1.5 1.5 2.5-3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4"/><path d="M16 3v4"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-used" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/></symbol>
+    <symbol id="i-remove" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 3.5h4"/><path d="m6 7 1 13h10l1-13"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/></symbol>
+    <symbol id="i-unopened" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/></symbol>
+    <symbol id="i-opened" viewBox="0 0 24 24"><path d="M4.5 10v9.5h15V10"/><path d="M4.5 10 2 5.5h7.5l2.5 4.5"/><path d="M19.5 10 22 5.5h-7.5L12 10"/><path d="M4.5 10h15"/></symbol>
+    <symbol id="i-fresh" viewBox="0 0 24 24"><path d="M5 19.5C5 11 11 5 20 4.5 20 13.5 14 19.5 5.5 19.5"/><path d="M5 19.5c2.5-4 6-7.5 10-9.5"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 64 64"><path style="fill: var(--logo-rim, #192D36)" transform="rotate(-7 32 32)" d="M 8,8
+    C 11,4 14,4 17,7 Q 20,10 23,7 Q 27,3 31,7 Q 34,10 38,6
+    C 36,14 40,20 47,19 C 45,27 51,32 58,30
+    Q 54,35 57,38 Q 61,42 57,46 Q 54,49 57,52
+    C 61,57 56,60 52,57 Q 48,54 45,57 Q 41,61 37,57
+    Q 34,54 31,57 Q 27,61 23,57 Q 20,54 17,57
+    C 11,61 4,58 7,53 Q 10,49 7,46 Q 3,42 7,38
+    Q 10,35 7,32 Q 3,28 7,24 Q 10,21 7,18 Q 3,13 8,8 Z"/><path style="fill: var(--logo-filling, #F6DB77)" transform="rotate(-7 32 32)" d="M 17,29 Q 17,18 28,18 H 32
+    C 32,25 36,29 42,30 Q 43,34 47,36
+    Q 47,47 36,47 H 28 Q 17,47 17,36 Z"/></symbol>
+  </defs>
+</svg>
+<a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
 <div class="app">
   <aside>
-    <div class="brand"><span class="brand-mark">✳</span> freshmind</div>
-    <div class="nav-label">Workspace</div>
-    <nav class="nav">
-      <button class="active" data-screen="home"><span>⌂</span> Overview</button>
-      <button data-screen="fridge"><span>▣</span> My fridge</button>
-      <button data-screen="recipes"><span>♨</span> Smart recipes</button>
-      <button data-screen="add"><span>＋</span> Add product</button>
+    <div class="brand" translate="no"><svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg> LastBite</div>
+    <div class="brand-caption" data-i18n="caption">Your kitchen, made smarter</div>
+    <nav class="nav" aria-label="Main" data-i18n-label="navMain">
+      <button class="active" data-screen="home" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="#i-home"/></svg> <span data-i18n="navHome">Overview</span></button>
+      <button data-screen="fridge"><svg class="nav-icon" aria-hidden="true"><use href="#i-fridge"/></svg> <span data-i18n="navFridge">My fridge</span> <span class="nav-badge" data-alert-count hidden></span></button>
+      <button data-screen="recipes"><svg class="nav-icon" aria-hidden="true"><use href="#i-recipes"/></svg> <span data-i18n="navRecipes">Smart recipes</span></button>
+      <button data-screen="list"><svg class="nav-icon" aria-hidden="true"><use href="#i-list"/></svg> <span data-i18n="navList">Shopping list</span></button>
+      <button data-screen="add"><svg class="nav-icon" aria-hidden="true"><use href="#i-add"/></svg> <span data-i18n="navAdd">Add product</span></button>
     </nav>
     <div class="side-note">
-      <strong>Less waste, more taste.</strong><br />
-      FreshMind helps you use the food you already have, starting with the ingredients that need attention first.
+      <strong data-i18n="sideTitle">Less waste, more taste.</strong><br />
+      <span data-i18n="sideText">LastBite helps you use the food you already have, starting with the ingredients that need attention first.</span>
     </div>
   </aside>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <header class="top">
-      <div>
-        <div class="eyebrow">Your kitchen, made smarter</div>
-        <h1 id="page-title">Good morning, Alex 👋</h1>
+      <div class="brand mobile-brand" translate="no"><svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg> LastBite</div>
+      <div class="page-heading">
+        <h1 id="page-title">Good morning</h1>
         <div class="sub" id="page-subtitle">Here's what needs your attention today.</div>
       </div>
-      <div class="avatar">A</div>
+      <button class="avatar" id="avatar" data-screen="profile" aria-label="Open your profile" data-i18n-label="openProfile">?</button>
     </header>
 
     <!-- ========== Overview ========== -->
     <section class="screen active" id="home">
-      <div class="hero">
-        <div>
-          <div class="eyebrow">YOUR DAILY FOOD PLAN</div>
-          <h2>Make the most of what's fresh.</h2>
-          <p>You have ingredients that are best used soon. Let's turn them into something delicious.</p>
-          <button class="btn light" data-screen="recipes">See today's recipes →</button>
-        </div>
-        <div class="hero-icon">🥬</div>
-      </div>
+      <div class="alert" id="alert-banner" hidden></div>
 
       <div class="stats">
-        <div class="stat"><span class="label">In your fridge</span><strong id="total-count">8</strong><small>tracked ingredients</small></div>
-        <div class="stat"><span class="label">Use soon</span><strong id="urgent-count">3</strong><small>within the next 2 days</small></div>
-        <div class="stat"><span class="label">Waste avoided</span><strong>€18.40</strong><small>estimated this month</small></div>
+        <div class="stat"><span class="label" data-i18n="statFridge">In your fridge</span><strong id="total-count">0</strong><small data-i18n="statFridgeSub">tracked ingredients</small></div>
+        <div class="stat"><span class="label" data-i18n="statSoon">Use soon</span><strong id="urgent-count">0</strong><small data-i18n="statSoonSub">within the next 2 days</small></div>
+        <div class="stat"><span class="label" data-i18n="statSaved">Waste avoided</span><strong id="saved-amount">€0.00</strong><small data-i18n="statSavedSub">estimated, from food used before it expired</small></div>
       </div>
 
-      <div class="section-head">
-        <h3>Use these first</h3>
-        <button class="text-link" data-screen="fridge">View all →</button>
-      </div>
-      <div class="food-list" id="priority-list"></div>
+      <div class="home-columns">
+        <section>
+          <div class="fridge-note">
+            <svg class="magnet magnet-temple" aria-hidden="true" focusable="false" width="50" height="38" viewBox="0 0 50 38">
+              <g stroke="#203c5a" stroke-width="1.5" stroke-linejoin="round">
+                <path fill="#779bb2" d="M3 15 24 3l22 10v5l-3 1v10l3 2v4H3v-4l3-2V19l-3-1Z"/>
+                <path fill="#fff5d9" d="M3 13 24 2l22 11v3H3Z"/>
+                <path fill="#3977a1" d="m11 12 13-7 14 7Z"/>
+                <path fill="#fff5d9" d="M7 17h5l-1 12H8Zm10 0h5l-1 12h-3Zm10 0h5l-1 12h-3Zm10 0h5l-1 12h-3Z"/>
+                <path fill="#eed8ac" d="M5 29h39v3H5z"/>
+                <path fill="#467fab" d="M2 32h45v3H2z"/>
+              </g>
+              <path d="M5 13 24 3.5l13 6.4M8 17.8h3m6.8 0h3m6.8 0h3M4 32.7h35" fill="none" stroke="#fffdf3" stroke-linecap="round"/>
+              <path d="m9 20-.3 7m10.5-7-.3 7m10.3-7-.3 7m10.3-7-.3 7" fill="none" stroke="#cda671"/>
+            </svg>
+            <svg class="magnet magnet-fuji" aria-hidden="true" focusable="false" width="48" height="38" viewBox="0 0 48 38">
+              <ellipse cx="24" cy="20" rx="22" ry="16" fill="#804839"/>
+              <ellipse cx="24" cy="17.5" rx="22" ry="15.5" fill="#ffe5b4" stroke="#573e40" stroke-width="1.5"/>
+              <circle cx="32.5" cy="11.5" r="4.3" fill="#d55c46"/>
+              <path fill="#547d89" d="m5 21 9-5 6 4 6-4 16 6c-7 12-29 12-37-1Z"/>
+              <path fill="#294965" d="m8 25 8-7 6-9h4l6 9 8 6c-8 7-24 8-32 1Z"/>
+              <path fill="#fff9e6" d="m17 17 5-8h4l5 8-5-3-2 2-2-3Z"/>
+              <path d="M11 26q6-2 13 0t13-1M17 29q4-1 9 0" fill="none" stroke="#a9d0c8" stroke-linecap="round"/>
+              <ellipse cx="24" cy="17.5" rx="20.7" ry="14.1" fill="none" stroke="#dcaf79"/>
+              <path d="M5.2 13.8C7.2 8.3 14.3 4.7 22 4.2" fill="none" stroke="#fff9e6" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+            <svg class="magnet magnet-paris" aria-hidden="true" focusable="false" width="44" height="50" viewBox="0 0 44 50">
+              <path fill="#74563b" d="M4 46v-4h3q10-11 13-34V5h4v3q3 23 13 34h3v5H4Z"/>
+              <path fill="#e2bb70" stroke="#674a39" stroke-linejoin="round" d="M4 44v-3h4q9-10 12-32V6h1V2h2v4h1v3q3 22 12 32h4v3H28v-3h2q-8-13-16 0h2v3Z"/>
+              <path d="m22 13-2.5 9h5ZM19 26l-2 6 8-6 2 6Z" fill="#6c5347"/>
+              <path d="M17 23h10v2H17Zm-4 10h18v2H13Z" fill="#3b6373" stroke="#554839" stroke-width=".7"/>
+              <path d="M8 41.5q7-8 9.5-16M20.7 16 22 8M14 33.4h14M5 42h6" fill="none" stroke="#fff0bc" stroke-linecap="round"/>
+            </svg>
+            <svg class="magnet magnet-london" aria-hidden="true" focusable="false" width="32" height="48" viewBox="0 0 32 48">
+              <path fill="#653639" d="M3 46V8l3-1q10-12 21-1l3 2v38Z"/>
+              <path fill="#bd4242" stroke="#652f32" stroke-linejoin="round" d="M3 43V8h2q2-6 10-6t10 6h2v35Z"/>
+              <path fill="#fff1cd" stroke="#892f33" d="M6 9h18v5H6z"/>
+              <path fill="#72939c" stroke="#783737" d="M7 17h16v22H7z"/>
+              <path d="M12.5 17v22m5-22v22M7 24h16M7 31h16" fill="none" stroke="#a73939" stroke-width="1.8"/>
+              <path d="m8 22 3-4m3 11 2.5-3.5m2.5 12 3-4.5" fill="none" stroke="#dae1d9"/>
+              <path d="M7 6.8q3-4 9-3.6M4.6 10v27M5 41.5h15" fill="none" stroke="#ffac84" stroke-linecap="round"/>
+            </svg>
+            <div class="section-head">
+              <h2 data-i18n="useFirst">Use these first</h2>
+              <button class="text-link" data-screen="fridge" data-i18n="viewAll">View all →</button>
+            </div>
+            <div class="food-list" id="priority-list"></div>
+          </div>
 
-      <div class="section-head">
-        <h3>Picked for your fridge</h3>
-        <button class="text-link" data-screen="recipes">All recipes →</button>
+          <form class="name-card" id="name-form" hidden>
+            <label for="name-input" data-i18n="nameQuestion">What should we call you?</label>
+            <p class="sub" data-i18n="nameHelp">We use it to greet you. You can change it later in your profile.</p>
+            <div class="name-row">
+              <div class="name-field">
+                <input id="name-input" autocomplete="given-name" maxlength="40" placeholder="Your first name" data-i18n-ph="namePlaceholder" required />
+              </div>
+              <button type="submit" class="btn" data-i18n="save">Save</button>
+              <button type="button" class="btn outline" data-skip-name data-i18n="skipName">Skip</button>
+            </div>
+          </form>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <h2 data-i18n="picked">Picked for your fridge</h2>
+            <button class="text-link" data-screen="recipes" data-i18n="allRecipes">All recipes →</button>
+          </div>
+          <div class="recipe-grid" id="home-recipes"></div>
+          <p class="hidden-note" id="home-hidden" hidden></p>
+        </section>
       </div>
-      <div class="recipe-grid" id="home-recipes"></div>
     </section>
 
     <!-- ========== My fridge ========== -->
     <section class="screen" id="fridge">
       <div class="section-head flush">
         <div>
-          <h3>Your fridge inventory</h3>
-          <div class="sub">A clear view of what you have and what to use next.</div>
+          <h2 data-i18n="fridgeTitle">Your fridge inventory</h2>
+          <div class="sub" data-i18n="fridgeSub">A clear view of what you have and what to use next.</div>
         </div>
-        <button class="btn" data-screen="add">＋ Add product</button>
+        <button class="btn" data-screen="add" data-i18n="addProductButton">＋ Add product</button>
       </div>
 
       <div class="toolbar">
-        <input class="search" id="food-search" placeholder="Search ingredients..." />
-        <select id="food-filter" class="narrow">
-          <option value="all">All products</option>
-          <option value="urgent">Use soon</option>
-          <option value="fresh">Still fresh</option>
-        </select>
+        <div class="field">
+          <label for="food-search" data-i18n="searchLabel">Search ingredients</label>
+          <input class="search" id="food-search" type="search" placeholder="Search ingredients…" data-i18n-ph="searchPlaceholder" />
+        </div>
+        <div class="field">
+          <label for="food-filter" data-i18n="filterProducts">Filter products</label>
+          <select id="food-filter" class="narrow">
+            <option value="all" data-i18n="filterAll">All products</option>
+            <option value="urgent" data-i18n="filterSoon">Use soon</option>
+            <option value="fresh" data-i18n="filterFresh">Still fresh</option>
+          </select>
+        </div>
       </div>
 
       <div class="inventory" id="inventory-list"></div>
-      <div class="notice">Shelf-life dates are illustrative estimates for this prototype. Always follow the product label and check food condition; an app estimate cannot confirm food safety.</div>
+      <div class="notice" data-i18n="notice">Expiry dates are estimates from a simple rule table. Always follow the product label and check the food itself; an app estimate cannot confirm food safety.</div>
     </section>
 
     <!-- ========== Smart recipes ========== -->
     <section class="screen" id="recipes">
       <div class="section-head flush">
         <div>
-          <h3>Recipes for your ingredients</h3>
-          <div class="sub">Ranked to help you use priority ingredients first.</div>
+          <h2 data-i18n="recipesTitle">Recipes for your ingredients</h2>
+          <div class="sub" data-i18n="recipesSub">Ranked to help you use priority ingredients first.</div>
         </div>
+        <button class="btn" id="new-recipe" data-new-recipe data-i18n="newRecipe">＋ New recipe</button>
       </div>
 
       <div class="toolbar">
-        <select id="recipe-filter">
-          <option value="all">All recipes</option>
-          <option value="quick">Under 25 minutes</option>
-          <option value="urgent">Uses priority ingredients</option>
-        </select>
+        <div class="field">
+          <label for="recipe-filter" data-i18n="filterRecipes">Filter recipes</label>
+          <select id="recipe-filter">
+            <option value="all" data-i18n="recipesAll">All recipes</option>
+            <option value="quick" data-i18n="recipesQuick">Under 25 minutes</option>
+            <option value="urgent" data-i18n="recipesPriority">Uses priority ingredients</option>
+          </select>
+        </div>
       </div>
 
       <div class="recipe-grid spaced" id="recipe-list"></div>
-      <div id="recipe-detail"></div>
+      <p class="hidden-note" id="recipes-hidden" hidden></p>
     </section>
 
-    <!-- ========== Add product ========== -->
+    <!-- ========== Shopping list ========== -->
+    <section class="screen" id="list">
+      <div class="section-head flush">
+        <div>
+          <h2 data-i18n="listTitle">Shopping list</h2>
+          <div class="sub" data-i18n="listSub">Missing ingredients from recipes land here.</div>
+        </div>
+        <button class="btn outline" id="clear-list" data-clear-list data-i18n="clearList">Clear list</button>
+      </div>
+
+      <form class="toolbar" id="list-form">
+        <div class="field">
+          <label for="list-input" data-i18n="listLabel">Add an item to your list</label>
+          <input class="search" id="list-input" placeholder="Add an item…" data-i18n-ph="listPlaceholder" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" />
+        </div>
+        <button type="submit" class="btn" data-i18n="add">Add</button>
+      </form>
+
+      <ul class="shopping-list" id="shopping-list"></ul>
+    </section>
+
+    <!-- ========== Add or edit product ========== -->
     <section class="screen" id="add">
       <div class="section-head flush">
         <div>
-          <h3>Add something to your fridge</h3>
-          <div class="sub">Tell FreshMind what you bought or opened.</div>
+          <h2 id="add-heading">Add something to your fridge</h2>
+          <div class="sub" data-i18n="addSub">Tell LastBite what you bought or opened.</div>
         </div>
       </div>
 
       <div class="form-panel">
-        <form id="add-form">
+        <form id="add-form" novalidate>
           <div class="form-grid">
             <div class="field">
-              <label for="product-name">Product name</label>
-              <input id="product-name" placeholder="e.g. Greek yogurt" required />
+              <label for="product-name" data-i18n="productName">Product name</label>
+              <input id="product-name" placeholder="e.g. Greek yogurt" data-i18n-ph="productPlaceholder" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" required />
             </div>
             <div class="field">
-              <label for="product-category">Category</label>
+              <label for="product-category" data-i18n="category">Category</label>
               <select id="product-category">
-                <option>Vegetables</option>
-                <option>Fruit</option>
-                <option>Dairy</option>
-                <option>Meat &amp; fish</option>
-                <option>Pantry</option>
-                <option>Other</option>
+                <option value="Vegetables" data-i18n="catVegetables">Vegetables</option>
+                <option value="Fruit" data-i18n="catFruit">Fruit</option>
+                <option value="Dairy" data-i18n="catDairy">Dairy</option>
+                <option value="Meat &amp; fish" data-i18n="catMeat">Meat &amp; fish</option>
+                <option value="Pantry" data-i18n="catPantry">Pantry</option>
+                <option value="Other" data-i18n="catOther">Other</option>
               </select>
+              <p class="hint" id="category-hint" data-i18n="categoryGuessed" hidden>Category guessed from the name</p>
             </div>
             <div class="field">
-              <label for="product-date">Purchase / opened date</label>
-              <input id="product-date" type="date" required />
+              <label for="product-quantity" data-i18n="quantity">Quantity</label>
+              <input id="product-quantity" placeholder="e.g. 500 g" data-i18n-ph="quantityPlaceholder" maxlength="30" autocomplete="off" enterkeyhint="next" />
             </div>
             <div class="field">
-              <label for="product-days">Estimated days remaining</label>
-              <input id="product-days" type="number" min="1" max="365" value="5" required />
-            </div>
-            <div class="field">
-              <label for="product-quantity">Quantity</label>
-              <input id="product-quantity" placeholder="e.g. 500 g" />
-            </div>
-            <div class="field">
-              <label for="product-state">Storage state</label>
+              <label for="product-state" data-i18n="storageState">Storage state</label>
               <select id="product-state">
-                <option>Opened</option>
-                <option>Unopened</option>
-                <option>Fresh</option>
+                <option value="Unopened" data-i18n="stateUnopened">Unopened</option>
+                <option value="Opened" data-i18n="stateOpened">Opened</option>
+                <option value="Fresh produce" data-i18n="stateFresh">Fresh produce</option>
               </select>
+            </div>
+            <div class="field">
+              <label for="product-date" data-i18n="dateBought">Date bought or opened</label>
+              <div class="date-field">
+                <input id="product-date" type="date" required />
+                <span class="date-shown" aria-hidden="true"><span class="date-text"></span><svg class="icon"><use href="#i-calendar"/></svg></span>
+              </div>
             </div>
           </div>
 
-          <div class="notice">For this demo, enter an estimated number of days. A future version can calculate this using a trained prediction model and storage conditions.</div>
+          <p class="estimate" id="estimate-preview" aria-live="polite"></p>
+          <div class="field">
+            <label for="product-expiry" data-i18n="expiryDate">Expiry date</label>
+            <div class="date-field">
+              <input id="product-expiry" type="date" aria-describedby="estimate-preview" />
+              <span class="date-shown" aria-hidden="true"><span class="date-text"></span><svg class="icon"><use href="#i-calendar"/></svg></span>
+            </div>
+          </div>
+          <div class="notice" data-i18n="notice">Expiry dates are estimates from a simple rule table. Always follow the product label and check the food itself; an app estimate cannot confirm food safety.</div>
 
           <div class="form-actions">
-            <button type="button" class="btn outline" data-screen="fridge">Cancel</button>
-            <button type="submit" class="btn">Add to my fridge</button>
+            <button type="button" class="btn outline" data-screen="fridge" data-i18n="cancel">Cancel</button>
+            <button type="submit" class="btn" id="add-submit">Add to my fridge</button>
           </div>
         </form>
+      </div>
+    </section>
+
+    <!-- ========== Profile ========== -->
+    <section class="screen" id="profile">
+      <div class="section-head flush">
+        <div>
+          <h2 data-i18n="profileTitle">Your profile</h2>
+          <div class="sub" data-i18n="profileSub">Changes are saved as you make them.</div>
+        </div>
+      </div>
+
+      <div class="form-panel">
+        <form id="profile-form">
+          <div class="field">
+            <label for="profile-name" data-i18n="name">Name</label>
+            <input id="profile-name" autocomplete="given-name" maxlength="40" placeholder="Your first name" data-i18n-ph="namePlaceholder" />
+          </div>
+          <fieldset class="field choices">
+            <legend>Language · Γλώσσα</legend>
+            <label><input type="radio" name="lang" value="en" /> <span class="choice-icon lang-code" aria-hidden="true">EN</span> English</label>
+            <label><input type="radio" name="lang" value="el" /> <span class="choice-icon lang-code" aria-hidden="true">ΕΛ</span> <span lang="el">Ελληνικά</span></label>
+          </fieldset>
+          <fieldset class="field choices appearance">
+            <legend data-i18n="appearance">Appearance</legend>
+            <label><input type="radio" name="theme" value="auto" /> <span class="choice-icon" aria-hidden="true">🌓</span> <span data-i18n="themeAuto">Automatic</span></label>
+            <label><input type="radio" name="theme" value="light" /> <span class="choice-icon" aria-hidden="true">☀️</span> <span data-i18n="themeLight">Light</span></label>
+            <label><input type="radio" name="theme" value="dark" /> <span class="choice-icon" aria-hidden="true">🌙</span> <span data-i18n="themeDark">Dark</span></label>
+          </fieldset>
+          <fieldset class="field choices">
+            <legend data-i18n="diet">Diet</legend>
+            <label><input type="radio" name="diet" value="none" /> <span class="choice-icon" aria-hidden="true">🍴</span> <span data-i18n="dietNone">No restrictions</span></label>
+            <label><input type="radio" name="diet" value="vegetarian" /> <span class="choice-icon" aria-hidden="true">🥦</span> <span data-i18n="dietVegetarian">Vegetarian</span></label>
+            <label><input type="radio" name="diet" value="vegan" /> <span class="choice-icon" aria-hidden="true">🌱</span> <span data-i18n="dietVegan">Vegan</span></label>
+          </fieldset>
+          <fieldset class="field choices">
+            <legend data-i18n="allergies">Allergies</legend>
+            <label><input type="checkbox" name="allergy" value="dairy" /> <span class="choice-icon" aria-hidden="true">🥛</span> <span data-i18n="allergyDairy">Dairy</span></label>
+            <label><input type="checkbox" name="allergy" value="eggs" /> <span class="choice-icon" aria-hidden="true">🥚</span> <span data-i18n="allergyEggs">Eggs</span></label>
+            <label><input type="checkbox" name="allergy" value="gluten" /> <span class="choice-icon" aria-hidden="true">🌾</span> <span data-i18n="allergyGluten">Gluten</span></label>
+            <label><input type="checkbox" name="allergy" value="nuts" /> <span class="choice-icon" aria-hidden="true">🥜</span> <span data-i18n="allergyNuts">Nuts</span></label>
+            <label><input type="checkbox" name="allergy" value="fish" /> <span class="choice-icon" aria-hidden="true">🐟</span> <span data-i18n="allergyFish">Fish</span></label>
+          </fieldset>
+          <p class="sub" data-i18n="profileNote">Recipes that clash with your diet or allergies are hidden.</p>
+        </form>
+      </div>
+
+      <div class="form-panel install-panel" id="install-panel" hidden>
+        <h3 data-i18n="installTitle">Install the app</h3>
+        <p class="sub" data-i18n="installText">Add LastBite to your home screen. It opens like an app and works offline.</p>
+        <button type="button" class="btn" id="install-button" data-install data-i18n="installButton" hidden>Install LastBite</button>
+        <p class="hint" id="install-help"></p>
+      </div>
+
+      <div class="form-panel backup-panel">
+        <h3 data-i18n="backupTitle">Backup</h3>
+        <p class="sub" data-i18n="backupText">Save your products, list, recipes and settings as a file, then open it on another phone or computer.</p>
+        <div class="backup-actions">
+          <button type="button" class="btn outline" data-export data-i18n="exportBackup">Export backup</button>
+          <label class="btn outline file-button"><input type="file" id="import-file" accept="application/json,.json" class="sr-only" /><span data-i18n="importBackup">Import backup</span></label>
+        </div>
+        <p class="field-error" id="import-error" role="alert" hidden></p>
+        <div class="confirm" id="import-confirm" hidden>
+          <p id="import-question"></p>
+          <button type="button" class="btn danger" data-import-confirm data-i18n="importYes">Yes, replace my data</button>
+          <button type="button" class="btn outline" data-import-cancel data-i18n="cancel">Cancel</button>
+        </div>
+      </div>
+
+      <div class="form-panel danger-zone">
+        <h3 data-i18n="resetTitle">Reset all data</h3>
+        <p class="sub" data-i18n="resetSub">Deletes your products, shopping list, recipes, profile and savings, then brings back the demo products.</p>
+        <button type="button" class="btn outline" data-reset data-i18n="resetButton">Reset all data</button>
+        <div class="confirm" id="reset-confirm" hidden>
+          <p data-i18n="resetQuestion">Are you sure? This cannot be undone.</p>
+          <button type="button" class="btn danger" data-reset-confirm data-i18n="resetYes">Yes, reset everything</button>
+          <button type="button" class="btn outline" data-reset-cancel data-i18n="cancel">Cancel</button>
+        </div>
       </div>
     </section>
   </main>
 </div>
 
-<nav class="mobile-nav">
-  <button class="active" data-screen="home"><span>⌂</span>Home</button>
-  <button data-screen="fridge"><span>▣</span>Fridge</button>
-  <button data-screen="recipes"><span>♨</span>Recipes</button>
-  <button data-screen="add"><span>＋</span>Add</button>
+<nav class="mobile-nav" aria-label="Main" data-i18n-label="navMain">
+  <button class="active" data-screen="home" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="mobileHome">Home</span></button>
+  <button data-screen="fridge"><svg class="nav-icon" aria-hidden="true"><use href="#i-fridge"/></svg><span class="nav-name" data-i18n="mobileFridge">Fridge</span> <span class="nav-badge" data-alert-count hidden></span></button>
+  <button data-screen="recipes"><svg class="nav-icon" aria-hidden="true"><use href="#i-recipes"/></svg><span data-i18n="mobileRecipes">Recipes</span></button>
+  <button data-screen="list"><svg class="nav-icon" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="mobileList">List</span></button>
+  <button data-screen="add"><svg class="nav-icon" aria-hidden="true"><use href="#i-add"/></svg><span data-i18n="mobileAdd">Add</span></button>
 </nav>
+
+<dialog class="modal" id="recipe-modal" aria-labelledby="recipe-modal-title">
+  <div class="modal-body" id="recipe-modal-body"></div>
+</dialog>
+
+<dialog class="sheet" id="use-sheet" aria-labelledby="use-title">
+  <div class="sheet-body">
+    <div class="sheet-scroll">
+      <h2 id="use-title"></h2>
+      <p class="sub" data-i18n="useHint">Food used before it expires counts towards Waste avoided.</p>
+      <div class="use-options" id="use-options"></div>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn outline" data-close-sheet data-i18n="cancel">Cancel</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="recipe-form-sheet" aria-labelledby="recipe-form-title">
+  <form class="sheet-body" id="recipe-form" novalidate>
+    <div class="sheet-scroll">
+      <h2 id="recipe-form-title" data-i18n="recipeFormTitle">New recipe</h2>
+      <div class="field">
+        <label for="recipe-name" data-i18n="recipeName">Recipe name</label>
+        <input id="recipe-name" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" placeholder="e.g. Lentil soup" data-i18n-ph="recipeNamePh" />
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="recipe-emoji" data-i18n="recipeEmoji">Icon</label>
+          <select id="recipe-emoji">
+            <option>🍲</option><option>🥗</option><option>🍝</option><option>🍳</option><option>🥘</option><option>🍛</option>
+            <option>🥪</option><option>🌯</option><option>🍜</option><option>🥣</option><option>🍰</option><option>🍽️</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="recipe-time" data-i18n="recipeTime">Time in minutes</label>
+          <input id="recipe-time" type="number" inputmode="numeric" min="1" max="600" step="1" value="20" enterkeyhint="next" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="recipe-ingredients" data-i18n="recipeIngredients">Main ingredients</label>
+        <p class="hint" id="recipe-ingredients-help" data-i18n="recipeIngredientsHelp">One per line. They are matched with your fridge, for example chicken or tomato.</p>
+        <textarea id="recipe-ingredients" rows="4" aria-describedby="recipe-ingredients-help" autocapitalize="none"></textarea>
+      </div>
+      <div class="field">
+        <label for="recipe-extras" data-i18n="recipeExtras">Also needed (optional)</label>
+        <p class="hint" id="recipe-extras-help" data-i18n="recipeExtrasHelp">One per line, for example olive oil.</p>
+        <textarea id="recipe-extras" rows="2" aria-describedby="recipe-extras-help" autocapitalize="sentences"></textarea>
+      </div>
+      <div class="field">
+        <label for="recipe-steps" data-i18n="recipeSteps">Steps</label>
+        <p class="hint" id="recipe-steps-help" data-i18n="recipeStepsHelp">One step per line.</p>
+        <textarea id="recipe-steps" rows="5" aria-describedby="recipe-steps-help" autocapitalize="sentences"></textarea>
+      </div>
+      <fieldset class="field choices">
+        <legend data-i18n="recipeSuits">Suits</legend>
+        <label><input type="checkbox" name="recipe-diet" value="vegetarian" /> <span class="choice-icon" aria-hidden="true">🥦</span> <span data-i18n="dietVegetarian">Vegetarian</span></label>
+        <label><input type="checkbox" name="recipe-diet" value="vegan" /> <span class="choice-icon" aria-hidden="true">🌱</span> <span data-i18n="dietVegan">Vegan</span></label>
+      </fieldset>
+      <fieldset class="field choices">
+        <legend data-i18n="recipeContains">Contains</legend>
+        <label><input type="checkbox" name="recipe-allergen" value="dairy" /> <span class="choice-icon" aria-hidden="true">🥛</span> <span data-i18n="allergyDairy">Dairy</span></label>
+        <label><input type="checkbox" name="recipe-allergen" value="eggs" /> <span class="choice-icon" aria-hidden="true">🥚</span> <span data-i18n="allergyEggs">Eggs</span></label>
+        <label><input type="checkbox" name="recipe-allergen" value="gluten" /> <span class="choice-icon" aria-hidden="true">🌾</span> <span data-i18n="allergyGluten">Gluten</span></label>
+        <label><input type="checkbox" name="recipe-allergen" value="nuts" /> <span class="choice-icon" aria-hidden="true">🥜</span> <span data-i18n="allergyNuts">Nuts</span></label>
+        <label><input type="checkbox" name="recipe-allergen" value="fish" /> <span class="choice-icon" aria-hidden="true">🐟</span> <span data-i18n="allergyFish">Fish</span></label>
+      </fieldset>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn outline" data-close-sheet data-i18n="cancel">Cancel</button>
+      <button type="submit" class="btn" data-i18n="saveRecipe">Save recipe</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
 </body>
 </html>
