@@ -133,11 +133,6 @@ aside .brand { margin-inline: .625rem; }
   line-height: 1;
   letter-spacing: normal;
 }
-.nav-label {
-  margin: 0 .625rem .5rem;
-  font-size: var(--meta);
-  color: var(--slate);
-}
 .nav { display: grid; gap: .25rem; }
 .nav button, .mobile-nav button {
   color: var(--slate);
@@ -150,14 +145,17 @@ aside .brand { margin-inline: .625rem; }
   padding: .625rem;
   text-align: start;
 }
-.nav-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 1.375rem;
-  font-size: 1.25rem;
-  line-height: 1;
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.nav-icon, .icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   flex: none;
 }
+.nav-icon { width: 1.375rem; height: 1.375rem; }
+.icon { width: 1.125em; height: 1.125em; vertical-align: -.2em; }
 .nav button.active, .mobile-nav button.active {
   background: var(--enamel);
   color: var(--ink);
@@ -368,7 +366,24 @@ main:focus-visible { outline-offset: -4px; }
   color: var(--cobalt);
   font-size: 1rem;
 }
-.card-actions button::after { content: " " attr(title); }
+.card-actions button { display: inline-flex; align-items: center; gap: .3rem; }
+.card-actions button::after { content: attr(title); }
+.food-info .state { white-space: nowrap; }
+.food-info .state .icon { width: 1em; height: 1em; margin-inline-end: .2rem; color: var(--slate); }
+.choice-icon { font-size: 1.15em; line-height: 1; }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; margin-block: .5rem .25rem; }
+.tag-label { font-size: var(--meta); font-weight: 600; color: var(--slate); }
+.tag-label:not(:first-child) { margin-inline-start: .5rem; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .125rem .5rem;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  font-size: var(--meta);
+}
+.tag.allergen { border-color: color-mix(in srgb, var(--plum) 35%, var(--porcelain)); }
 .card-actions [data-remove] { color: var(--plum); }
 
 /* Recipes read in the same order on both screens. */

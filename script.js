@@ -555,14 +555,17 @@ function daysLabel(f) {
   return `${n}d left`;
 }
 
+const STATE_ICONS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh" };
+const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
 function foodCard(f, withActions = false) {
   const name = escapeHtml(f.name);
   const n = daysLeft(f);
   const actions = withActions
     ? `<div class="card-actions">
-        <button type="button" data-edit="${f.id}" aria-label="Edit ${name}" title="Edit">✎</button>
-        <button type="button" data-used="${f.id}" aria-label="Mark ${name} as used" title="Used">✓</button>
-        <button type="button" data-remove="${f.id}" aria-label="Remove ${name}" title="Remove">✕</button>
+        <button type="button" data-edit="${f.id}" aria-label="Edit ${name}" title="Edit">${icon("edit")}</button>
+        <button type="button" data-used="${f.id}" aria-label="Mark ${name} as used" title="Used">${icon("used")}</button>
+        <button type="button" data-remove="${f.id}" aria-label="Remove ${name}" title="Remove">${icon("remove")}</button>
       </div>`
     : "";
   return `
@@ -570,7 +573,7 @@ function foodCard(f, withActions = false) {
       <div class="food-emoji" aria-hidden="true">${f.emoji || emojiFor(f.name, f.category)}</div>
       <div class="food-info">
         <strong>${name}</strong>
-        <small>${escapeHtml(f.quantity || f.category)} · ${escapeHtml(f.state)}</small>
+        <small>${escapeHtml(f.quantity || f.category)} · <span class="state">${icon(STATE_ICONS[f.state] || "fresh")}${escapeHtml(f.state)}</span></small>
       </div>
       <span class="days ${isUrgent(f) ? "urgent" : ""} ${n < 0 ? "expired" : ""}" title="Expires ${formatDate(f.expires)}">${daysLabel(f)}</span>
       ${actions}
@@ -763,6 +766,19 @@ function navigate(screen) {
   window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 }
 
+const DIET_ICONS = { vegetarian: "🥦", vegan: "🌱" };
+const ALLERGEN_ICONS = { dairy: "🥛", eggs: "🥚", gluten: "🌾", nuts: "🥜", fish: "🐟" };
+
+// Diet and allergen tags for the recipe window, with the same icons as the Profile screen.
+function dietTags(r) {
+  const suits = r.diets.map((d) => `<span class="tag"><span aria-hidden="true">${DIET_ICONS[d]}</span> ${capitalize(d)}</span>`);
+  const contains = r.allergens.map((a) => `<span class="tag allergen"><span aria-hidden="true">${ALLERGEN_ICONS[a]}</span> ${capitalize(a)}</span>`);
+  return [
+    suits.length ? `<span class="tag-label">Suits</span> ${suits.join("")}` : "",
+    `<span class="tag-label">Contains</span> ${contains.join("") || '<span class="tag">No listed allergens</span>'}`,
+  ].join(" ");
+}
+
 function openRecipe(id) {
   const r = recipes.find((x) => x.id === id);
   if (!r) return;
@@ -775,6 +791,7 @@ function openRecipe(id) {
       <button type="button" class="modal-close" data-close-modal aria-label="Close recipe">✕</button>
     </div>
     <p class="sub">${r.time} minutes · ${have.length} of ${r.ingredients.length} main ingredients available</p>
+    <p class="tags">${dietTags(r)}</p>
     <p>${escapeHtml(r.description)}</p>
     <strong class="detail-label">You have</strong>
     <div class="pill-list">${have.map((k) => `<span class="pill">✓ ${escapeHtml(capitalize(k))}</span>`).join("") || '<span class="sub">No main ingredients available yet</span>'}</div>

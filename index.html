@@ -11,18 +11,32 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+<svg class="icon-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></symbol>
+    <symbol id="i-fridge" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M5 10h14"/><path d="M8.5 5.5v2"/><path d="M8.5 13v3"/></symbol>
+    <symbol id="i-recipes" viewBox="0 0 24 24"><path d="M4 11h16v3.5a5.5 5.5 0 0 1-5.5 5.5h-5A5.5 5.5 0 0 1 4 14.5z"/><path d="M2 11h20"/><path d="M9 7.5c0-1.2 1.2-1.6 1.2-3"/><path d="M14 7.5c0-1.2 1.2-1.6 1.2-3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6.5h10"/><path d="M10 12h10"/><path d="M10 17.5h10"/><path d="m3.5 6.5 1.5 1.5 2.5-3"/><path d="m3.5 12 1.5 1.5 2.5-3"/><path d="m3.5 17.5 1.5 1.5 2.5-3"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-used" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/></symbol>
+    <symbol id="i-remove" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 3.5h4"/><path d="m6 7 1 13h10l1-13"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/></symbol>
+    <symbol id="i-unopened" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/></symbol>
+    <symbol id="i-opened" viewBox="0 0 24 24"><path d="M4.5 10v9.5h15V10"/><path d="M4.5 10 2 5.5h7.5l2.5 4.5"/><path d="M19.5 10 22 5.5h-7.5L12 10"/><path d="M4.5 10h15"/></symbol>
+    <symbol id="i-fresh" viewBox="0 0 24 24"><path d="M5 19.5C5 11 11 5 20 4.5 20 13.5 14 19.5 5.5 19.5"/><path d="M5 19.5c2.5-4 6-7.5 10-9.5"/></symbol>
+  </defs>
+</svg>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="app">
   <aside>
     <div class="brand" translate="no"><span class="brand-mark" aria-hidden="true">✳</span> LastBite</div>
     <div class="brand-caption">Your kitchen, made smarter</div>
-    <div class="nav-label">Workspace</div>
     <nav class="nav" aria-label="Main">
-      <button class="active" data-screen="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span> Overview</button>
-      <button data-screen="fridge"><span class="nav-icon" aria-hidden="true">▣</span> My fridge <span class="nav-badge" data-alert-count hidden></span></button>
-      <button data-screen="recipes"><span class="nav-icon" aria-hidden="true">♨</span> Smart recipes</button>
-      <button data-screen="list"><span class="nav-icon" aria-hidden="true">☑</span> Shopping list</button>
-      <button data-screen="add"><span class="nav-icon" aria-hidden="true">＋</span> Add product</button>
+      <button class="active" data-screen="home" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="#i-home"/></svg> Overview</button>
+      <button data-screen="fridge"><svg class="nav-icon" aria-hidden="true"><use href="#i-fridge"/></svg> My fridge <span class="nav-badge" data-alert-count hidden></span></button>
+      <button data-screen="recipes"><svg class="nav-icon" aria-hidden="true"><use href="#i-recipes"/></svg> Smart recipes</button>
+      <button data-screen="list"><svg class="nav-icon" aria-hidden="true"><use href="#i-list"/></svg> Shopping list</button>
+      <button data-screen="add"><svg class="nav-icon" aria-hidden="true"><use href="#i-add"/></svg> Add product</button>
     </nav>
     <div class="side-note">
       <strong>Less waste, more taste.</strong><br />
@@ -231,17 +245,17 @@
           </div>
           <fieldset class="field choices">
             <legend>Diet</legend>
-            <label><input type="radio" name="diet" value="none" /> No restrictions</label>
-            <label><input type="radio" name="diet" value="vegetarian" /> Vegetarian</label>
-            <label><input type="radio" name="diet" value="vegan" /> Vegan</label>
+            <label><input type="radio" name="diet" value="none" /> <span class="choice-icon" aria-hidden="true">🍴</span> No restrictions</label>
+            <label><input type="radio" name="diet" value="vegetarian" /> <span class="choice-icon" aria-hidden="true">🥦</span> Vegetarian</label>
+            <label><input type="radio" name="diet" value="vegan" /> <span class="choice-icon" aria-hidden="true">🌱</span> Vegan</label>
           </fieldset>
           <fieldset class="field choices">
             <legend>Allergies</legend>
-            <label><input type="checkbox" name="allergy" value="dairy" /> Dairy</label>
-            <label><input type="checkbox" name="allergy" value="eggs" /> Eggs</label>
-            <label><input type="checkbox" name="allergy" value="gluten" /> Gluten</label>
-            <label><input type="checkbox" name="allergy" value="nuts" /> Nuts</label>
-            <label><input type="checkbox" name="allergy" value="fish" /> Fish</label>
+            <label><input type="checkbox" name="allergy" value="dairy" /> <span class="choice-icon" aria-hidden="true">🥛</span> Dairy</label>
+            <label><input type="checkbox" name="allergy" value="eggs" /> <span class="choice-icon" aria-hidden="true">🥚</span> Eggs</label>
+            <label><input type="checkbox" name="allergy" value="gluten" /> <span class="choice-icon" aria-hidden="true">🌾</span> Gluten</label>
+            <label><input type="checkbox" name="allergy" value="nuts" /> <span class="choice-icon" aria-hidden="true">🥜</span> Nuts</label>
+            <label><input type="checkbox" name="allergy" value="fish" /> <span class="choice-icon" aria-hidden="true">🐟</span> Fish</label>
           </fieldset>
           <p class="sub">Recipes that clash with your diet or allergies are hidden.</p>
         </form>
@@ -262,11 +276,11 @@
 </div>
 
 <nav class="mobile-nav" aria-label="Main">
-  <button class="active" data-screen="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Home</button>
-  <button data-screen="fridge"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-name">Fridge</span> <span class="nav-badge" data-alert-count hidden></span></button>
-  <button data-screen="recipes"><span class="nav-icon" aria-hidden="true">♨</span>Recipes</button>
-  <button data-screen="list"><span class="nav-icon" aria-hidden="true">☑</span>List</button>
-  <button data-screen="add"><span class="nav-icon" aria-hidden="true">＋</span>Add</button>
+  <button class="active" data-screen="home" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="#i-home"/></svg>Home</button>
+  <button data-screen="fridge"><svg class="nav-icon" aria-hidden="true"><use href="#i-fridge"/></svg><span class="nav-name">Fridge</span> <span class="nav-badge" data-alert-count hidden></span></button>
+  <button data-screen="recipes"><svg class="nav-icon" aria-hidden="true"><use href="#i-recipes"/></svg>Recipes</button>
+  <button data-screen="list"><svg class="nav-icon" aria-hidden="true"><use href="#i-list"/></svg>List</button>
+  <button data-screen="add"><svg class="nav-icon" aria-hidden="true"><use href="#i-add"/></svg>Add</button>
 </nav>
 
 <dialog class="modal" id="recipe-modal" aria-labelledby="recipe-modal-title">
