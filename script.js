@@ -584,10 +584,14 @@ function recipeCard(r) {
     : `${Math.round((available / r.ingredients.length) * 100)}% ingredient match`;
   return `
     <article class="recipe-card">
-      <div class="recipe-art" aria-hidden="true">${r.emoji}</div>
-      <div class="recipe-body">
-        <h4>${escapeHtml(r.name)}</h4>
-        <p>${r.time} min · ${available}/${r.ingredients.length} ingredients available</p>
+      <div class="recipe-heading">
+        <div class="recipe-art" aria-hidden="true">${r.emoji}</div>
+        <div>
+          <h3>${escapeHtml(r.name)}</h3>
+          <p>${r.time} min · ${available}/${r.ingredients.length} ingredients available</p>
+        </div>
+      </div>
+      <div class="recipe-footer">
         <span class="match ${urgent ? "priority" : ""}">${match}</span>
         <button class="text-link" data-recipe="${r.id}">View recipe →</button>
       </div>
@@ -764,16 +768,18 @@ function openRecipe(id) {
   const have = r.ingredients.filter(hasIngredient);
   const missing = missingFor(r);
   byId("recipe-modal-body").innerHTML = `
-    <button type="button" class="modal-close" data-close-modal aria-label="Close recipe">✕</button>
-    <div class="big-emoji" aria-hidden="true">${r.emoji}</div>
-    <h3 id="recipe-modal-title">${escapeHtml(r.name)}</h3>
+    <div class="modal-heading">
+      <div class="big-emoji" aria-hidden="true">${r.emoji}</div>
+      <h2 id="recipe-modal-title">${escapeHtml(r.name)}</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close recipe">✕</button>
+    </div>
     <p class="sub">${r.time} minutes · ${have.length} of ${r.ingredients.length} main ingredients available</p>
     <p>${escapeHtml(r.description)}</p>
     <strong class="detail-label">You have</strong>
-    <div>${have.map((k) => `<span class="pill">✓ ${escapeHtml(capitalize(k))}</span>`).join("") || '<span class="sub">No main ingredients available yet</span>'}</div>
+    <div class="pill-list">${have.map((k) => `<span class="pill">✓ ${escapeHtml(capitalize(k))}</span>`).join("") || '<span class="sub">No main ingredients available yet</span>'}</div>
     <strong class="detail-label gap">You'll also need</strong>
-    <div>${missing.map((i) => `<span class="pill missing">${escapeHtml(i)}</span>`).join("") || '<span class="sub">Nothing else</span>'}</div>
-    <h4>How to make it</h4>
+    <div class="pill-list">${missing.map((i) => `<span class="pill missing">${escapeHtml(i)}</span>`).join("") || '<span class="sub">Nothing else</span>'}</div>
+    <h3>How to make it</h3>
     <ol>${r.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
     <div class="modal-actions">
       <button type="button" class="btn" data-cook="${r.id}" ${have.length ? "" : "disabled"}>I cooked this</button>
