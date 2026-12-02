@@ -145,7 +145,7 @@ Without saving, the edits, the waste counter and the shopping list would all be 
 
 ### 7.3 Products can be edited, and deletes can be undone (Teams 2, 3 and 4)
 
-Each product in the fridge has an edit button that opens the Add form with its details filled in, and saving recalculates the expiry date. The ✕ button still removes a product straight away, but an "Undo" message stays on screen for about six seconds.
+Each product in the fridge has an edit button that opens the Add form with its details filled in, and saving recalculates the expiry date unless you set your own. The ✕ button still removes a product straight away, but an "Undo" message stays on screen for about six seconds.
 
 We chose undo over a confirmation pop-up. A pop-up slows down every deliberate delete, and people soon learn to click through it without reading. Undo covers the accidental tap Team 3 described and doesn't add a step. Since edits reuse the Add form, there is only one form to learn.
 
@@ -193,9 +193,15 @@ We were writing new recipes anyway, so tagging them cost little, and the filter 
 
 ### 7.11 Shopping list (Team 4)
 
-The recipe window has an "Add missing to shopping list" button, and a new List tab in the menu holds the list. You can tick items off or clear the whole list.
+The recipe window has an "Add missing to shopping list" button, and a new List tab in the menu holds the list. You can tick items off, type in your own, or clear the whole list, and clearing it can be undone like a delete.
 
 The recipe view already worked out which ingredients were missing, so this needed very little extra code.
+
+### 7.12 A new look (not requested by the teams)
+
+V2 also has a new visual design. The colours are now the cool white and blue of a fridge door instead of V1's green, and the "Use these first" heading sits on a strip of yellow tape, the way people label food in a shared fridge. Every button is large enough to tap easily on a phone, and the text colours meet the WCAG AA contrast level.
+
+No team asked for this. We wanted LastBite to look more like its own app and less like a generic dashboard, but we kept the clean layout the teams liked. Everything they mentioned is still there and works the same way: the "Use these first" list, the ★ marker, the ingredient lists, the bottom menu and the food-safety warning.
 
 ## 8. Suggestions we didn't take
 
