@@ -3,11 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#EDF2F3" />
+  <meta name="theme-color" content="#EDF2F3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#192D36" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="apple-mobile-web-app-title" content="LastBite" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <meta name="description" content="LastBite tracks what is in your fridge and suggests recipes that use food before it goes off." />
   <title>LastBite: use your food before it goes off</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥬</text></svg>" />
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="features.css" />
   <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
 </head>
@@ -25,12 +33,22 @@
     <symbol id="i-unopened" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/></symbol>
     <symbol id="i-opened" viewBox="0 0 24 24"><path d="M4.5 10v9.5h15V10"/><path d="M4.5 10 2 5.5h7.5l2.5 4.5"/><path d="M19.5 10 22 5.5h-7.5L12 10"/><path d="M4.5 10h15"/></symbol>
     <symbol id="i-fresh" viewBox="0 0 24 24"><path d="M5 19.5C5 11 11 5 20 4.5 20 13.5 14 19.5 5.5 19.5"/><path d="M5 19.5c2.5-4 6-7.5 10-9.5"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 64 64"><path style="fill: var(--logo-rim, #192D36)" transform="rotate(-7 32 32)" d="M 8,8
+    C 11,4 14,4 17,7 Q 20,10 23,7 Q 27,3 31,7 Q 34,10 38,6
+    C 36,14 40,20 47,19 C 45,27 51,32 58,30
+    Q 54,35 57,38 Q 61,42 57,46 Q 54,49 57,52
+    C 61,57 56,60 52,57 Q 48,54 45,57 Q 41,61 37,57
+    Q 34,54 31,57 Q 27,61 23,57 Q 20,54 17,57
+    C 11,61 4,58 7,53 Q 10,49 7,46 Q 3,42 7,38
+    Q 10,35 7,32 Q 3,28 7,24 Q 10,21 7,18 Q 3,13 8,8 Z"/><path style="fill: var(--logo-filling, #F6DB77)" transform="rotate(-7 32 32)" d="M 17,29 Q 17,18 28,18 H 32
+    C 32,25 36,29 42,30 Q 43,34 47,36
+    Q 47,47 36,47 H 28 Q 17,47 17,36 Z"/></symbol>
   </defs>
 </svg>
 <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
 <div class="app">
   <aside>
-    <div class="brand" translate="no"><span class="brand-mark" aria-hidden="true">✳</span> LastBite</div>
+    <div class="brand" translate="no"><svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg> LastBite</div>
     <div class="brand-caption" data-i18n="caption">Your kitchen, made smarter</div>
     <nav class="nav" aria-label="Main" data-i18n-label="navMain">
       <button class="active" data-screen="home" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="#i-home"/></svg> <span data-i18n="navHome">Overview</span></button>
@@ -47,7 +65,7 @@
 
   <main id="main-content" tabindex="-1">
     <header class="top">
-      <div class="brand mobile-brand" translate="no"><span class="brand-mark" aria-hidden="true">✳</span> LastBite</div>
+      <div class="brand mobile-brand" translate="no"><svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg> LastBite</div>
       <div class="page-heading">
         <h1 id="page-title">Good morning</h1>
         <div class="sub" id="page-subtitle">Here's what needs your attention today.</div>

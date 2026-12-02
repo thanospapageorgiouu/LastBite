@@ -122,16 +122,9 @@ aside .brand { margin-inline: .625rem; }
 .side-note { margin-top: auto; padding-top: 2rem; }
 .side-note strong { color: var(--ink); }
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 4px;
-  background: var(--ink);
-  color: var(--porcelain);
-  font-size: 1.25rem;
-  line-height: 1;
-  letter-spacing: normal;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
 }
 .nav { display: grid; gap: .25rem; }
 .nav button, .mobile-nav button {
