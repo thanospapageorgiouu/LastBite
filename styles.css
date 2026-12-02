@@ -20,7 +20,7 @@
     --slate: #b7c8ce;
     --cobalt: #abcfff;
     --plum: #ffb6ca;
-    --paper: #39372f;
+    --paper: #c3b69a;
     --logo-rim: #f6db77;
     --logo-filling: #192d36;
   }
@@ -33,7 +33,7 @@
   --slate: #b7c8ce;
   --cobalt: #abcfff;
   --plum: #ffb6ca;
-  --paper: #39372f;
+  --paper: #c3b69a;
   --logo-rim: #f6db77;
   --logo-filling: #192d36;
 }
@@ -42,7 +42,6 @@
   --tape: #f6db77;
   --rule: color-mix(in srgb, var(--slate) 28%, var(--enamel));
   --tint: color-mix(in srgb, var(--cobalt) 12%, var(--porcelain));
-  --paper-rule: color-mix(in srgb, var(--slate) 22%, var(--paper));
   --page-title: 1.625rem;
   --section-title: 1.25rem;
   --display: 1.375rem;
@@ -79,15 +78,15 @@ h1, h2, h3 {
   text-wrap: pretty;
 }
 h1 { font-size: var(--page-title); }
-h2, .danger-zone h3 { font-size: var(--section-title); }
+h2, .form-panel h3 { font-size: var(--section-title); }
 h3 { font-size: 1rem; }
 button, input, select, textarea { min-width: 0; font: inherit; color: inherit; }
 button, a, input, select, textarea, label {
   touch-action: manipulation;
   -webkit-tap-highlight-color: color-mix(in srgb, var(--cobalt) 18%, transparent);
 }
-button, .mobile-nav { -webkit-user-select: none; user-select: none; }
-button, .skip-link {
+button, .file-button, .mobile-nav { -webkit-user-select: none; user-select: none; }
+button, .file-button, .skip-link {
   min-height: var(--target);
   min-width: var(--target);
   max-width: 100%;
@@ -241,7 +240,7 @@ main:focus-visible { outline-offset: -4px; }
 .btn.light { border-color: transparent; }
 .btn.small { padding-inline: .75rem; }
 .text-link { padding: .5rem .125rem; color: var(--cobalt); }
-.btn[data-reset], #clear-list:enabled { border-color: var(--plum); color: var(--plum); }
+.btn[data-reset], .btn.danger-text, #clear-list:enabled { border-color: var(--plum); color: var(--plum); }
 .btn.danger { background: var(--plum); border-color: var(--plum); }
 .btn:disabled { background: var(--enamel); border-color: var(--rule); color: var(--slate); }
 .section-head {
@@ -306,10 +305,18 @@ main:focus-visible { outline-offset: -4px; }
 
 /* Tilt the paper alone so food names, expiry dates and controls stay level. */
 .fridge-note {
+  /* Printed inks keep their colour as the paper dims in the dark kitchen. */
+  --ink: #222c30;
+  --slate: #303a3e;
+  --cobalt: #1e3963;
+  --plum: #703449;
+  --porcelain: #fffcf0;
+  --paper-rule: color-mix(in srgb, var(--slate) 24%, var(--paper));
   position: relative;
   isolation: isolate;
   margin-inline: .1875rem;
-  padding: 1.375rem .875rem .625rem;
+  padding: 2rem .875rem .625rem;
+  color: var(--ink);
 }
 .fridge-note::before {
   content: "";
@@ -320,20 +327,22 @@ main:focus-visible { outline-offset: -4px; }
   transform: rotate(-.45deg);
   border: 1px solid var(--paper-rule);
   border-radius: 2px 3px 14px 3px / 2px 2px 5px 2px;
-  background: repeating-linear-gradient(transparent 0 23px,
-    color-mix(in srgb, var(--slate) 7%, transparent) 23px 24px) var(--paper);
+  background:
+    repeating-linear-gradient(transparent 0 23px, rgb(73 80 66 / 8%) 23px 24px),
+    linear-gradient(110deg, transparent 70%, rgb(134 101 48 / 7%)) var(--paper);
   box-shadow: 0 1px 2px rgb(22 29 31 / 14%), 2px 6px 9px -5px rgb(22 29 31 / 45%);
 }
 .magnet {
   position: absolute;
-  top: -.875rem;
-  height: 2.125rem;
+  top: -1.125rem;
+  height: 2.875rem;
   width: auto;
   pointer-events: none;
-  filter: drop-shadow(0 2px 1px rgb(25 32 34 / 35%));
+  filter: drop-shadow(0 1px 0 rgb(53 40 29 / 75%)) drop-shadow(1px 3px 1.5px rgb(50 42 32 / 38%));
 }
 .magnet-temple { left: 1.125rem; transform: rotate(-9deg); }
 .magnet-fuji { right: 1.25rem; transform: rotate(9deg); }
+.magnet-paris, .magnet-london { display: none; }
 .fridge-note .section-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -371,6 +380,7 @@ main:focus-visible { outline-offset: -4px; }
 .food-emoji { width: 1.875rem; font-size: 1.5rem; }
 .food-info strong, .food-info small { display: block; }
 .food-info strong, .recipe-heading h3 { font-weight: 600; }
+.food-info .left { color: var(--ink); font-weight: 700; }
 .food-info .state .icon { width: 1em; height: 1em; margin-inline-end: .2rem; }
 .days {
   justify-self: end;
@@ -432,6 +442,17 @@ main:focus-visible { outline-offset: -4px; }
   font-size: 1.875rem;
 }
 .recipe-heading h3 { letter-spacing: -.015em; line-height: 1.35; }
+.own-tag {
+  display: inline-block;
+  vertical-align: .08em;
+  padding: .125rem .5rem;
+  border-radius: 1rem;
+  background: var(--tint);
+  color: var(--cobalt);
+  font-size: var(--meta);
+  font-weight: 600;
+  letter-spacing: normal;
+}
 .recipe-heading p { margin-top: .1875rem; }
 .recipe-footer {
   display: flex;
@@ -451,7 +472,7 @@ main:focus-visible { outline-offset: -4px; }
 /* Forms and preferences. Labels provide the hit area for native check controls. */
 .field { min-width: 0; }
 .field > label, .name-card > label { display: block; margin-bottom: .375rem; }
-input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea {
+input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), select, textarea {
   display: block;
   width: 100%;
   max-width: 100%;
@@ -465,6 +486,15 @@ input:not([type="checkbox"], [type="radio"], [type="hidden"]), select, textarea 
   line-height: 1.4;
 }
 textarea { resize: vertical; }
+.hint, .field-error { font-size: var(--label); line-height: 1.45; }
+.hint { color: var(--slate); }
+.hint + textarea { margin-top: .375rem; }
+.field-error, .field > select + .hint { margin-top: .375rem; }
+.field-error { color: var(--plum); font-weight: 600; }
+:is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--plum);
+  box-shadow: inset 0 0 0 1px var(--plum);
+}
 input::placeholder, textarea::placeholder { color: var(--slate); opacity: 1; }
 input[type="date"] { font-variant-numeric: tabular-nums; }
 input[type="radio"], input[type="checkbox"] {
@@ -488,11 +518,11 @@ input[type="radio"], input[type="checkbox"] {
 }
 .list-item.done span { color: var(--slate); text-decoration: line-through; }
 .name-card, .form-panel { padding: 1rem; }
-.name-card, .danger-zone { margin-top: 1.25rem; }
+.name-card, .form-panel + .form-panel { margin-top: 1.25rem; }
 .name-card > label { margin-bottom: .125rem; font-weight: 600; }
 .name-row, .form-actions, .modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.name-row { margin-top: .75rem; }
-.name-row input { flex: 1 1 10rem; }
+.name-row { align-items: flex-start; margin-top: .75rem; }
+.name-field { flex: 1 1 10rem; min-width: 0; }
 .form-panel { max-width: 44rem; }
 .form-actions { justify-content: flex-end; }
 .estimate, .notice {
@@ -515,6 +545,26 @@ input[type="radio"], input[type="checkbox"] {
   border-radius: 8px;
 }
 .choices label:has(:checked) { background: var(--tint); border-color: var(--cobalt); }
+.choices label:has(:focus-visible), .file-button:focus-within {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+.appearance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .375rem;
+  max-width: 26rem;
+}
+.appearance label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .375rem;
+  margin: 0;
+  padding: .625rem .5rem;
+}
+.appearance .choice-icon { grid-area: 1 / 1; font-size: 1.25rem; }
+.appearance input { grid-area: 1 / 2; }
+.appearance label > span:last-child { grid-column: 1 / -1; }
 .choice-icon { font-size: 1.15em; line-height: 1; }
 .lang-code {
   padding: .125rem .3125rem;
@@ -523,14 +573,35 @@ input[type="radio"], input[type="checkbox"] {
   font-size: .75rem;
   font-weight: 700;
 }
-.danger-zone .sub { margin-block: .375rem 1rem; }
-.confirm { padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--rule); }
-.confirm p { margin-bottom: .75rem; }
-.confirm .btn { margin-bottom: .5rem; }
+.backup-panel .sub, .install-panel .sub, .danger-zone .sub { margin-block: .375rem 1rem; }
+.backup-actions, .confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .5rem;
+}
+.backup-actions .btn { flex: 1 1 12rem; }
+.file-button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  text-align: center;
+}
+#install-help:not(:empty), #import-error, .confirm {
+  padding: .75rem .875rem;
+  border-inline-start: 3px solid var(--cobalt);
+  background: var(--enamel);
+}
+#install-help:empty { display: none; }
+#import-error, .confirm { margin-top: 1rem; border-color: var(--plum); }
+.confirm p { flex-basis: 100%; }
 
 /* The body covers the entire sheet, including the grabber. Only the backdrop
    outside it targets the dialog element in the existing click handler. */
-.modal {
+.modal, .sheet {
+  --sheet-left: var(--safe-left);
+  --sheet-right: var(--safe-right);
+  --sheet-bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
   position: fixed;
   inset: auto 0 0;
   margin: 0 auto;
@@ -546,23 +617,56 @@ input[type="radio"], input[type="checkbox"] {
   background: var(--porcelain);
   box-shadow: 0 -4px 36px rgb(12 22 28 / 24%);
 }
-.modal::backdrop { background: rgb(9 17 22 / 60%); }
-html:has(.modal[open]) { overflow: hidden; }
-.modal-body {
-  max-height: inherit;
+.modal::backdrop, .sheet::backdrop { background: rgb(9 17 22 / 60%); }
+html:has(dialog[open]) { overflow: hidden; }
+.modal-body, .sheet-body { max-height: inherit; margin: 0; }
+.modal-body, .sheet-scroll {
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: .5rem var(--safe-right) calc(1.125rem + env(safe-area-inset-bottom, 0px)) var(--safe-left);
+  padding-inline: var(--sheet-left) var(--sheet-right);
 }
-.modal-body::before {
+.modal-body {
+  padding-top: .625rem;
+  scroll-padding-block: .75rem calc(8rem + var(--sheet-bottom));
+}
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  padding-top: .625rem;
+}
+.modal-body::before, .sheet-body::before {
   content: "";
   display: block;
+  flex: none;
   width: 2.25rem;
   height: 4px;
   margin: 0 auto .875rem;
   border-radius: 4px;
   background: var(--slate);
 }
+.sheet-scroll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.125rem;
+  padding-block: .25rem 1.125rem;
+  scroll-padding-block: .75rem;
+}
+.sheet-scroll h2 { font-size: var(--display); }
+.sheet-scroll .form-grid { grid-template-columns: minmax(5rem, 1fr) minmax(0, 2fr); align-items: start; }
+.sheet-scroll .choices { margin: 0; }
+.sheet-scroll .choices label { margin-bottom: .375rem; }
+#use-title + .sub { margin-top: -.625rem; }
+.use-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.use-options .btn { flex: 1 1 5rem; min-height: 48px; padding-inline: .5rem; }
+.use-options .btn:last-child { flex-basis: 100%; }
+.sheet .form-actions, .modal-actions {
+  padding: .75rem var(--sheet-right) var(--sheet-bottom) var(--sheet-left);
+  border-top: 1px solid var(--rule);
+  background: var(--porcelain);
+}
+.sheet .form-actions { flex: none; align-items: stretch; }
+.sheet .form-actions .btn { flex: 1 1 6rem; }
+.sheet .form-actions [type="submit"] { flex-grow: 2; }
 .modal-heading { grid-template-columns: auto minmax(0, 1fr) auto; gap: .625rem; }
 .modal-close { align-self: start; padding: .5rem; border-color: var(--rule); border-radius: 50%; }
 .modal-heading + .sub { margin-top: .75rem; }
@@ -591,7 +695,22 @@ html:has(.modal[open]) { overflow: hidden; }
 .modal ol { padding-inline-start: 1.625rem; max-width: 62ch; margin-top: .75rem; }
 .modal li { padding-inline-start: .25rem; margin-top: .5rem; }
 .modal li::marker { color: var(--slate); font-weight: 600; }
-.modal-actions { flex-direction: column; align-items: stretch; margin-top: 1.25rem; }
+.modal-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 1.25rem calc(0px - var(--sheet-right)) 0 calc(0px - var(--sheet-left));
+}
+.own-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  border-top: 1px solid var(--rule);
+  padding-block: .75rem var(--sheet-bottom);
+}
+.own-actions .btn { flex: 1 1 6rem; }
 
 .toast-region {
   position: fixed;
@@ -698,11 +817,17 @@ html:has(.modal[open]) { overflow: hidden; }
   .alert { grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; padding: .25rem 1rem; }
   .alert ul, .alert .text-link { grid-area: auto; }
   .section-head.flush { margin-bottom: 1.5rem; }
+  .magnet-paris, .magnet-london { display: block; height: 3rem; }
+  .magnet-paris { left: 34%; transform: rotate(7deg); }
+  .magnet-london { right: 31%; transform: rotate(-6deg); }
   .food-card { padding: .75rem 1rem; gap: .625rem; }
   .form-panel { padding: 1.5rem; }
   #fridge .toolbar { max-width: 44rem; }
   #recipes .toolbar { max-width: 23rem; }
-  .modal {
+  .modal, .sheet {
+    --sheet-left: 1.5rem;
+    --sheet-right: 1.5rem;
+    --sheet-bottom: 1rem;
     inset: 0;
     margin: auto;
     width: min(620px, calc(100% - 3rem));
@@ -710,8 +835,7 @@ html:has(.modal[open]) { overflow: hidden; }
     max-height: calc(100dvh - 3rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
     border-radius: 16px;
   }
-  .modal-body { padding: 1.5rem; }
-  .modal-body::before { display: none; }
+  #use-sheet { max-width: 26rem; }
 }
 @media (min-width: 1024px) {
   .home-columns { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
@@ -724,19 +848,16 @@ html:has(.modal[open]) { overflow: hidden; }
   .text-link:enabled:hover, .toast-action:hover { text-decoration: underline; text-underline-offset: .16em; }
   .nav button:enabled:hover, .mobile-nav button:enabled:hover, .avatar:hover, .modal-close:hover,
   .btn.outline:enabled:hover, .btn.light:enabled:hover, .card-actions button:hover,
-  .choices label:hover, .list-item label:hover { background: var(--tint); }
+  .choices label:hover, .list-item label:hover, .file-button:hover { background: var(--tint); }
   .btn:not(.outline, .light, .danger):enabled:hover { background: var(--ink); border-color: var(--ink); }
   .btn.danger:enabled:hover { text-decoration: underline; }
 }
-button:enabled:active { box-shadow: inset 0 0 0 2px currentColor; }
+button:enabled:active, .file-button:active { box-shadow: inset 0 0 0 2px currentColor; }
 @keyframes sheet-appear { from { transform: translateY(1.25rem); opacity: .8; } }
 @keyframes fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  .modal[open] { animation: sheet-appear 180ms cubic-bezier(.32, .72, 0, 1); }
+  .modal[open], .sheet[open] { animation: sheet-appear 180ms cubic-bezier(.32, .72, 0, 1); }
   .toast { animation: fade-in 100ms ease-out; }
-  @media (min-width: 761px) {
-    .modal[open] { animation: fade-in 120ms ease-out; }
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
