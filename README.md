@@ -11,6 +11,7 @@ LastBite is a small web app that keeps track of the food in your fridge, estimat
 - Open a recipe in a window over the current screen. From there you can mark it as cooked, which uses up its ingredients, or add the missing ones to your shopping list.
 - Keep a shopping list. Tick items off, add your own, or clear the list.
 - Set your name, diet and allergies on the Profile page, opened from the avatar. Recipes that don't fit are hidden, and the app tells you how many.
+- Use the app in English or Greek. The language setting is on the Profile page, and Greek product names such as "γάλα" or "ντομάτες" work for the estimates and the recipes.
 - Watch the "Waste avoided" counter, an estimate of the money you saved this month by using food before it expired.
 
 ## How to run it
@@ -35,7 +36,8 @@ Four teams from our class tested V1 and told us what confused them and what they
 - "Used" and "I cooked this" buttons drive a real waste counter instead of a fixed number.
 - Recipes open in a window, there are 18 instead of 5, and the home page uses the same ranking as the Recipes screen.
 - New expiry alerts, a greeting that follows the time of day, a Profile page with diet and allergy filters, and a shopping list.
-- One name everywhere, LastBite, and a new look that keeps everything the testers liked.
+- One name everywhere, LastBite, and a new look with scannable icons that keeps everything the testers liked.
+- A Greek version of the whole app.
 
 The full feedback, what we changed and the suggestions we didn't take are in [docs/v2-feedback-report.md](docs/v2-feedback-report.md). V1 is still available at the `v1.0` tag.
 
@@ -47,7 +49,6 @@ The full feedback, what we changed and the suggestions we didn't take are in [do
 
 ## Future work
 
-- A Greek version of the app.
 - Adding products by scanning their barcode.
 - Phone notifications when something is about to expire.
 - User accounts, so your data can follow you between devices.
@@ -57,4 +58,5 @@ The full feedback, what we changed and the suggestions we didn't take are in [do
 - `index.html`: the page and its screens.
 - `styles.css`: the look and the layout for phones and desktops.
 - `script.js`: the data, the estimates and everything the app does.
+- `i18n.js`: the English and Greek text, including the Greek recipes.
 - `docs/v2-feedback-report.md`: the classmate feedback and the V2 plan.
