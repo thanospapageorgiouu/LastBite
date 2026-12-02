@@ -85,11 +85,32 @@
 
       <div class="home-columns">
         <section>
-          <div class="section-head">
-            <h2 class="tape-heading" data-i18n="useFirst">Use these first</h2>
-            <button class="text-link" data-screen="fridge" data-i18n="viewAll">View all →</button>
+          <div class="fridge-note">
+            <svg class="magnet magnet-temple" aria-hidden="true" focusable="false" width="50" height="38" viewBox="0 0 50 38">
+              <g stroke="#203c5a" stroke-width="1.5" stroke-linejoin="round">
+                <path fill="#779bb2" d="M3 15 24 3l22 10v5l-3 1v10l3 2v4H3v-4l3-2V19l-3-1Z"/>
+                <path fill="#fff5d9" d="M3 13 24 2l22 11v3H3Z"/>
+                <path fill="#3977a1" d="m11 12 13-7 14 7Z"/>
+                <path fill="#fff5d9" d="M7 17h5l-1 12H8Zm10 0h5l-1 12h-3Zm10 0h5l-1 12h-3Zm10 0h5l-1 12h-3Z"/>
+                <path fill="#eed8ac" d="M5 29h39v3H5z"/>
+                <path fill="#467fab" d="M2 32h45v3H2z"/>
+              </g>
+            </svg>
+            <svg class="magnet magnet-fuji" aria-hidden="true" focusable="false" width="48" height="38" viewBox="0 0 48 38">
+              <ellipse cx="24" cy="20" rx="22" ry="16" fill="#804839"/>
+              <ellipse cx="24" cy="17.5" rx="22" ry="15.5" fill="#ffe5b4" stroke="#573e40" stroke-width="1.5"/>
+              <circle cx="32.5" cy="11.5" r="4.3" fill="#d55c46"/>
+              <path fill="#547d89" d="m5 21 9-5 6 4 6-4 16 6c-7 12-29 12-37-1Z"/>
+              <path fill="#294965" d="m8 25 8-7 6-9h4l6 9 8 6c-8 7-24 8-32 1Z"/>
+              <path fill="#fff9e6" d="m17 17 5-8h4l5 8-5-3-2 2-2-3Z"/>
+              <path d="M11 26q6-2 13 0t13-1M17 29q4-1 9 0" fill="none" stroke="#a9d0c8" stroke-linecap="round"/>
+            </svg>
+            <div class="section-head">
+              <h2 data-i18n="useFirst">Use these first</h2>
+              <button class="text-link" data-screen="fridge" data-i18n="viewAll">View all →</button>
+            </div>
+            <div class="food-list" id="priority-list"></div>
           </div>
-          <div class="food-list" id="priority-list"></div>
 
           <form class="name-card" id="name-form" hidden>
             <label for="name-input" data-i18n="nameQuestion">What should we call you?</label>
