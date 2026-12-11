@@ -4,7 +4,7 @@
 
 ## 1. How we collected feedback
 
-Four teams from our class tried the first version of LastBite. They saw it under its original name, FreshMind. The prototype was built in HTML, CSS and JavaScript, and you can find it at commit `5590e2c`.
+Five teams from our class tried the first version of LastBite. They saw it under its original name, FreshMind. The prototype was built in HTML, CSS and JavaScript, and you can find it at commit `5590e2c`.
 
 We asked each team four questions.
 
