@@ -466,6 +466,17 @@ main:focus-visible { outline-offset: -4px; }
 .match.priority { color: var(--cobalt); font-weight: 600; }
 .recipe-footer .text-link { margin-inline-start: auto; }
 .hidden-note { margin-top: .5rem; }
+.recipe-heading .taste { color: var(--ink); font-weight: 600; }
+.taste-note { margin-bottom: 1rem; }
+.starter-card { margin-block: 0 1.25rem; }
+#starter-list { list-style: none; padding: 0; margin-block: .5rem; }
+#starter-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: .5rem; padding-block: .25rem; }
+#starter-list li + li { border-top: 1px solid var(--rule); }
+#starter-list .text-link { text-align: start; }
+.rating { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem .5rem; }
+.stars { display: inline-flex; }
+.star { min-width: 2.75rem; min-height: 2.75rem; border: 0; background: none; color: var(--slate); font-size: 1.5rem; line-height: 1; opacity: .45; }
+.star.on { color: var(--cobalt); opacity: 1; }
 .empty { padding: 1.25rem; color: var(--slate); }
 .recipe-grid > .empty { grid-column: 1 / -1; border-radius: 12px; background: var(--porcelain); }
 
@@ -560,6 +571,8 @@ input[type="radio"], input[type="checkbox"] {
   background: var(--enamel);
 }
 .estimate .basis { color: var(--slate); }
+.estimate .keep-cold { display: block; color: var(--plum); }
+.fridge-temp { margin-top: 1.25rem; }
 .notice { border-color: var(--slate); color: var(--ink); font-size: var(--label); }
 #product-expiry { max-width: 20rem; }
 .choices { min-inline-size: 0; margin: 1.25rem 0 0; border: 0; padding: 0; }
@@ -684,6 +697,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .sheet-scroll .choices { margin: 0; }
 .sheet-scroll .choices label { margin-bottom: .375rem; }
 #use-title + .sub { margin-top: -.625rem; }
+.cook-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: .75rem; }
+.cook-row + .cook-row { margin-top: .625rem; }
 .use-options { display: flex; flex-wrap: wrap; gap: .5rem; }
 .use-options .btn { flex: 1 1 5rem; min-height: 48px; padding-inline: .5rem; }
 .use-options .btn:last-child { flex-basis: 100%; }
@@ -754,6 +769,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .toast {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: .5rem;
   min-height: var(--target);
@@ -762,6 +778,8 @@ html:has(dialog[open]) { overflow: hidden; }
   background: var(--ink);
 }
 .toast-action { flex: none; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.toast-question { flex-basis: 100%; }
+.toast-question .toast-action { min-width: 2.75rem; }
 .toast-action:focus-visible { outline-color: currentColor; outline-offset: -2px; }
 
 @media (display-mode: standalone) {
