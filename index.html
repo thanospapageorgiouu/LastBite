@@ -385,7 +385,7 @@
 
       <div class="form-panel backup-panel">
         <h3 data-i18n="backupTitle">Backup</h3>
-        <p class="sub" data-i18n="backupText">Save your products, list, recipes, ratings and settings as a file, then open it on another phone or computer.</p>
+        <p class="sub" data-i18n="backupText">Save your products, list, recipes, ratings, answers and settings as a file, then open it on another phone or computer.</p>
         <div class="backup-actions">
           <button type="button" class="btn outline" data-export data-i18n="exportBackup">Export backup</button>
           <label class="btn outline file-button"><input type="file" id="import-file" accept="application/json,.json" class="sr-only" /><span data-i18n="importBackup">Import backup</span></label>
@@ -398,9 +398,18 @@
         </div>
       </div>
 
+      <div class="form-panel backup-panel">
+        <h3 data-i18n="feedbackTitle">Was it still good?</h3>
+        <p class="sub" data-i18n="feedbackText">Your answers when you use or remove a product. If something went off early, the next estimate for it is shorter. They stay on this device; export them to help improve the model.</p>
+        <p class="hint" id="feedback-count"></p>
+        <div class="backup-actions">
+          <button type="button" class="btn outline" id="export-feedback" data-export-feedback data-i18n="exportFeedback">Export answers (CSV)</button>
+        </div>
+      </div>
+
       <div class="form-panel danger-zone">
         <h3 data-i18n="resetTitle">Reset all data</h3>
-        <p class="sub" data-i18n="resetSub">Deletes your products, shopping list, recipes, ratings, profile and savings, then brings back the demo products.</p>
+        <p class="sub" data-i18n="resetSub">Deletes your products, shopping list, recipes, ratings, answers, profile and savings, then brings back the demo products.</p>
         <button type="button" class="btn outline" data-reset data-i18n="resetButton">Reset all data</button>
         <div class="confirm" id="reset-confirm" hidden>
           <p data-i18n="resetQuestion">Are you sure? This cannot be undone.</p>

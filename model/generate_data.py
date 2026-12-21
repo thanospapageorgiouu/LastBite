@@ -67,36 +67,44 @@ FOODS = {
 NOT_TEMPERATURE_SENSITIVE = {"rice", "pasta", "any Pantry"}
 
 # What each built-in recipe is like. The ids are the ones in script.js.
-TRAITS = ["greek", "meat", "fish", "sweet", "salad", "carbs", "eggs", "quick"]
+TRAITS = ["greek", "meat", "fish", "sweet", "salad", "carbs", "eggs", "veggie", "quick"]
 RECIPES = {
     1: ["meat", "carbs"],
     2: ["eggs", "quick"],
     3: ["meat", "carbs"],
-    4: ["carbs", "quick"],
+    4: ["carbs", "veggie", "quick"],
     5: ["greek", "salad", "quick"],
     6: ["greek", "eggs", "quick"],
     7: ["greek", "salad", "quick"],
-    8: ["greek", "carbs"],
+    8: ["greek", "carbs", "veggie"],
     9: ["greek", "meat"],
     10: ["greek", "salad", "quick"],
-    11: ["greek", "eggs"],
-    12: ["carbs", "eggs"],
+    11: ["greek", "eggs", "veggie"],
+    12: ["carbs", "eggs", "veggie"],
     13: ["carbs"],
     14: ["sweet", "eggs", "quick"],
     15: ["sweet", "quick"],
     16: ["meat", "carbs", "quick"],
     17: ["carbs"],
     18: ["fish", "carbs"],
+    19: ["greek", "veggie"],
+    20: ["greek", "carbs", "veggie"],
+    21: ["carbs", "veggie"],
+    22: ["greek", "veggie"],
+    23: ["carbs", "quick"],
+    24: ["sweet", "quick"],
 }
+VEGAN = {8, 13, 19, 20, 21, 22, 23, 24}
 
 # How much each kind of person likes each trait, in stars added to or taken from a neutral 3.
 TASTES = {
     "greek classics": {"greek": 1.5, "salad": 0.5, "sweet": -1.0, "meat": -0.5, "carbs": -0.5},
-    "meat lover": {"meat": 1.8, "salad": -1.2, "sweet": -0.5, "fish": 0.3, "eggs": -0.3},
-    "light eater": {"salad": 1.5, "fish": 1.5, "carbs": -1.0, "meat": -0.6},
+    "meat lover": {"meat": 1.8, "salad": -1.2, "veggie": -0.8, "sweet": -0.5, "fish": 0.3, "eggs": -0.3},
+    "light eater": {"salad": 1.5, "fish": 1.5, "veggie": 0.8, "carbs": -1.0, "meat": -0.6},
     "sweet tooth": {"sweet": 1.8, "eggs": 0.5, "fish": -1.2, "greek": -0.6},
     "comfort carbs": {"carbs": 1.4, "salad": -1.2, "fish": -0.6, "sweet": 0.2},
-    "vegetarian": {"greek": 0.6, "salad": 0.8, "eggs": 0.6},
+    "vegetarian": {"greek": 0.6, "salad": 0.8, "eggs": 0.6, "veggie": 0.6},
+    "vegan": {"veggie": 0.8, "greek": 0.4, "sweet": 0.3},
 }
 
 
@@ -130,8 +138,12 @@ def ratings(rng):
     for person in range(1, N_PEOPLE + 1):
         kind = rng.choice(kinds)
         likes = {t: TASTES[kind].get(t, 0) + rng.normal(0, 0.3) for t in TRAITS}
-        can_eat = [r for r in recipe_ids if kind != "vegetarian" or not {"meat", "fish"} & set(RECIPES[r])]
-        tried = rng.choice(can_eat, size=rng.integers(8, 14), replace=False)
+        can_eat = recipe_ids
+        if kind == "vegetarian":
+            can_eat = [r for r in recipe_ids if not {"meat", "fish"} & set(RECIPES[r])]
+        if kind == "vegan":
+            can_eat = [r for r in recipe_ids if r in VEGAN]
+        tried = rng.choice(can_eat, size=min(rng.integers(11, 18), len(can_eat)), replace=False)
         for r in sorted(tried):
             stars = 3 + appeal[r] + sum(likes[t] for t in RECIPES[r]) + rng.normal(0, 0.5)
             rows.append((person, r, int(np.clip(round(stars), 1, 5))))

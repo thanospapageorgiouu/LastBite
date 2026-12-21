@@ -343,6 +343,105 @@ const recipes = [
       "Serve on the rice with dill and a squeeze of lemon.",
     ],
   },
+  {
+    id: 19,
+    name: "Briam",
+    emoji: "🍆",
+    time: 75,
+    ingredients: ["zucchini", "potato", "tomato", "onion"],
+    extra: ["Olive oil", "Oregano"],
+    diets: ["vegetarian", "vegan"],
+    allergens: [],
+    description: "Greek roast vegetables. It uses up almost anything that is starting to soften.",
+    steps: [
+      "Slice the zucchini, potatoes and onion, and grate the tomatoes.",
+      "Toss everything in a baking tray with olive oil, oregano, salt and a glass of water.",
+      "Bake at 200 °C for about an hour, stirring once, until the potatoes are soft.",
+    ],
+  },
+  {
+    id: 20,
+    name: "Gemista",
+    emoji: "🍅",
+    time: 90,
+    ingredients: ["tomato", "pepper", "rice", "onion"],
+    extra: ["Olive oil", "Herbs"],
+    diets: ["vegetarian", "vegan"],
+    allergens: [],
+    description: "Tomatoes and peppers stuffed with rice. Mostly oven time, and even better the next day.",
+    steps: [
+      "Cut the tops off the tomatoes and peppers and scoop them out. Keep the tomato flesh.",
+      "Soften the chopped onion in olive oil, then stir in the rice, herbs and chopped tomato flesh.",
+      "Fill the vegetables three quarters full, put the tops back and add a glass of water to the tray.",
+      "Bake at 180 °C for about 70 minutes, until the rice is cooked.",
+    ],
+  },
+  {
+    id: 21,
+    name: "Mushroom and pepper stir-fry",
+    emoji: "🥘",
+    time: 25,
+    ingredients: ["mushroom", "pepper", "carrot", "rice"],
+    extra: ["Soy sauce", "Garlic"],
+    diets: ["vegetarian", "vegan"],
+    allergens: ["gluten"],
+    description: "A fast way to use up mushrooms and half a pepper.",
+    steps: [
+      "Cook the rice according to the package.",
+      "Fry the sliced mushrooms in a hot pan until browned.",
+      "Add the sliced pepper, carrot and garlic and stir-fry for about 4 minutes.",
+      "Stir in the soy sauce and serve over the rice.",
+    ],
+  },
+  {
+    id: 22,
+    name: "Greek lentil soup",
+    emoji: "🍲",
+    time: 45,
+    ingredients: ["carrot", "onion", "tomato"],
+    extra: ["Lentils", "Garlic", "Olive oil", "Vinegar"],
+    diets: ["vegetarian", "vegan"],
+    allergens: [],
+    description: "Fakes, the everyday Greek soup. Good for the last carrot and a soft tomato.",
+    steps: [
+      "Boil the lentils for 5 minutes and drain them.",
+      "Soften the chopped onion, carrot and garlic in olive oil.",
+      "Add the lentils, the grated tomato and enough water to cover, then simmer for about 30 minutes.",
+      "Season with salt and serve with a little vinegar.",
+    ],
+  },
+  {
+    id: 23,
+    name: "Tomato bruschetta",
+    emoji: "🍞",
+    time: 10,
+    ingredients: ["tomato", "bread"],
+    extra: ["Garlic", "Olive oil", "Basil"],
+    diets: ["vegetarian", "vegan"],
+    allergens: ["gluten"],
+    description: "Ripe tomatoes on toasted bread. It also rescues bread from yesterday.",
+    steps: [
+      "Chop the tomatoes and mix them with olive oil, basil and salt.",
+      "Toast the bread and rub it with a cut garlic clove.",
+      "Spoon the tomatoes on top and eat right away.",
+    ],
+  },
+  {
+    id: 24,
+    name: "Warm oats with fruit",
+    emoji: "🥣",
+    time: 10,
+    ingredients: ["banana", "berry", "apple"],
+    extra: ["Oats", "Cinnamon"],
+    diets: ["vegetarian", "vegan"],
+    allergens: ["gluten"],
+    description: "A warm breakfast for soft bananas and berries that won't last.",
+    steps: [
+      "Simmer the oats in twice their volume of water for about 5 minutes.",
+      "Mash in half of the banana to sweeten them.",
+      "Top with the rest of the banana, the berries and grated apple, and add cinnamon.",
+    ],
+  },
 ];
 
 // Title and subtitle keys for each screen's header (text in i18n.js).
@@ -514,6 +613,14 @@ function cleanRecipes(items) {
 const cleanRatings = (x) =>
   Object.fromEntries(Object.entries(x && typeof x === "object" ? x : {}).filter(([id, n]) => Number(id) && [1, 2, 3, 4, 5].includes(n)));
 
+// Answers to "Was it still good?": how a product was kept, for how many days, and whether it was still good.
+const cleanFeedback = (items) =>
+  (Array.isArray(items) ? items : []).filter(
+    (x) =>
+      x && typeof x.name === "string" && Object.hasOwn(EXPIRY_MODEL.foods, x.food) && Object.hasOwn(CATEGORIES, x.category) && STATES.includes(x.state) &&
+      PLACES.includes(x.place) && [x.fridgeTemp, x.days, x.predicted].every(Number.isInteger) && typeof x.good === "boolean",
+  );
+
 function freshStats() {
   return { month: thisMonth(), saved: 0 };
 }
@@ -531,6 +638,7 @@ let list = cleanList(store.get("list", []));
 let stats = loadStats();
 let userRecipes = cleanRecipes(store.get("recipes", []));
 let ratings = cleanRatings(store.get("ratings", {}));
+let feedback = cleanFeedback(store.get("feedback", []));
 const allRecipes = () => recipes.concat(userRecipes);
 const findRecipe = (id) => allRecipes().find((x) => x.id === id);
 
@@ -540,6 +648,7 @@ function saveAll() {
   store.set("list", list);
   store.set("stats", stats);
   store.set("ratings", ratings);
+  store.set("feedback", feedback);
   store.set("recipes", userRecipes.map(({ own, description, ...r }) => r));
 }
 
@@ -573,10 +682,25 @@ function matches(productName, keyword) {
 
 const knownFood = (name) => KNOWN_FOODS.find((k) => matches(name, k)) || null;
 
-function estimate({ name, category, state, place }, from) {
-  const key = knownFood(name);
-  const days = predictDays(key || `any ${category}`, state, place, profile.fridgeTemp);
-  return { expires: addDays(from, days), days, key, category, state, place };
+// The name the model uses: a known food, or "any " and the category.
+const modelFood = (name, category) => knownFood(name) || `any ${category}`;
+const feedbackName = (name) => knownFood(name) || wordsOf(name).join(" ");
+
+// If the same food, kept the same way, went off on the user after some days, the days it kept before that.
+// A later answer that it was still good after as long cancels this. Answers never make an estimate longer.
+function learnedLimit({ name, state, place }) {
+  const same = feedback.filter((x) => x.name === feedbackName(name) && x.state === state && x.place === place);
+  const last = same.findLastIndex((x) => !x.good && x.days > 0);
+  if (last === -1 || same.slice(last + 1).some((x) => x.good && x.days >= same[last].days)) return Infinity;
+  return same[last].days - 1;
+}
+
+function estimate(product, from) {
+  const { name, category, state, place } = product;
+  const predicted = predictDays(modelFood(name, category), state, place, profile.fridgeTemp);
+  const limit = learnedLimit(product);
+  const days = Math.min(predicted, limit);
+  return { expires: addDays(from, days), days, key: knownFood(name), category, state, place, learned: limit < predicted };
 }
 
 // What the estimate was based on, e.g. "opened milk" or "γάλα (ανοιγμένο)".
@@ -586,7 +710,8 @@ function basisText(est) {
   if (est.key) food = t("basisKeyword", state, keywordLabel(est.key));
   else if (est.category === "Other") food = t("basisUnknown", state);
   else food = t("basisCategory", state, categoryLabel(est.category).toLowerCase());
-  return `${food}, ${est.place === "fridge" ? t("inFridgeAt", profile.fridgeTemp) : t(est.place === "freezer" ? "inFreezer" : "inCupboard")}`;
+  const learned = est.learned ? `, ${t("basisLearned", est.days + 1)}` : "";
+  return `${food}, ${est.place === "fridge" ? t("inFridgeAt", profile.fridgeTemp) : t(est.place === "freezer" ? "inFreezer" : "inCupboard")}${learned}`;
 }
 
 // The category a keyword belongs to, so "Chicken" files itself under Meat & fish.
@@ -795,7 +920,7 @@ function renderAlerts() {
 }
 
 // Recipes to rate first: as different from each other as possible, so three ratings say a lot about taste.
-const STARTER_RECIPES = [1, 7, 14, 18, 8, 16, 2, 15, 13, 9, 5, 12, 17, 6, 10, 3, 11, 4];
+const STARTER_RECIPES = [1, 7, 14, 18, 19, 23, 16, 24, 22, 2, 15, 13, 9, 20, 5, 12, 17, 8, 6, 21, 10, 3, 11, 4];
 let starterOffset = 0;
 
 function renderStarter() {
@@ -887,6 +1012,8 @@ function renderAll() {
   renderInventory();
   renderRecipes();
   renderList();
+  byId("feedback-count").textContent = t("feedbackCount", feedback.length);
+  byId("export-feedback").disabled = feedback.length === 0;
 }
 
 // Save after every change, then redraw. Redrawing replaces the buttons, so focus moves to `focusSelector` if it got lost.
@@ -910,29 +1037,57 @@ function neighbourAction(id, action) {
 
 let toastTimer = null;
 let undoAction = null;
+let toastQuestion = null;
 
-function showToast(message, undo = null) {
+// With a `question` (from askIfGood), the toast also asks "Was it still good?" and stays a little longer.
+function showToast(message, undo = null, question = null) {
   undoAction = undo;
+  toastQuestion = question;
   byId("toast-region").innerHTML = `
     <div class="toast">
       <span>${escapeHtml(message)}</span>
       ${undo ? `<span aria-hidden="true">·</span><button type="button" class="toast-action" data-undo>${t("undo")}</button>` : ""}
+      ${question ? `<span class="toast-question">${t("stillGood")}
+        <button type="button" class="toast-action" data-good="yes">${t("goodYes")}</button>
+        <button type="button" class="toast-action" data-good="no">${t("goodNo")}</button></span>` : ""}
     </div>`;
   startToastTimer();
 }
 function startToastTimer() {
   clearTimeout(toastTimer);
-  if (byId("toast-region").firstElementChild) toastTimer = setTimeout(hideToast, 6000);
+  if (byId("toast-region").firstElementChild) toastTimer = setTimeout(hideToast, toastQuestion ? 12000 : 6000);
 }
 function hideToast() {
   clearTimeout(toastTimer);
   undoAction = null;
+  toastQuestion = null;
   byId("toast-region").innerHTML = "";
 }
 function runUndo() {
   const undo = undoAction;
   hideToast();
   if (undo) undo();
+}
+
+// What to record if the user answers. Null for a product whose state or place changed along the way,
+// because its days then say nothing clear about either.
+function askIfGood(f) {
+  if (f.mixed) return null;
+  const { category, state, place } = f;
+  const food = modelFood(f.name, category);
+  const predicted = predictDays(food, state, place, profile.fridgeTemp);
+  return { name: feedbackName(f.name), food, category, state, place, fridgeTemp: profile.fridgeTemp, days: Math.max(0, daysBetween(f.added, today())), predicted };
+}
+
+function answerGood(value) {
+  const answer = { ...toastQuestion, good: value === "yes" };
+  const undo = undoAction;
+  feedback.push(answer);
+  update();
+  showToast(t(answer.good ? "thanksGood" : "thanksBad"), () => {
+    feedback = feedback.filter((x) => x !== answer);
+    undo();
+  });
 }
 
 /* ---------- Actions ---------- */
@@ -1070,10 +1225,14 @@ function removeFood(id) {
   const taken = takeFood(id);
   if (!taken) return;
   update(next);
-  showToast(t("removedToast", taken.food.name), () => {
-    restoreFoods([taken]);
-    update(`[data-remove="${id}"]`);
-  });
+  showToast(
+    t("removedToast", taken.food.name),
+    () => {
+      restoreFoods([taken]);
+      update(`[data-remove="${id}"]`);
+    },
+    askIfGood(taken.food),
+  );
 }
 
 // "Used" asks how much: a quarter, half, three quarters or all of what is left.
@@ -1098,7 +1257,8 @@ function openPacket(f) {
   if (f.state !== "Unopened" || ["Vegetables", "Fruit"].includes(f.category)) return;
   f.state = "Opened";
   const { expires } = estimate(f, today());
-  if (expires < f.expires) Object.assign(f, { expires, added: today(), overridden: false });
+  if (expires < f.expires) Object.assign(f, { expires, added: today(), overridden: false, mixed: false });
+  else f.mixed = true;
 }
 
 // Take an amount (a fraction of the whole product) from the fridge and count the saving.
@@ -1138,10 +1298,14 @@ function applyUse(choice) {
   const saved = use.value ? money(use.value) : "";
   update(use.gone ? next : `[data-used="${f.id}"]`);
   const useBy = use.after.expires === use.before.expires ? "" : formatDate(use.after.expires);
-  showToast(use.gone ? t("usedToast", f.name, saved) : t("partUsedToast", f.name, fraction(f.left), saved, useBy), () => {
-    undoUse([use]);
-    update(`[data-used="${f.id}"]`);
-  });
+  showToast(
+    use.gone ? t("usedToast", f.name, saved) : t("partUsedToast", f.name, fraction(f.left), saved, useBy),
+    () => {
+      undoUse([use]);
+      update(`[data-used="${f.id}"]`);
+    },
+    askIfGood(use.before),
+  );
 }
 
 // "I cooked this" asks how much of each ingredient went in, using the matching product that expires soonest.
@@ -1410,7 +1574,11 @@ function saveFood(event) {
     overridden: expiryTouched && expires !== est.expires,
   };
   const index = foods.findIndex((f) => f.id === editingId);
-  if (index !== -1) foods[index] = { ...foods[index], ...product };
+  if (index !== -1) {
+    const old = foods[index];
+    const moved = old.added === v.added && (old.state !== v.state || old.place !== v.place);
+    foods[index] = { ...old, ...product, mixed: moved || (Boolean(old.mixed) && old.added === v.added) };
+  }
   else foods.push({ id: newId(), ...product, left: 1 });
   resetForm();
   update();
@@ -1467,6 +1635,7 @@ function resetAll() {
   stats = freshStats();
   userRecipes = [];
   ratings = {};
+  feedback = [];
   starterOffset = 0;
   profile = { ...cleanProfile({}), lang, theme: profile.theme };
   saveAll();
@@ -1564,12 +1733,21 @@ function deleteRecipe(id) {
 
 /* ---------- Backup ---------- */
 
-// A backup is one JSON file. On phones it goes to the share sheet (save to Files, send to yourself); elsewhere it downloads.
+// A backup is one JSON file. On phones files go to the share sheet (save to Files, send to yourself); elsewhere they download.
 function exportBackup() {
-  const data = { app: "LastBite", version: 3, exported: new Date().toISOString(), foods, profile, list, stats, recipes: userRecipes, ratings };
-  const filename = `lastbite-backup-${today()}.json`;
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const file = typeof File === "function" ? new File([blob], filename, { type: "application/json" }) : null;
+  const data = { app: "LastBite", version: 3, exported: new Date().toISOString(), foods, profile, list, stats, recipes: userRecipes, ratings, feedback };
+  saveFile(`lastbite-backup-${today()}.json`, "application/json", JSON.stringify(data, null, 2));
+}
+
+// The answers in the same columns as model/shelf_life.csv, without the product names the user typed.
+function exportFeedback() {
+  const rows = feedback.map((x) => [x.food, x.category, x.state, x.place, x.fridgeTemp, x.days, x.good, x.predicted].join(","));
+  saveFile(`lastbite-answers-${today()}.csv`, "text/csv", ["food,category,state,place,fridge_temp,days,still_good,predicted_days", ...rows].join("\n") + "\n");
+}
+
+function saveFile(filename, type, text) {
+  const blob = new Blob([text], { type });
+  const file = typeof File === "function" ? new File([blob], filename, { type }) : null;
   const touch = window.matchMedia("(pointer: coarse)").matches;
   if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
     navigator.share({ files: [file], title: "LastBite" }).then(() => showToast(t("exported")), () => {});
@@ -1615,11 +1793,12 @@ function importBackup() {
   const data = pendingImport;
   pendingImport = null;
   if (!data) return;
-  const before = { foods, profile, list, stats, userRecipes, ratings };
+  const before = { foods, profile, list, stats, userRecipes, ratings, feedback };
   foods = cleanFoods(data.foods);
   list = cleanList(data.list);
   userRecipes = cleanRecipes(data.recipes);
   ratings = cleanRatings(data.ratings);
+  feedback = cleanFeedback(data.feedback);
   profile = cleanProfile(data.profile);
   if (!profile.lang) profile.lang = lang;
   stats = data.stats && data.stats.month === thisMonth() && Number.isFinite(data.stats.saved) ? data.stats : freshStats();
@@ -1627,7 +1806,7 @@ function importBackup() {
   applySettings();
   update();
   showToast(t("restored"), () => {
-    ({ foods, profile, list, stats, userRecipes, ratings } = before);
+    ({ foods, profile, list, stats, userRecipes, ratings, feedback } = before);
     applySettings();
     update();
   });
@@ -1689,6 +1868,8 @@ const clickActions = {
   shop: (value, el) => addMissingToList(Number(value), el),
   closeModal: () => closeRecipe(),
   undo: () => runUndo(),
+  good: (value) => answerGood(value),
+  exportFeedback: () => exportFeedback(),
   useEstimate: () => {
     expiryTouched = false;
     savedBasis = null;

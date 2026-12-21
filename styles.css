@@ -769,6 +769,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .toast {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: .5rem;
   min-height: var(--target);
@@ -777,6 +778,8 @@ html:has(dialog[open]) { overflow: hidden; }
   background: var(--ink);
 }
 .toast-action { flex: none; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.toast-question { flex-basis: 100%; }
+.toast-question .toast-action { min-width: 2.75rem; }
 .toast-action:focus-visible { outline-color: currentColor; outline-offset: -2px; }
 
 @media (display-mode: standalone) {
