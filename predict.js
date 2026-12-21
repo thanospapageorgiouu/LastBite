@@ -16,12 +16,14 @@ function askTree(features) {
 // or an opened packet never gives a longer estimate.
 function predictDays(food, state, place, fridgeTemp) {
   const warmest = place === "fridge" ? fridgeTemp : EXPIRY_MODEL.coolest;
+  const profile = EXPIRY_MODEL.foods[food]; // six general numbers, then one for each place and state
   let shortest = Infinity;
   for (const s of state === "Opened" ? ["Opened", "Unopened"] : [state]) {
+    const here = EXPIRY_MODEL.places.indexOf(place) * EXPIRY_MODEL.states.length + EXPIRY_MODEL.states.indexOf(s);
     for (let t = EXPIRY_MODEL.coolest; t <= warmest; t++) {
       const flags = [s === "Opened", s === "Fresh produce", place === "freezer", place === "cupboard"].map(Number);
       const temperature = place === "fridge" ? t : EXPIRY_MODEL.neutralTemp;
-      shortest = Math.min(shortest, askTree([...EXPIRY_MODEL.foods[food], ...flags, temperature]));
+      shortest = Math.min(shortest, askTree([...profile.slice(0, 6), ...flags, temperature, profile[6 + here]]));
     }
   }
   return shortest;

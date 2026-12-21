@@ -4,9 +4,9 @@ LastBite is a small phone app that keeps track of the food in your fridge, estim
 
 ## Features
 
-- Add a product with its name, storage state, where you keep it and the date you bought or opened it. LastBite guesses the category, predicts the expiry date with a trained decision tree, shows what the estimate is based on, and lets you set your own date instead. Your fridge temperature, set on the Profile page, counts too. Dates read day/month/year, and the calendar won't offer a purchase date after today or an expiry date before today.
+- Add a product with its name, storage state, where you keep it and the date you bought or opened it. LastBite guesses the category (or asks you to check it when it does not know the product), predicts the expiry date with a trained decision tree, shows what the estimate is based on, and lets you set your own date instead. Your fridge temperature, set on the Profile page, counts too. Dates read day/month/year, and the calendar won't offer a purchase date after today or an expiry date before today.
 - See what to use first on the home page. Expired food is never suggested for a recipe. A banner lists anything that expires today or tomorrow or has already expired, and the Fridge menu item shows how many there are.
-- Rate recipes from 1 to 5 stars. After three ratings, a k-NN recommender predicts how much you will like the others and mixes that with what expires soon.
+- Rate recipes from 1 to 5 stars. The home page offers a few to start with. After three ratings, a k-NN recommender predicts how much you will like the others and mixes that with what expires soon.
 - Edit products, mark all or part of them as used, or remove them. A message with an Undo button stays up for six seconds after each change.
 - Browse 18 recipes, including Greek dishes, ranked by how many of their ingredients you have and how soon those expire. Ingredients match by keyword, so "Chicken", "chicken thighs" and "Chicken breast" all count as chicken.
 - Open a recipe in a window over the current screen. From there you can mark it as cooked, which asks how much of each ingredient you used, or add the missing ones to your shopping list.
@@ -41,13 +41,15 @@ Both models are trained on synthetic data in Python and then run inside the brow
 | | Expiry predictor | Recipe recommender |
 |---|---|---|
 | Method | Decision tree (CART, regression) | k-nearest neighbours, K = 15 |
-| Synthetic data | `model/shelf_life.csv`, 6,000 products | `model/ratings.csv`, 3,162 ratings from 300 invented people |
+| Synthetic data | `model/shelf_life.csv`, 12,000 products | `model/ratings.csv`, 3,162 ratings from 300 invented people |
 | Looks at | Food, state, storage place, fridge temperature | Your star ratings |
 | Predicts | Days until the food goes off | Stars you would give a recipe |
 | Error on unseen test data | 8.5 days on average | 0.80 stars with 3 ratings, 0.63 with all of a person's other ratings |
-| Simple baseline, same data | 25.8 days (V2's table) | 0.96 stars (each recipe's average) |
+| Simple baseline, same data | 24.9 days (V2's table) | 0.96 stars (each recipe's average) |
 
-**Expiry predictor.** The tree splits by squared error instead of Gini, because it predicts a number and not a class. Each leaf answers with the lower quartile of its products, so estimates lean early: 16% were too long on the test data, against 26% for V2's table. V2 did not know where food was kept, which explains most of the gap. For food in the fridge alone the errors are 5.7 days and 6.5 days. The averages are in days, so long-lasting foods such as rice and frozen food dominate them.
+**Expiry predictor.** The tree splits by squared error instead of Gini, because it predicts a number and not a class. Each leaf answers with the lower quartile of its products, so estimates lean early: 14% were too long on the test data, against 30% for V2's table. V2 did not know where food was kept, which explains most of the gap. For food in the fridge alone the errors are 6.2 days and 7.1 days. The averages are in days, so long-lasting foods such as rice and frozen food dominate them.
+
+We improved the first version of the tree, which gave unopened feta 16 days instead of about 30. Doubling the data and adding one input, how long the food usually lasts in that place and state, lowered its loss on the same test products from 0.060 to 0.052 and brought feta to 32 days.
 
 **Recipe recommender.** Two people are compared on the recipes both have rated: match = 1 − (average star gap) ÷ 4. The 15 closest people vote on each recipe, and closer people count more. K was chosen on validation people the model had not seen. k-NN has no other training step: it keeps the ratings and compares you with them.
 
@@ -65,6 +67,8 @@ node model/check.js
 ## What changed from V2 to V3
 
 - The two models above replace the fixed shelf-life table and extend the recipe ranking. To feed them, the app now asks where you keep each product, has a fridge temperature setting and lets you rate recipes.
+- The home page asks new users to rate three recipes, so the recommender can start.
+- A product the app doesn't know goes under Other with a note to check the category. V2 filed it under Vegetables without saying so.
 - Expired food no longer counts as a priority ingredient. V2 pushed recipes that used it to the top.
 - "I cooked this" asks how much you used. V2 removed the whole product, for example all six eggs.
 - Using part of a sealed packet marks it as opened and shortens its expiry date.
@@ -74,7 +78,8 @@ node model/check.js
 ## Known issues
 
 - **Some product names are misread.** The app looks for a known food word in the name, so "Coconut milk" is treated as milk and "Peanut butter" as butter. We tried counting only the last word of the name. It did not fix those two, and it stopped "Chicken breast" and "Mushrooms, sliced" from being recognised, so we kept the simple rule. You can correct the expiry date by hand, but recipes will still count the product as that ingredient.
-- **The tree is off for some foods.** Unopened feta gets 16 days in the fridge, while the assumption behind the data was about 30, because the tree groups it with foods that keep for less time. Small groups also made it say at times that a warmer fridge keeps food longer. We first tried forcing the order during training, but that gave cheese in a cupboard 11 days instead of 0. We now take the shortest answer over all cooler temperatures, which fixes the order and keeps mistakes on the cautious side, but it does not fix the feta.
+- **The tree can contradict itself.** Its answers are noisy where it has few examples, so on its own it sometimes says that a warmer fridge keeps food longer. We first tried forcing the right order during training, but that gave cheese in a cupboard 11 days instead of 0. We now take the shortest answer over all cooler temperatures. This hides the problem and keeps mistakes on the cautious side, but the noise in the tree is still there.
+- **Vegans get no taste suggestions.** Only two of the built-in recipes are vegan, and the recommender needs three ratings. At first the app kept asking them for ratings they couldn't give. It now hides the request and ranks only by what expires soon. More vegan recipes would fix it.
 - **The recommender can't predict your own recipes.** Nobody in the synthetic data has rated them, so there are no neighbours to ask. They get a neutral score until you rate them yourself.
 
 ## What changed from V1 to V2

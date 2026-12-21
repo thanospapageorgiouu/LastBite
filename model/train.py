@@ -32,12 +32,12 @@ MIN_COMMON = 3
 
 # ---------- 1. Expiry predictor ----------
 
-FEATURES = [f"usual_{x}" for x in PLACES + STATES] + ["opened", "fresh", "freezer", "cupboard", "fridge_temp"]
+FEATURES = [f"usual_{x}" for x in PLACES + STATES] + ["opened", "fresh", "freezer", "cupboard", "fridge_temp", "usual_here"]
 COOLEST = 1
 
 
 def food_profiles(train):
-    """Describe each food by six numbers: its average log-days in each place and in each state.
+    """Describe each food by its average log-days: in each place, in each state, then in each place and state.
 
     A tree needs numbers to cut on, and this puts foods that keep equally long next to each other.
     """
@@ -47,17 +47,21 @@ def food_profiles(train):
         mine = train.food == food
         by_place = [log_days[mine & (train.place == p)].mean() for p in PLACES]
         by_state = [log_days[mine & (train.state == s) & (train.place == "fridge")].mean() for s in STATES]
-        profiles[food] = [round(float(x), 3) for x in by_place + by_state]
+        by_both = [log_days[mine & (train.place == p) & (train.state == s)].mean() for p in PLACES for s in STATES]
+        profiles[food] = [round(float(x), 3) for x in by_place + by_state + by_both]
     return profiles
 
 
 def make_features(data, profiles):
-    usual = np.array([profiles[f] for f in data.food])
+    profile = np.array([profiles[f] for f in data.food])
+    usual, by_both = profile[:, :6], profile[:, 6:]
+    here = [PLACES.index(p) * len(STATES) + STATES.index(s) for p, s in zip(data.place, data.state)]
+    usual_here = by_both[np.arange(len(data)), here]
     temperature = np.where(data.place == "fridge", data.fridge_temp, NEUTRAL_TEMP)
     flags = np.column_stack(
         [data.state == "Opened", data.state == "Fresh produce", data.place == "freezer", data.place == "cupboard", temperature]
     )
-    return np.column_stack([usual, flags]).astype(float)
+    return np.column_stack([usual, flags, usual_here]).astype(float)
 
 
 def fit_tree(train, depth, leaf_size):
@@ -141,7 +145,7 @@ def export_tree(model):
             nodes.append([leaf_days[i]])
         else:
             nodes.append([int(t.feature[i]), float(t.threshold[i]), int(t.children_left[i]), int(t.children_right[i])])
-    return {"foods": profiles, "neutralTemp": NEUTRAL_TEMP, "coolest": COOLEST, "nodes": nodes}
+    return {"foods": profiles, "places": PLACES, "states": STATES, "neutralTemp": NEUTRAL_TEMP, "coolest": COOLEST, "nodes": nodes}
 
 
 # ---------- 2. Recipe recommender ----------

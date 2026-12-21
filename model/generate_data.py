@@ -14,7 +14,7 @@ import pandas as pd
 
 HERE = Path(__file__).parent
 SEED = 42
-N_PRODUCTS = 6000
+N_PRODUCTS = 12000
 N_PEOPLE = 300
 
 STATES = ["Unopened", "Opened", "Fresh produce"]

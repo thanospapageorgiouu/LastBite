@@ -468,6 +468,11 @@ main:focus-visible { outline-offset: -4px; }
 .hidden-note { margin-top: .5rem; }
 .recipe-heading .taste { color: var(--ink); font-weight: 600; }
 .taste-note { margin-bottom: 1rem; }
+.starter-card { margin-block: 0 1.25rem; }
+#starter-list { list-style: none; padding: 0; margin-block: .5rem; }
+#starter-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: .5rem; padding-block: .25rem; }
+#starter-list li + li { border-top: 1px solid var(--rule); }
+#starter-list .text-link { text-align: start; }
 .rating { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem .5rem; }
 .stars { display: inline-flex; }
 .star { min-width: 2.75rem; min-height: 2.75rem; border: 0; background: none; color: var(--slate); font-size: 1.5rem; line-height: 1; opacity: .45; }

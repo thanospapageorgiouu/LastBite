@@ -148,6 +148,12 @@
         </section>
 
         <section>
+          <div class="name-card starter-card" id="starter-card" hidden>
+            <h3 data-i18n="starterTitle">What do you like to eat?</h3>
+            <p class="sub" id="starter-progress"></p>
+            <ul id="starter-list"></ul>
+            <button type="button" class="text-link" id="starter-more" data-more-starters data-i18n="starterMore">Show other recipes</button>
+          </div>
           <div class="section-head">
             <h2 data-i18n="picked">Picked for your fridge</h2>
             <button class="text-link" data-screen="recipes" data-i18n="allRecipes">All recipes →</button>
@@ -259,7 +265,7 @@
                 <option value="Dairy" data-i18n="catDairy">Dairy</option>
                 <option value="Meat &amp; fish" data-i18n="catMeat">Meat &amp; fish</option>
                 <option value="Pantry" data-i18n="catPantry">Pantry</option>
-                <option value="Other" data-i18n="catOther">Other</option>
+                <option value="Other" data-i18n="catOther" selected>Other</option>
               </select>
               <p class="hint" id="category-hint" data-i18n="categoryGuessed" hidden>Category guessed from the name</p>
             </div>

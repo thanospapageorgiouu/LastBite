@@ -582,9 +582,10 @@ function estimate({ name, category, state, place }, from) {
 // What the estimate was based on, e.g. "opened milk" or "γάλα (ανοιγμένο)".
 function basisText(est) {
   const state = lang === "el" ? stateLabel(est.state).toLowerCase() : STATE_WORDS[est.state];
-  const food = est.key
-    ? t("basisKeyword", state, keywordLabel(est.key))
-    : t("basisCategory", state, categoryLabel(est.category).toLowerCase());
+  let food;
+  if (est.key) food = t("basisKeyword", state, keywordLabel(est.key));
+  else if (est.category === "Other") food = t("basisUnknown", state);
+  else food = t("basisCategory", state, categoryLabel(est.category).toLowerCase());
   return `${food}, ${est.place === "fridge" ? t("inFridgeAt", profile.fridgeTemp) : t(est.place === "freezer" ? "inFreezer" : "inCupboard")}`;
 }
 
@@ -645,7 +646,10 @@ function scoreRecipe(r) {
 
 // How much the user should like each recipe, in stars: their own rating, or the k-NN prediction.
 // Null until they have rated enough recipes to be compared with other people.
+const canRate = (r) => !r.own && allowed(r);
 const ratingsNeeded = () => Math.max(0, TASTE_MODEL.minCommon - TASTE_MODEL.recipes.filter((id) => ratings[id]).length);
+// A strict diet can leave too few recipes to rate, so then the app doesn't ask.
+const askForRatings = () => ratingsNeeded() > 0 && recipes.filter((r) => canRate(r) && !ratings[r.id]).length >= ratingsNeeded();
 function tastePredictor() {
   if (ratingsNeeded()) return () => null;
   const neighbours = nearestPeople(ratings);
@@ -790,6 +794,36 @@ function renderAlerts() {
   });
 }
 
+// Recipes to rate first: as different from each other as possible, so three ratings say a lot about taste.
+const STARTER_RECIPES = [1, 7, 14, 18, 8, 16, 2, 15, 13, 9, 5, 12, 17, 6, 10, 3, 11, 4];
+let starterOffset = 0;
+
+function renderStarter() {
+  byId("starter-card").hidden = !askForRatings();
+  if (!askForRatings()) return;
+  const unrated = STARTER_RECIPES.map(findRecipe).filter((r) => canRate(r) && !ratings[r.id]);
+  const shown = unrated.slice(starterOffset, starterOffset + 3);
+  if (!shown.length) {
+    starterOffset = 0;
+    return renderStarter();
+  }
+  byId("starter-progress").textContent = t("tasteStart", ratingsNeeded());
+  byId("starter-more").hidden = unrated.length <= 3;
+  byId("starter-list").innerHTML = shown
+    .map(
+      (r) => `<li>
+        <button type="button" class="text-link" data-recipe="${r.id}"><span aria-hidden="true">${r.emoji}</span> ${escapeHtml(recipeText(r).name)}</button>
+        ${starButtons(r)}
+      </li>`,
+    )
+    .join("");
+}
+
+function moreStarters() {
+  starterOffset += 3;
+  renderStarter();
+}
+
 function renderHome() {
   if (stats.month !== thisMonth()) stats = freshStats();
   byId("name-form").hidden = Boolean(profile.name || profile.skippedName);
@@ -800,6 +834,7 @@ function renderHome() {
   byId("priority-list").innerHTML = priority.length
     ? priority.map((f) => foodCard(f)).join("")
     : `<div class="empty">${t(foods.length ? "allExpired" : "emptyFridge")}</div>`;
+  renderStarter();
   const picked = rankedRecipes().slice(0, 3);
   byId("home-recipes").innerHTML =
     picked.map(recipeCard).join("") || `<div class="empty">${t("noPreferredRecipes")}</div>`;
@@ -825,8 +860,8 @@ function renderRecipes() {
   if (filter === "urgent") shown = shown.filter((r) => r.ingredients.some(hasUrgentIngredient));
   byId("recipe-list").innerHTML =
     shown.map(recipeCard).join("") || `<div class="empty">${t("noRecipesFilter")}</div>`;
-  const needed = ratingsNeeded();
-  byId("taste-note").textContent = needed ? t("tasteStart", needed) : t("tasteOn", TASTE_MODEL.people.length);
+  byId("taste-note").hidden = ratingsNeeded() > 0 && !askForRatings();
+  byId("taste-note").textContent = ratingsNeeded() ? t("tasteStart", ratingsNeeded()) : t("tasteOn", TASTE_MODEL.people.length);
   hiddenNote(byId("recipes-hidden"));
 }
 
@@ -934,24 +969,39 @@ function dietTags(r) {
   ].join(" ");
 }
 
-function ratingRow(r) {
+function starButtons(r) {
   const mine = ratings[r.id] || 0;
   const stars = [1, 2, 3, 4, 5].map(
     (n) =>
       `<button type="button" class="star ${n <= mine ? "on" : ""}" data-rate="${r.id}:${n}" aria-pressed="${n === mine}" aria-label="${t("rateAria", n)}">★</button>`,
   );
-  const needed = ratingsNeeded();
-  const note = mine || r.own ? "" : needed ? t("tasteStart", needed) : tasteText(r);
+  return `<span class="stars" role="group" aria-label="${t("rateRecipe", escapeHtml(recipeText(r).name))}">${stars.join("")}</span>`;
+}
+
+function ratingRow(r) {
+  let note = "";
+  if (!ratings[r.id] && !r.own) note = askForRatings() ? t("tasteStart", ratingsNeeded()) : tasteText(r);
   return `<span class="tag-label">${t("rateThis")}</span>
-    <span class="stars" role="group" aria-label="${t("rateThis")}">${stars.join("")}</span>
+    ${starButtons(r)}
     ${note ? `<span class="sub">${note}</span>` : ""}`;
 }
 
 // Pressing the current rating again clears it.
 function rateRecipe(value) {
   const [id, stars] = value.split(":").map(Number);
-  if (ratings[id] === stars) delete ratings[id];
+  const before = ratings[id];
+  if (before === stars) delete ratings[id];
   else ratings[id] = stars;
+  if (!byId("recipe-modal").open) {
+    // Rated from the home page, where the row now makes way for the next recipe.
+    update(ratingsNeeded() ? "#starter-list .star" : "#home-recipes [data-recipe]");
+    const name = recipeText(findRecipe(id)).name;
+    return showToast(ratingsNeeded() ? t("ratedToast", name, stars) : t("tasteReady"), () => {
+      if (before) ratings[id] = before;
+      else delete ratings[id];
+      update(`#starter-list [data-rate="${value}"]`);
+    });
+  }
   update();
   byId("recipe-rating").innerHTML = ratingRow(findRecipe(id));
   byId("recipe-rating").querySelector(`[data-rate="${value}"]`).focus();
@@ -1233,12 +1283,17 @@ let placeTouched = false;
 let savedBasis = null;
 const basisOf = (v) => JSON.stringify([v.name, v.category, v.state, v.place, v.added]);
 
-// Until the user picks a category or a place, guess them from the name.
+// Until the user picks a category or a place, guess them from the name. A name the app
+// doesn't know goes under Other, with a hint asking the user to check the category.
 function guessFormCategory() {
   if (categoryTouched) return;
-  const guess = guessCategory(byId("product-name").value);
-  byId("category-hint").hidden = !guess;
-  if (guess) byId("product-category").value = guess;
+  const name = byId("product-name").value.trim();
+  const guess = guessCategory(name);
+  const hint = byId("category-hint");
+  hint.hidden = !name;
+  hint.dataset.i18n = guess ? "categoryGuessed" : "categoryUnknown";
+  hint.textContent = t(hint.dataset.i18n);
+  byId("product-category").value = guess || "Other";
 }
 function guessFormPlace() {
   if (!placeTouched) byId("product-place").value = guessPlace(byId("product-name").value, byId("product-category").value);
@@ -1412,6 +1467,7 @@ function resetAll() {
   stats = freshStats();
   userRecipes = [];
   ratings = {};
+  starterOffset = 0;
   profile = { ...cleanProfile({}), lang, theme: profile.theme };
   saveAll();
   resetForm();
@@ -1629,6 +1685,7 @@ const clickActions = {
   remove: (value) => removeFood(Number(value)),
   cook: (value) => cookRecipe(Number(value)),
   rate: (value) => rateRecipe(value),
+  moreStarters: () => moreStarters(),
   shop: (value, el) => addMissingToList(Number(value), el),
   closeModal: () => closeRecipe(),
   undo: () => runUndo(),
