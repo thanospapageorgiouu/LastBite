@@ -4,11 +4,12 @@ LastBite is a small phone app that keeps track of the food in your fridge, estim
 
 ## Features
 
-- Add a product with its name, storage state and the date you bought or opened it. LastBite guesses the category, estimates the expiry date from a table of common foods, shows what the estimate is based on, and lets you set your own date instead. Dates read day/month/year, and the calendar won't offer a purchase date after today or an expiry date before today.
-- See what to use first on the home page. A banner lists anything that expires today or tomorrow or has already expired, and the Fridge menu item shows how many there are.
+- Add a product with its name, storage state, where you keep it and the date you bought or opened it. LastBite guesses the category, predicts the expiry date with a trained decision tree, shows what the estimate is based on, and lets you set your own date instead. Your fridge temperature, set on the Profile page, counts too. Dates read day/month/year, and the calendar won't offer a purchase date after today or an expiry date before today.
+- See what to use first on the home page. Expired food is never suggested for a recipe. A banner lists anything that expires today or tomorrow or has already expired, and the Fridge menu item shows how many there are.
+- Rate recipes from 1 to 5 stars. After three ratings, a k-NN recommender predicts how much you will like the others and mixes that with what expires soon.
 - Edit products, mark all or part of them as used, or remove them. A message with an Undo button stays up for six seconds after each change.
 - Browse 18 recipes, including Greek dishes, ranked by how many of their ingredients you have and how soon those expire. Ingredients match by keyword, so "Chicken", "chicken thighs" and "Chicken breast" all count as chicken.
-- Open a recipe in a window over the current screen. From there you can mark it as cooked, which uses up its ingredients, or add the missing ones to your shopping list.
+- Open a recipe in a window over the current screen. From there you can mark it as cooked, which asks how much of each ingredient you used, or add the missing ones to your shopping list.
 - Keep a shopping list. Add your own items, and tick an item when you buy it to move it into your fridge.
 - Write your own recipes. They are matched with your fridge just like the built-in ones.
 - Set your name, diet and allergies on the Profile page, opened from the avatar. Recipes that don't fit are hidden, and the app tells you how many.
@@ -33,6 +34,49 @@ Because the app is just static files, it can be published with GitHub Pages, but
 
 Open LastBite from an https address (for example GitHub Pages) on your phone. On Android, use the Install button on the Profile page or the browser's Install app menu. On iPhone, tap Share and then Add to Home Screen. The installed app opens without the browser bars and keeps working offline. Installing and offline use need https or localhost, so they do not work when you open `index.html` straight from your files.
 
+## The two models
+
+Both models are trained on synthetic data in Python and then run inside the browser, so the app still needs no server.
+
+| | Expiry predictor | Recipe recommender |
+|---|---|---|
+| Method | Decision tree (CART, regression) | k-nearest neighbours, K = 15 |
+| Synthetic data | `model/shelf_life.csv`, 6,000 products | `model/ratings.csv`, 3,162 ratings from 300 invented people |
+| Looks at | Food, state, storage place, fridge temperature | Your star ratings |
+| Predicts | Days until the food goes off | Stars you would give a recipe |
+| Error on unseen test data | 8.5 days on average | 0.80 stars with 3 ratings, 0.63 with all of a person's other ratings |
+| Simple baseline, same data | 25.8 days (V2's table) | 0.96 stars (each recipe's average) |
+
+**Expiry predictor.** The tree splits by squared error instead of Gini, because it predicts a number and not a class. Each leaf answers with the lower quartile of its products, so estimates lean early: 16% were too long on the test data, against 26% for V2's table. V2 did not know where food was kept, which explains most of the gap. For food in the fridge alone the errors are 5.7 days and 6.5 days. The averages are in days, so long-lasting foods such as rice and frozen food dominate them.
+
+**Recipe recommender.** Two people are compared on the recipes both have rated: match = 1 − (average star gap) ÷ 4. The 15 closest people vote on each recipe, and closer people count more. K was chosen on validation people the model had not seen. k-NN has no other training step: it keeps the ratings and compares you with them.
+
+**What these numbers don't show.** We invented the data, so the scores only say how well the models learned our own assumptions. They say nothing about real food safety or real people's tastes.
+
+To regenerate the data, train again and check that the browser gives the same predictions as Python:
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r model/requirements.txt
+.venv/bin/python model/generate_data.py
+.venv/bin/python model/train.py
+node model/check.js
+```
+
+## What changed from V2 to V3
+
+- The two models above replace the fixed shelf-life table and extend the recipe ranking. To feed them, the app now asks where you keep each product, has a fridge temperature setting and lets you rate recipes.
+- Expired food no longer counts as a priority ingredient. V2 pushed recipes that used it to the top.
+- "I cooked this" asks how much you used. V2 removed the whole product, for example all six eggs.
+- Using part of a sealed packet marks it as opened and shortens its expiry date.
+- Unticking an item on the shopping list takes the product back out of the fridge, so ticking it again no longer adds a duplicate. An item you bought before can go back on the list.
+- Fridge search ignores accents, so "ντοματες" finds "Ντομάτες". There is a filter for expired products.
+
+## Known issues
+
+- **Some product names are misread.** The app looks for a known food word in the name, so "Coconut milk" is treated as milk and "Peanut butter" as butter. We tried counting only the last word of the name. It did not fix those two, and it stopped "Chicken breast" and "Mushrooms, sliced" from being recognised, so we kept the simple rule. You can correct the expiry date by hand, but recipes will still count the product as that ingredient.
+- **The tree is off for some foods.** Unopened feta gets 16 days in the fridge, while the assumption behind the data was about 30, because the tree groups it with foods that keep for less time. Small groups also made it say at times that a warmer fridge keeps food longer. We first tried forcing the order during training, but that gave cheese in a cupboard 11 days instead of 0. We now take the shortest answer over all cooler temperatures, which fixes the order and keeps mistakes on the cautious side, but it does not fix the feta.
+- **The recommender can't predict your own recipes.** Nobody in the synthetic data has rated them, so there are no neighbours to ask. They get a neutral score until you rate them yourself.
+
 ## What changed from V1 to V2
 
 Four teams from our class tested V1 and told us what confused them and what they missed. V2 is built from that feedback:
@@ -53,7 +97,7 @@ The full feedback, what we changed and the suggestions we didn't take are in [do
 
 ## Limits
 
-- Expiry dates are estimates from a simple table, not food-safety advice. Always follow the product label and check the food itself.
+- Expiry dates are estimates from a model trained on made-up data, not food-safety advice. Always follow the product label and check the food itself.
 - Your data stays in this browser's local storage. It is not backed up or shared between devices, and clearing your browser data deletes it.
 - "Waste avoided" uses an average value for each food category, not what you actually paid.
 
@@ -68,7 +112,10 @@ The full feedback, what we changed and the suggestions we didn't take are in [do
 
 - `index.html`: the page and its screens.
 - `styles.css`: the look and the layout for phones and desktops.
-- `script.js`: the data, the estimates and everything the app does.
+- `script.js`: the recipes and everything the app does.
+- `models.js`: the two trained models, written by `model/train.py`.
+- `predict.js`: runs the models in the browser.
+- `model/`: the synthetic data, the scripts that generate it and train the models, and the check against Python.
 - `i18n.js`: the English and Greek text, including the Greek recipes.
 - `manifest.webmanifest` and `sw.js`: what makes LastBite installable and lets it work offline.
 - `icons/` and `brand/`: the app icons and the bitten raviolo logo.

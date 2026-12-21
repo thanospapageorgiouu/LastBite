@@ -16,6 +16,8 @@
   <link rel="icon" href="icons/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <script src="i18n.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="predict.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -177,12 +179,13 @@
             <option value="all" data-i18n="filterAll">All products</option>
             <option value="urgent" data-i18n="filterSoon">Use soon</option>
             <option value="fresh" data-i18n="filterFresh">Still fresh</option>
+            <option value="expired" data-i18n="badgeExpired">Expired</option>
           </select>
         </div>
       </div>
 
       <div class="inventory" id="inventory-list"></div>
-      <div class="notice" data-i18n="notice">Expiry dates are estimates from a simple rule table. Always follow the product label and check the food itself; an app estimate cannot confirm food safety.</div>
+      <div class="notice" data-i18n="notice">Expiry dates are estimates from a model trained on made-up data. Always follow the product label and check the food itself; an app estimate cannot confirm food safety.</div>
     </section>
 
     <!-- ========== Smart recipes ========== -->
@@ -200,12 +203,13 @@
           <label for="recipe-filter" data-i18n="filterRecipes">Filter recipes</label>
           <select id="recipe-filter">
             <option value="all" data-i18n="recipesAll">All recipes</option>
-            <option value="quick" data-i18n="recipesQuick">Under 25 minutes</option>
+            <option value="quick" data-i18n="recipesQuick">25 minutes or less</option>
             <option value="urgent" data-i18n="recipesPriority">Uses priority ingredients</option>
           </select>
         </div>
       </div>
 
+      <p class="notice taste-note" id="taste-note"></p>
       <div class="recipe-grid spaced" id="recipe-list"></div>
       <p class="hidden-note" id="recipes-hidden" hidden></p>
     </section>
@@ -272,6 +276,14 @@
               </select>
             </div>
             <div class="field">
+              <label for="product-place" data-i18n="keepWhere">Where do you keep it?</label>
+              <select id="product-place">
+                <option value="fridge" data-i18n="placeFridge">Fridge</option>
+                <option value="freezer" data-i18n="placeFreezer">Freezer</option>
+                <option value="cupboard" data-i18n="placeCupboard">Cupboard</option>
+              </select>
+            </div>
+            <div class="field">
               <label for="product-date" data-i18n="dateBought">Date bought or opened</label>
               <div class="date-field">
                 <input id="product-date" type="date" required />
@@ -288,7 +300,7 @@
               <span class="date-shown" aria-hidden="true"><span class="date-text"></span><svg class="icon"><use href="#i-calendar"/></svg></span>
             </div>
           </div>
-          <div class="notice" data-i18n="notice">Expiry dates are estimates from a simple rule table. Always follow the product label and check the food itself; an app estimate cannot confirm food safety.</div>
+          <div class="notice" data-i18n="notice">Expiry dates are estimates from a model trained on made-up data. Always follow the product label and check the food itself; an app estimate cannot confirm food safety.</div>
 
           <div class="form-actions">
             <button type="button" class="btn outline" data-screen="fridge" data-i18n="cancel">Cancel</button>
@@ -339,6 +351,22 @@
             <label><input type="checkbox" name="allergy" value="fish" /> <span class="choice-icon" aria-hidden="true">🐟</span> <span data-i18n="allergyFish">Fish</span></label>
           </fieldset>
           <p class="sub" data-i18n="profileNote">Recipes that clash with your diet or allergies are hidden.</p>
+          <div class="field fridge-temp">
+            <label for="fridge-temp" data-i18n="fridgeTemp">Fridge temperature</label>
+            <select id="fridge-temp" aria-describedby="fridge-temp-help">
+              <option value="1">1 °C</option>
+              <option value="2">2 °C</option>
+              <option value="3">3 °C</option>
+              <option value="4">4 °C</option>
+              <option value="5">5 °C</option>
+              <option value="6">6 °C</option>
+              <option value="7">7 °C</option>
+              <option value="8">8 °C</option>
+              <option value="9">9 °C</option>
+              <option value="10">10 °C</option>
+            </select>
+            <p class="hint" id="fridge-temp-help" data-i18n="fridgeTempHelp">Used to estimate expiry dates for products you add from now on. If you don't know it, leave it at 4 °C.</p>
+          </div>
         </form>
       </div>
 
@@ -351,7 +379,7 @@
 
       <div class="form-panel backup-panel">
         <h3 data-i18n="backupTitle">Backup</h3>
-        <p class="sub" data-i18n="backupText">Save your products, list, recipes and settings as a file, then open it on another phone or computer.</p>
+        <p class="sub" data-i18n="backupText">Save your products, list, recipes, ratings and settings as a file, then open it on another phone or computer.</p>
         <div class="backup-actions">
           <button type="button" class="btn outline" data-export data-i18n="exportBackup">Export backup</button>
           <label class="btn outline file-button"><input type="file" id="import-file" accept="application/json,.json" class="sr-only" /><span data-i18n="importBackup">Import backup</span></label>
@@ -366,7 +394,7 @@
 
       <div class="form-panel danger-zone">
         <h3 data-i18n="resetTitle">Reset all data</h3>
-        <p class="sub" data-i18n="resetSub">Deletes your products, shopping list, recipes, profile and savings, then brings back the demo products.</p>
+        <p class="sub" data-i18n="resetSub">Deletes your products, shopping list, recipes, ratings, profile and savings, then brings back the demo products.</p>
         <button type="button" class="btn outline" data-reset data-i18n="resetButton">Reset all data</button>
         <div class="confirm" id="reset-confirm" hidden>
           <p data-i18n="resetQuestion">Are you sure? This cannot be undone.</p>
@@ -401,6 +429,20 @@
       <button type="button" class="btn outline" data-close-sheet data-i18n="cancel">Cancel</button>
     </div>
   </div>
+</dialog>
+
+<dialog class="sheet" id="cook-sheet" aria-labelledby="cook-title">
+  <form class="sheet-body" id="cook-form">
+    <div class="sheet-scroll">
+      <h2 id="cook-title" data-i18n="cookTitle">How much did you use?</h2>
+      <p class="sub" data-i18n="useHint">Food used before it expires counts towards Waste avoided.</p>
+      <div id="cook-options"></div>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn outline" data-close-sheet data-i18n="cancel">Cancel</button>
+      <button type="submit" class="btn" data-i18n="save">Save</button>
+    </div>
+  </form>
 </dialog>
 
 <dialog class="sheet" id="recipe-form-sheet" aria-labelledby="recipe-form-title">

@@ -6,38 +6,26 @@
 const STATES = ["Unopened", "Opened", "Fresh produce"];
 const STATE_WORDS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh" };
 
-// Days of shelf life for [Unopened, Opened, Fresh produce]. The values are deliberately cautious.
-// Rows are checked top to bottom and the first match wins, so "Feta cheese" matches feta, not cheese.
-const SHELF_LIFE = [
-  { keys: ["chicken", "mince", "fish", "salmon"], days: [2, 1, 2] },
-  { keys: ["beef", "pork"], days: [4, 3, 3] },
-  { keys: ["ham"], days: [14, 4, 4] },
-  { keys: ["milk"], days: [7, 3, 3] },
-  { keys: ["yogurt"], days: [14, 5, 5] },
-  { keys: ["feta"], days: [30, 7, 7] },
-  { keys: ["cheese"], days: [60, 21, 21] },
-  { keys: ["egg"], days: [21, 21, 21] },
-  { keys: ["butter"], days: [60, 30, 30] },
-  { keys: ["spinach", "lettuce", "salad"], days: [5, 3, 5] },
-  { keys: ["mushroom"], days: [5, 3, 5] },
-  { keys: ["tomato", "pepper", "cucumber", "zucchini"], days: [7, 2, 7] },
-  { keys: ["carrot", "lemon"], days: [21, 5, 21] },
-  { keys: ["potato", "onion"], days: [30, 5, 30] },
-  { keys: ["berry", "strawberry"], days: [3, 2, 3] },
-  { keys: ["banana"], days: [5, 1, 5] },
-  { keys: ["apple"], days: [30, 2, 30] },
-  { keys: ["bread"], days: [5, 4, 4] },
-  { keys: ["rice", "pasta"], days: [365, 180, 180] },
-];
+const PLACES = ["fridge", "freezer", "cupboard"];
 
-// Fallback shelf life when no keyword matches, and what using one item before it expires is worth.
+// Foods the expiry model knows by name. Checked in order and the first match wins,
+// so "Feta cheese" matches feta, not cheese.
+const KNOWN_FOODS = [
+  "chicken", "mince", "fish", "salmon", "beef", "pork", "ham", "milk", "yogurt", "feta", "cheese", "egg", "butter",
+  "spinach", "lettuce", "salad", "mushroom", "tomato", "pepper", "cucumber", "zucchini", "carrot", "lemon", "potato",
+  "onion", "berry", "strawberry", "banana", "apple", "bread", "rice", "pasta",
+];
+// Known foods outside the Pantry category that people normally keep out of the fridge.
+const CUPBOARD_FOODS = ["potato", "onion", "banana"];
+
+// `value` is what using one item before it expires is worth, in euros.
 const CATEGORIES = {
-  Vegetables: { emoji: "🥬", days: [7, 3, 5], value: 1.5 },
-  Fruit: { emoji: "🍎", days: [7, 2, 5], value: 1.5 },
-  Dairy: { emoji: "🥛", days: [10, 4, 4], value: 2 },
-  "Meat & fish": { emoji: "🍗", days: [2, 2, 2], value: 4 },
-  Pantry: { emoji: "🍚", days: [180, 60, 30], value: 1 },
-  Other: { emoji: "🥫", days: [7, 3, 5], value: 2 },
+  Vegetables: { emoji: "🥬", value: 1.5 },
+  Fruit: { emoji: "🍎", value: 1.5 },
+  Dairy: { emoji: "🥛", value: 2 },
+  "Meat & fish": { emoji: "🍗", value: 4 },
+  Pantry: { emoji: "🍚", value: 1 },
+  Other: { emoji: "🥫", value: 2 },
 };
 
 const KEYWORD_EMOJI = {
@@ -368,20 +356,22 @@ const screenTitles = {
 
 /* ---------- Language ---------- */
 
-// Stored values (categories, states, recipe keywords) stay in English; only what is shown is translated.
+// Stored values (categories, states, places, recipe keywords) stay in English; only what is shown is translated.
 const CATEGORY_KEYS = { Vegetables: "catVegetables", Fruit: "catFruit", Dairy: "catDairy", "Meat & fish": "catMeat", Pantry: "catPantry", Other: "catOther" };
 const STATE_KEYS = { Unopened: "stateUnopened", Opened: "stateOpened", "Fresh produce": "stateFresh" };
+const PLACE_KEYS = { fridge: "placeFridge", freezer: "placeFreezer", cupboard: "placeCupboard" };
 const DIET_KEYS = { vegetarian: "dietVegetarian", vegan: "dietVegan" };
 const ALLERGEN_KEYS = { dairy: "allergyDairy", eggs: "allergyEggs", gluten: "allergyGluten", nuts: "allergyNuts", fish: "allergyFish" };
 
 const browserLang = () => ((navigator.languages || [navigator.language]).some((l) => /^el\b/i.test(l)) ? "el" : "en");
 let lang = "en";
-let dateFormat, euros;
+let dateFormat, euros, oneDecimal;
 
 function setLanguage(code) {
   lang = code === "el" ? "el" : "en";
   const locale = lang === "el" ? "el-GR" : "en-GB";
   dateFormat = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" });
+  oneDecimal = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   euros = new Intl.NumberFormat(lang === "el" ? "el-GR" : "en-IE", { style: "currency", currency: "EUR" });
 }
 
@@ -392,6 +382,7 @@ function t(key, ...args) {
 
 const categoryLabel = (c) => t(CATEGORY_KEYS[c] || "catOther");
 const stateLabel = (s) => t(STATE_KEYS[s] || "stateFresh");
+const placeLabel = (p) => t(PLACE_KEYS[p]);
 const keywordLabel = (k) => (lang === "el" ? KEYWORD_LABELS_EL[k] || k : k);
 const extraLabel = (x) => (lang === "el" ? EXTRA_LABELS_EL[x] || x : x);
 const recipeText = (r) => (lang === "el" && RECIPES_EL[r.id]) || r;
@@ -448,8 +439,10 @@ const store = {
   },
 };
 
-const DEFAULT_PROFILE = { name: "", skippedName: false, diet: "none", allergies: [], lang: "" };
+const DEFAULT_PROFILE = { name: "", skippedName: false, diet: "none", allergies: [], lang: "", fridgeTemp: 4 };
 const isDate = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+const usualPlace = (category) => (category === "Pantry" ? "cupboard" : "fridge");
 
 function seedFoods() {
   const start = today();
@@ -462,6 +455,7 @@ function seedFoods() {
     expires: addDays(start, days),
     quantity: lang === "el" ? DEMO_FOODS_EL[i][1] : quantity,
     state,
+    place: usualPlace(category),
     overridden: true,
     left: 1,
   }));
@@ -473,11 +467,11 @@ function loadFoods() {
   return cleanFoods(saved);
 }
 
-// Keep only well-formed products; older saves have no `left`, which means the whole product is there.
+// Keep only well-formed products. Older saves have no `left` (the whole product is there) and no `place`.
 function cleanFoods(items) {
   return items
     .filter((f) => f && Number.isFinite(f.id) && typeof f.name === "string" && isDate(f.expires) && isDate(f.added))
-    .map((f) => ({ ...f, emoji: typeof f.emoji === "string" ? f.emoji : "", quantity: typeof f.quantity === "string" ? f.quantity : "", left: Number.isFinite(f.left) && f.left > 0 && f.left <= 1 ? f.left : 1 }));
+    .map((f) => ({ ...f, place: PLACES.includes(f.place) ? f.place : usualPlace(f.category), emoji: typeof f.emoji === "string" ? f.emoji : "", quantity: typeof f.quantity === "string" ? f.quantity : "", left: Number.isFinite(f.left) && f.left > 0 && f.left <= 1 ? f.left : 1 }));
 }
 
 const cleanList = (items) =>
@@ -492,6 +486,7 @@ function cleanProfile(p) {
     allergies: Array.isArray(merged.allergies) ? merged.allergies.filter((a) => a in ALLERGEN_KEYS) : [],
     lang: ["en", "el"].includes(merged.lang) ? merged.lang : "",
     theme: ["auto", "light", "dark"].includes(merged.theme) ? merged.theme : "auto",
+    fridgeTemp: Number.isInteger(merged.fridgeTemp) && merged.fridgeTemp >= 1 && merged.fridgeTemp <= 10 ? merged.fridgeTemp : DEFAULT_PROFILE.fridgeTemp,
   };
 }
 
@@ -515,6 +510,10 @@ function cleanRecipes(items) {
     }));
 }
 
+// Star ratings by recipe id, from 1 to 5.
+const cleanRatings = (x) =>
+  Object.fromEntries(Object.entries(x && typeof x === "object" ? x : {}).filter(([id, n]) => Number(id) && [1, 2, 3, 4, 5].includes(n)));
+
 function freshStats() {
   return { month: thisMonth(), saved: 0 };
 }
@@ -531,6 +530,7 @@ let foods = loadFoods();
 let list = cleanList(store.get("list", []));
 let stats = loadStats();
 let userRecipes = cleanRecipes(store.get("recipes", []));
+let ratings = cleanRatings(store.get("ratings", {}));
 const allRecipes = () => recipes.concat(userRecipes);
 const findRecipe = (id) => allRecipes().find((x) => x.id === id);
 
@@ -539,6 +539,7 @@ function saveAll() {
   store.set("profile", profile);
   store.set("list", list);
   store.set("stats", stats);
+  store.set("ratings", ratings);
   store.set("recipes", userRecipes.map(({ own, description, ...r }) => r));
 }
 
@@ -570,27 +571,21 @@ function matches(productName, keyword) {
   return words.includes(singular(keyword)) || (GREEK_WORDS[keyword] || []).some((w) => words.includes(w));
 }
 
-function shelfRow(name) {
-  for (const row of SHELF_LIFE) {
-    const key = row.keys.find((k) => matches(name, k));
-    if (key) return { row, key };
-  }
-  return null;
-}
+const knownFood = (name) => KNOWN_FOODS.find((k) => matches(name, k)) || null;
 
-function estimate(name, category, state, added) {
-  const i = Math.max(0, STATES.indexOf(state));
-  const found = shelfRow(name);
-  const days = found ? found.row.days[i] : CATEGORIES[category].days[i];
-  return { expires: addDays(added, days), days, key: found && found.key, category, state };
+function estimate({ name, category, state, place }, from) {
+  const key = knownFood(name);
+  const days = predictDays(key || `any ${category}`, state, place, profile.fridgeTemp);
+  return { expires: addDays(from, days), days, key, category, state, place };
 }
 
 // What the estimate was based on, e.g. "opened milk" or "γάλα (ανοιγμένο)".
 function basisText(est) {
   const state = lang === "el" ? stateLabel(est.state).toLowerCase() : STATE_WORDS[est.state];
-  return est.key
+  const food = est.key
     ? t("basisKeyword", state, keywordLabel(est.key))
     : t("basisCategory", state, categoryLabel(est.category).toLowerCase());
+  return `${food}, ${est.place === "fridge" ? t("inFridgeAt", profile.fridgeTemp) : t(est.place === "freezer" ? "inFreezer" : "inCupboard")}`;
 }
 
 // The category a keyword belongs to, so "Chicken" files itself under Meat & fish.
@@ -602,19 +597,20 @@ const KEYWORD_CATEGORY = {
   Pantry: ["bread", "rice", "pasta"],
 };
 function guessCategory(name) {
-  const found = shelfRow(name);
-  if (!found) return null;
-  return Object.keys(KEYWORD_CATEGORY).find((c) => KEYWORD_CATEGORY[c].includes(found.key)) || null;
+  const key = knownFood(name);
+  return Object.keys(KEYWORD_CATEGORY).find((c) => KEYWORD_CATEGORY[c].includes(key)) || null;
 }
+const guessPlace = (name, category) => (CUPBOARD_FOODS.includes(knownFood(name)) ? "cupboard" : usualPlace(category));
 
 function emojiFor(name, category) {
-  const found = shelfRow(name);
-  return (found && KEYWORD_EMOJI[found.key]) || CATEGORIES[category].emoji;
+  return KEYWORD_EMOJI[knownFood(name)] || CATEGORIES[category].emoji;
 }
 
 const valueOf = (f) => (CATEGORIES[f.category] || CATEGORIES.Other).value;
+const starNumber = (n) => oneDecimal.format(n);
 const money = (n) => euros.format(n);
-const isUrgent = (f) => daysLeft(f) <= 2;
+const isExpired = (f) => daysLeft(f) < 0;
+const isUrgent = (f) => !isExpired(f) && daysLeft(f) <= 2;
 const needsAlert = (f) => daysLeft(f) <= 1;
 const KNOWN_KEYWORDS = Object.keys(GREEK_KEYWORDS);
 
@@ -627,7 +623,8 @@ function ingredientMatches(productName, ingredient) {
   const have = wordsOf(productName);
   return want.length > 0 && want.every((w) => have.includes(w));
 }
-const hasIngredient = (ingredient) => foods.some((f) => ingredientMatches(f.name, ingredient));
+// Expired food never counts as an ingredient, so no recipe suggests using it.
+const hasIngredient = (ingredient) => foods.some((f) => !isExpired(f) && ingredientMatches(f.name, ingredient));
 const hasUrgentIngredient = (ingredient) => foods.some((f) => ingredientMatches(f.name, ingredient) && isUrgent(f));
 const ingredientLabel = (r, ingredient) => (r.own ? ingredient : capitalize(keywordLabel(ingredient)));
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -646,12 +643,30 @@ function scoreRecipe(r) {
   }, 0);
 }
 
+// How much the user should like each recipe, in stars: their own rating, or the k-NN prediction.
+// Null until they have rated enough recipes to be compared with other people.
+const ratingsNeeded = () => Math.max(0, TASTE_MODEL.minCommon - TASTE_MODEL.recipes.filter((id) => ratings[id]).length);
+function tastePredictor() {
+  if (ratingsNeeded()) return () => null;
+  const neighbours = nearestPeople(ratings);
+  return (r) => ratings[r.id] || predictStars(neighbours, r.id);
+}
+
+// Two stars above or below a neutral 3 weigh as much as one priority ingredient.
 function rankedRecipes() {
+  const taste = tastePredictor();
   return allRecipes()
     .filter(allowed)
-    .map((r) => ({ r, score: scoreRecipe(r) }))
+    .map((r) => ({ r, score: scoreRecipe(r) + 2 * ((taste(r) ?? 3) - 3) }))
     .sort((a, b) => b.score - a.score || a.r.time - b.r.time)
     .map((x) => x.r);
+}
+
+// One short line about taste for a recipe: the user's rating, a prediction, or nothing.
+function tasteText(r) {
+  if (ratings[r.id]) return t("yourRating", ratings[r.id]);
+  const stars = tastePredictor()(r);
+  return stars ? t("similarTastes", starNumber(stars)) : "";
 }
 
 function missingFor(r) {
@@ -691,7 +706,7 @@ function foodCard(f, withActions = false) {
       <div class="food-emoji" aria-hidden="true">${escapeHtml(f.emoji || emojiFor(f.name, f.category))}</div>
       <div class="food-info">
         <strong>${name}</strong>
-        <small>${escapeHtml(quantityLabel(f))} · ${f.left < 1 ? `<span class="left">${t("leftLabel", fraction(f.left))}</span> · ` : ""}<span class="state">${icon(STATE_ICONS[f.state] || "fresh")}${escapeHtml(stateLabel(f.state))}</span></small>
+        <small>${escapeHtml(quantityLabel(f))} · ${f.left < 1 ? `<span class="left">${t("leftLabel", fraction(f.left))}</span> · ` : ""}<span class="state">${icon(STATE_ICONS[f.state] || "fresh")}${escapeHtml(stateLabel(f.state))}</span>${f.place === "fridge" ? "" : ` · ${placeLabel(f.place)}`}</small>
       </div>
       <span class="days ${isUrgent(f) ? "urgent" : ""} ${n < 0 ? "expired" : ""}" title="${t("expiresOn", formatDate(f.expires))}">${daysLabel(f)}</span>
       ${actions}
@@ -701,6 +716,7 @@ function foodCard(f, withActions = false) {
 function recipeCard(r) {
   const available = r.ingredients.filter(hasIngredient).length;
   const urgent = r.ingredients.filter(hasUrgentIngredient).length;
+  const taste = tasteText(r);
   const match = urgent ? t("usesPriority", urgent) : t("matchPercent", Math.round((available / r.ingredients.length) * 100));
   return `
     <article class="recipe-card">
@@ -709,6 +725,7 @@ function recipeCard(r) {
         <div>
           <h3>${escapeHtml(recipeText(r).name)}${r.own ? ` <span class="own-tag">${t("ownTag")}</span>` : ""}</h3>
           <p>${t("recipeMeta", r.time, available, r.ingredients.length)}</p>
+          ${taste ? `<p class="taste">${taste}</p>` : ""}
         </div>
       </div>
       <div class="recipe-footer">
@@ -779,10 +796,10 @@ function renderHome() {
   byId("total-count").textContent = foods.length;
   byId("urgent-count").textContent = foods.filter(isUrgent).length;
   byId("saved-amount").textContent = money(stats.saved);
-  const priority = foods.slice().sort((a, b) => daysLeft(a) - daysLeft(b)).slice(0, 4);
+  const priority = foods.filter((f) => !isExpired(f)).sort((a, b) => daysLeft(a) - daysLeft(b)).slice(0, 4);
   byId("priority-list").innerHTML = priority.length
     ? priority.map((f) => foodCard(f)).join("")
-    : `<div class="empty">${t("emptyFridge")}</div>`;
+    : `<div class="empty">${t(foods.length ? "allExpired" : "emptyFridge")}</div>`;
   const picked = rankedRecipes().slice(0, 3);
   byId("home-recipes").innerHTML =
     picked.map(recipeCard).join("") || `<div class="empty">${t("noPreferredRecipes")}</div>`;
@@ -790,11 +807,11 @@ function renderHome() {
 }
 
 function renderInventory() {
-  const query = byId("food-search").value.toLowerCase();
+  const query = normalize(byId("food-search").value.trim());
   const filter = byId("food-filter").value;
+  const inFilter = { all: () => true, urgent: isUrgent, fresh: (f) => daysLeft(f) > 2, expired: isExpired }[filter];
   const shown = foods
-    .filter((f) => f.name.toLowerCase().includes(query))
-    .filter((f) => filter === "all" || (filter === "urgent" ? isUrgent(f) : !isUrgent(f)))
+    .filter((f) => normalize(f.name).includes(query) && inFilter(f))
     .sort((a, b) => daysLeft(a) - daysLeft(b));
   byId("inventory-list").innerHTML = shown.length
     ? shown.map((f) => foodCard(f, true)).join("")
@@ -808,6 +825,8 @@ function renderRecipes() {
   if (filter === "urgent") shown = shown.filter((r) => r.ingredients.some(hasUrgentIngredient));
   byId("recipe-list").innerHTML =
     shown.map(recipeCard).join("") || `<div class="empty">${t("noRecipesFilter")}</div>`;
+  const needed = ratingsNeeded();
+  byId("taste-note").textContent = needed ? t("tasteStart", needed) : t("tasteOn", TASTE_MODEL.people.length);
   hiddenNote(byId("recipes-hidden"));
 }
 
@@ -915,6 +934,29 @@ function dietTags(r) {
   ].join(" ");
 }
 
+function ratingRow(r) {
+  const mine = ratings[r.id] || 0;
+  const stars = [1, 2, 3, 4, 5].map(
+    (n) =>
+      `<button type="button" class="star ${n <= mine ? "on" : ""}" data-rate="${r.id}:${n}" aria-pressed="${n === mine}" aria-label="${t("rateAria", n)}">★</button>`,
+  );
+  const needed = ratingsNeeded();
+  const note = mine || r.own ? "" : needed ? t("tasteStart", needed) : tasteText(r);
+  return `<span class="tag-label">${t("rateThis")}</span>
+    <span class="stars" role="group" aria-label="${t("rateThis")}">${stars.join("")}</span>
+    ${note ? `<span class="sub">${note}</span>` : ""}`;
+}
+
+// Pressing the current rating again clears it.
+function rateRecipe(value) {
+  const [id, stars] = value.split(":").map(Number);
+  if (ratings[id] === stars) delete ratings[id];
+  else ratings[id] = stars;
+  update();
+  byId("recipe-rating").innerHTML = ratingRow(findRecipe(id));
+  byId("recipe-rating").querySelector(`[data-rate="${value}"]`).focus();
+}
+
 function openRecipe(id) {
   const r = findRecipe(id);
   if (!r) return;
@@ -929,6 +971,7 @@ function openRecipe(id) {
     </div>
     <p class="sub">${t("modalMeta", r.time, have.length, r.ingredients.length)}</p>
     <p class="tags">${dietTags(r)}</p>
+    <div class="rating" id="recipe-rating">${ratingRow(r)}</div>
     ${text.description ? `<p>${escapeHtml(text.description)}</p>` : ""}
     <strong class="detail-label">${t("youHave")}</strong>
     <div class="pill-list">${have.map((k) => `<span class="pill">✓ ${escapeHtml(ingredientLabel(r, k))}</span>`).join("") || `<span class="sub">${t("noneYet")}</span>`}</div>
@@ -999,71 +1042,125 @@ function useFood(id) {
   byId("use-sheet").showModal();
 }
 
+// Using part of a sealed packet opens it, and opened food keeps for less time. Loose fruit and
+// vegetables are left alone: taking two potatoes from the bag does not open the others.
+function openPacket(f) {
+  if (f.state !== "Unopened" || ["Vegetables", "Fruit"].includes(f.category)) return;
+  f.state = "Opened";
+  const { expires } = estimate(f, today());
+  if (expires < f.expires) Object.assign(f, { expires, added: today(), overridden: false });
+}
+
+// Take an amount (a fraction of the whole product) from the fridge and count the saving.
+// Returns what undoUse needs to put it back.
+function useAmount(id, amount) {
+  const index = foods.findIndex((f) => f.id === id);
+  const f = foods[index];
+  const before = { ...f };
+  const value = isExpired(f) ? 0 : valueOf(f) * Math.min(amount, f.left);
+  const gone = amount >= f.left - 0.001;
+  if (gone) foods.splice(index, 1);
+  else {
+    f.left = Math.round((f.left - amount) * 100) / 100;
+    openPacket(f);
+  }
+  addSaving(value);
+  return { before, index, value, gone, after: f };
+}
+
+function undoUse(uses) {
+  uses
+    .slice()
+    .reverse()
+    .forEach(({ before, index, value, gone }) => {
+      if (gone) foods.splice(index, 0, before);
+      else foods = foods.map((f) => (f.id === before.id ? before : f));
+      addSaving(-value);
+    });
+}
+
 function applyUse(choice) {
   byId("use-sheet").close();
   const f = foods.find((x) => x.id === usingId);
   if (!f) return;
-  const amount = choice === "all" ? f.left : Math.min(Number(choice), f.left);
-  const value = daysLeft(f) >= 0 ? valueOf(f) * amount : 0;
-  const saved = value ? money(value) : "";
-  addSaving(value);
-  if (amount >= f.left - 0.001) {
-    const next = neighbourAction(f.id, "used");
-    const taken = takeFood(f.id);
-    update(next);
-    showToast(t("usedToast", f.name, saved), () => {
-      restoreFoods([taken]);
-      addSaving(-value);
-      update(`[data-used="${f.id}"]`);
-    });
-    return;
-  }
-  const before = f.left;
-  f.left = Math.round((f.left - amount) * 100) / 100;
-  update(`[data-used="${f.id}"]`);
-  showToast(t("partUsedToast", f.name, fraction(f.left), saved), () => {
-    f.left = before;
-    addSaving(-value);
+  const next = neighbourAction(f.id, "used");
+  const use = useAmount(f.id, choice === "all" ? f.left : Number(choice));
+  const saved = use.value ? money(use.value) : "";
+  update(use.gone ? next : `[data-used="${f.id}"]`);
+  const useBy = use.after.expires === use.before.expires ? "" : formatDate(use.after.expires);
+  showToast(use.gone ? t("usedToast", f.name, saved) : t("partUsedToast", f.name, fraction(f.left), saved, useBy), () => {
+    undoUse([use]);
     update(`[data-used="${f.id}"]`);
   });
 }
 
-// For each ingredient, use up the matching product that expires soonest.
+// "I cooked this" asks how much of each ingredient went in, using the matching product that expires soonest.
+let cookingId = null;
+
 function cookRecipe(id) {
   const r = findRecipe(id);
   if (!r) return;
-  const removed = [];
-  let value = 0;
+  const products = new Set();
   r.ingredients.forEach((keyword) => {
-    const candidates = foods.filter((f) => ingredientMatches(f.name, keyword));
-    if (!candidates.length) return;
-    const soonest = candidates.reduce((a, b) => (b.expires < a.expires ? b : a));
-    const taken = takeFood(soonest.id);
-    removed.push(taken);
-    if (daysLeft(taken.food) >= 0) value += valueOf(taken.food) * taken.food.left;
+    const candidates = foods.filter((f) => !isExpired(f) && !products.has(f) && ingredientMatches(f.name, keyword));
+    if (candidates.length) products.add(candidates.reduce((a, b) => (b.expires < a.expires ? b : a)));
   });
   closeRecipe();
-  if (!removed.length) return;
-  addSaving(value);
-  update(`[data-recipe="${id}"]`);
-  const message = t("cookedToast", recipeText(r).name, removed.length, value ? money(value) : "");
-  showToast(message, () => {
-    restoreFoods(removed);
-    addSaving(-value);
-    update(`[data-recipe="${id}"]`);
+  if (!products.size) return;
+  cookingId = id;
+  byId("cook-options").innerHTML = [...products]
+    .map((f) => {
+      const parts = [0.25, 0.5, 0.75].filter((q) => q < f.left - 0.001);
+      // Packets like eggs, milk or rice usually outlast one meal; fresh ingredients usually do not.
+      const usual = ["Dairy", "Pantry"].includes(f.category) ? parts[0] : "all";
+      const option = (value, text) => `<option value="${value}" ${value === (usual ?? "all") ? "selected" : ""}>${text}</option>`;
+      return `<div class="cook-row">
+        <label for="cook-${f.id}">${escapeHtml(f.name)}</label>
+        <select id="cook-${f.id}" data-food="${f.id}">
+          ${option(0, t("useNone"))}
+          ${parts.map((q) => option(q, t("useAmount", fraction(q)))).join("")}
+          ${option("all", f.left < 1 ? t("useAllLeft", fraction(f.left)) : t("useAll"))}
+        </select>
+      </div>`;
+    })
+    .join("");
+  byId("cook-sheet").showModal();
+}
+
+function applyCook(event) {
+  event.preventDefault();
+  byId("cook-sheet").close();
+  const uses = [...byId("cook-options").querySelectorAll("select")]
+    .filter((select) => select.value !== "0")
+    .map((select) => useAmount(Number(select.dataset.food), select.value === "all" ? 1 : Number(select.value)));
+  if (!uses.length) return;
+  const focus = `[data-recipe="${cookingId}"]`;
+  const value = uses.reduce((sum, use) => sum + use.value, 0);
+  update(focus);
+  showToast(t("cookedToast", recipeText(findRecipe(cookingId)).name, uses.length, value ? money(value) : ""), () => {
+    undoUse(uses);
+    update(focus);
   });
 }
 
 const listKey = (name) => wordsOf(name).join(" ");
 
 function addToList(names) {
-  const existing = new Set(list.map((item) => listKey(item.name)));
+  const existing = new Map(list.map((item) => [listKey(item.name), item]));
   let added = 0;
   names.forEach((name) => {
     const key = listKey(name);
-    if (!key || existing.has(key)) return;
-    existing.add(key);
-    list.push({ id: newId(), name: name.trim(), done: false });
+    const item = existing.get(key);
+    if (!key || (item && !item.done)) return;
+    if (item) {
+      // Bought before and needed again: back on the list, without touching what is in the fridge.
+      item.done = false;
+      delete item.foodId;
+    } else {
+      const fresh = { id: newId(), name: name.trim(), done: false };
+      list.push(fresh);
+      existing.set(key, fresh);
+    }
     added++;
   });
   return added;
@@ -1092,8 +1189,9 @@ function clearList() {
 function productFromName(name) {
   const category = guessCategory(name) || "Other";
   const added = today();
-  const { expires } = estimate(name, category, "Unopened", added);
-  return { id: newId(), name, category, emoji: emojiFor(name, category), added, expires, quantity: "", state: "Unopened", overridden: false, left: 1 };
+  const product = { name, category, state: "Unopened", place: guessPlace(name, category) };
+  const { expires } = estimate(product, added);
+  return { id: newId(), ...product, emoji: emojiFor(name, category), added, expires, quantity: "", overridden: false, left: 1 };
 }
 
 /* ---------- Add and edit form ---------- */
@@ -1130,13 +1228,20 @@ function focusFirstError(form) {
 }
 
 let categoryTouched = false;
+let placeTouched = false;
+// While editing: what the saved expiry date was based on. The date only changes if one of these does.
+let savedBasis = null;
+const basisOf = (v) => JSON.stringify([v.name, v.category, v.state, v.place, v.added]);
 
-// Until the user picks a category, guess it from the name.
+// Until the user picks a category or a place, guess them from the name.
 function guessFormCategory() {
   if (categoryTouched) return;
   const guess = guessCategory(byId("product-name").value);
   byId("category-hint").hidden = !guess;
   if (guess) byId("product-category").value = guess;
+}
+function guessFormPlace() {
+  if (!placeTouched) byId("product-place").value = guessPlace(byId("product-name").value, byId("product-category").value);
 }
 
 function formValues() {
@@ -1146,26 +1251,29 @@ function formValues() {
     added: byId("product-date").value || today(),
     quantity: byId("product-quantity").value.trim(),
     state: byId("product-state").value,
+    place: byId("product-place").value,
   };
 }
 
 // Recalculate the estimate. Once the user has typed their own expiry date, leave it alone.
 function updateEstimate() {
   const v = formValues();
-  const est = estimate(v.name, v.category, v.state, v.added);
+  const est = estimate(v, v.added);
   const expiryInput = byId("product-expiry");
   if (!expiryTouched || !expiryInput.value) {
     expiryTouched = false;
-    expiryInput.value = est.expires;
+    expiryInput.value = savedBasis && savedBasis.key === basisOf(v) ? savedBasis.expires : est.expires;
   }
   limitDates();
   const expires = expiryInput.value;
   const n = daysBetween(today(), expires);
-  const own = expiryTouched && expires !== est.expires;
+  const differs = expires !== est.expires;
+  const note = differs ? t(expiryTouched ? "yourDate" : "savedDate", formatDate(est.expires)) : escapeHtml(t("basedOn", basisText(est)));
   byId("estimate-preview").innerHTML = `
     ${t(n < 0 ? "expiredWord" : "expiresWord")} <strong>${formatDate(expires)}</strong>, ${relativeDays(n)}
-    <span class="basis">(${own ? t("yourDate", formatDate(est.expires)) : escapeHtml(t("basedOn", basisText(est)))})</span>
-    ${own ? `<button type="button" class="text-link" data-use-estimate>${t("useEstimate")}</button>` : ""}`;
+    <span class="basis">(${note})</span>
+    ${est.days === 0 && v.place === "cupboard" ? `<strong class="keep-cold">${t("keepCold")}</strong>` : ""}
+    ${differs ? `<button type="button" class="text-link" data-use-estimate>${t("useEstimate")}</button>` : ""}`;
 }
 
 // Nothing can be bought in the future, and an expiry date you pick can't be before today.
@@ -1187,6 +1295,8 @@ function resetForm() {
   editingId = null;
   expiryTouched = false;
   categoryTouched = false;
+  placeTouched = false;
+  savedBasis = null;
   byId("category-hint").hidden = true;
   byId("add-form").querySelectorAll("[aria-invalid]").forEach((el) => showError(el, ""));
   byId("add-form").reset();
@@ -1209,9 +1319,12 @@ function startEdit(id) {
   byId("product-date").value = f.added;
   byId("product-quantity").value = f.quantity === "Not specified" ? "" : f.quantity;
   byId("product-state").value = f.state;
+  byId("product-place").value = f.place;
   byId("product-expiry").value = f.expires;
   expiryTouched = Boolean(f.overridden);
   categoryTouched = true;
+  placeTouched = true;
+  savedBasis = { key: basisOf(formValues()), expires: f.expires };
   byId("category-hint").hidden = true;
   updateEstimate();
   navigate("add");
@@ -1232,7 +1345,7 @@ function saveFood(event) {
   if (focusFirstError(byId("add-form"))) return;
   updateEstimate();
   const v = formValues();
-  const est = estimate(v.name, v.category, v.state, v.added);
+  const est = estimate(v, v.added);
   const expires = byId("product-expiry").value;
   const product = {
     ...v,
@@ -1257,6 +1370,7 @@ function fillProfile() {
   document.querySelectorAll('[name="diet"]').forEach((r) => (r.checked = r.value === profile.diet));
   document.querySelectorAll('[name="allergy"]').forEach((c) => (c.checked = profile.allergies.includes(c.value)));
   document.querySelectorAll('[name="theme"]').forEach((r) => (r.checked = r.value === profile.theme));
+  byId("fridge-temp").value = profile.fridgeTemp;
   byId("reset-confirm").hidden = true;
   byId("import-confirm").hidden = true;
   byId("import-error").hidden = true;
@@ -1267,6 +1381,7 @@ function readProfile() {
   profile.diet = document.querySelector('[name="diet"]:checked')?.value || "none";
   profile.allergies = [...document.querySelectorAll('[name="allergy"]:checked')].map((c) => c.value);
   profile.theme = document.querySelector('[name="theme"]:checked')?.value || "auto";
+  profile.fridgeTemp = Number(byId("fridge-temp").value);
   applyTheme();
   const chosen = document.querySelector('[name="lang"]:checked')?.value || lang;
   if (chosen !== lang) {
@@ -1296,6 +1411,7 @@ function resetAll() {
   list = [];
   stats = freshStats();
   userRecipes = [];
+  ratings = {};
   profile = { ...cleanProfile({}), lang, theme: profile.theme };
   saveAll();
   resetForm();
@@ -1394,7 +1510,7 @@ function deleteRecipe(id) {
 
 // A backup is one JSON file. On phones it goes to the share sheet (save to Files, send to yourself); elsewhere it downloads.
 function exportBackup() {
-  const data = { app: "LastBite", version: 2, exported: new Date().toISOString(), foods, profile, list, stats, recipes: userRecipes };
+  const data = { app: "LastBite", version: 3, exported: new Date().toISOString(), foods, profile, list, stats, recipes: userRecipes, ratings };
   const filename = `lastbite-backup-${today()}.json`;
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const file = typeof File === "function" ? new File([blob], filename, { type: "application/json" }) : null;
@@ -1443,10 +1559,11 @@ function importBackup() {
   const data = pendingImport;
   pendingImport = null;
   if (!data) return;
-  const before = { foods, profile, list, stats, userRecipes };
+  const before = { foods, profile, list, stats, userRecipes, ratings };
   foods = cleanFoods(data.foods);
   list = cleanList(data.list);
   userRecipes = cleanRecipes(data.recipes);
+  ratings = cleanRatings(data.ratings);
   profile = cleanProfile(data.profile);
   if (!profile.lang) profile.lang = lang;
   stats = data.stats && data.stats.month === thisMonth() && Number.isFinite(data.stats.saved) ? data.stats : freshStats();
@@ -1454,7 +1571,7 @@ function importBackup() {
   applySettings();
   update();
   showToast(t("restored"), () => {
-    ({ foods, profile, list, stats, userRecipes } = before);
+    ({ foods, profile, list, stats, userRecipes, ratings } = before);
     applySettings();
     update();
   });
@@ -1511,11 +1628,13 @@ const clickActions = {
   used: (value) => useFood(Number(value)),
   remove: (value) => removeFood(Number(value)),
   cook: (value) => cookRecipe(Number(value)),
+  rate: (value) => rateRecipe(value),
   shop: (value, el) => addMissingToList(Number(value), el),
   closeModal: () => closeRecipe(),
   undo: () => runUndo(),
   useEstimate: () => {
     expiryTouched = false;
+    savedBasis = null;
     showError(byId("product-expiry"), "");
     updateEstimate();
   },
@@ -1565,11 +1684,17 @@ byId("recipe-filter").addEventListener("change", renderRecipes);
 byId("add-form").addEventListener("submit", saveFood);
 byId("product-name").addEventListener("input", () => {
   guessFormCategory();
+  guessFormPlace();
   updateEstimate();
 });
 byId("product-category").addEventListener("input", () => {
   categoryTouched = true;
   byId("category-hint").hidden = true;
+  guessFormPlace();
+  updateEstimate();
+});
+byId("product-place").addEventListener("input", () => {
+  placeTouched = true;
   updateEstimate();
 });
 ["product-date", "product-state"].forEach((id) => byId(id).addEventListener("input", updateEstimate));
@@ -1584,6 +1709,7 @@ document.querySelectorAll("dialog.sheet").forEach((sheet) =>
   }),
 );
 byId("recipe-form").addEventListener("submit", saveRecipe);
+byId("cook-form").addEventListener("submit", applyCook);
 byId("import-file").addEventListener("change", (event) => {
   const file = event.target.files[0];
   event.target.value = "";
@@ -1623,13 +1749,26 @@ byId("shopping-list").addEventListener("change", (event) => {
   if (!item) return;
   const focus = `[data-toggle="${item.id}"]`;
   item.done = event.target.checked;
-  if (!item.done) return update(focus);
+  if (!item.done) {
+    // Unticking takes back the product that ticking added.
+    const taken = takeFood(item.foodId);
+    delete item.foodId;
+    update(focus);
+    if (!taken) return;
+    return showToast(t("removedToast", taken.food.name), () => {
+      restoreFoods([taken]);
+      Object.assign(item, { done: true, foodId: taken.food.id });
+      update(focus);
+    });
+  }
   const product = productFromName(item.name);
   foods.push(product);
+  item.foodId = product.id;
   update(focus);
   showToast(t("boughtToast", item.name), () => {
     foods = foods.filter((f) => f.id !== product.id);
     item.done = false;
+    delete item.foodId;
     update(focus);
   });
 });

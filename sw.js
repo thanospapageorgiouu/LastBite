@@ -1,11 +1,13 @@
 // LastBite service worker: keeps a copy of the app so it opens offline once installed.
 // Network first, so a new version shows up as soon as the phone is online; the saved copy is the fallback.
 
-const CACHE = "lastbite-v2";
+const CACHE = "lastbite-v3";
 const FILES = [
   "./",
   "index.html",
   "styles.css",
+  "models.js",
+  "predict.js",
   "script.js",
   "i18n.js",
   "manifest.webmanifest",
