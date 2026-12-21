@@ -36,15 +36,16 @@ const KEYWORD_EMOJI = {
   berry: "🫐", strawberry: "🍓", banana: "🍌", apple: "🍎", bread: "🍞", rice: "🍚", pasta: "🍝",
 };
 
+// Name, category, days since it was bought or opened, quantity, state. The model works out the expiry dates.
 const DEMO_FOODS = [
-  ["Chicken breast", "🍗", "Meat & fish", 1, "400 g", "Opened"],
-  ["Mushrooms", "🍄", "Vegetables", 2, "250 g", "Fresh produce"],
-  ["Spinach", "🥬", "Vegetables", 2, "1 bag", "Opened"],
-  ["Milk", "🥛", "Dairy", 3, "1 litre", "Opened"],
-  ["Feta cheese", "🧀", "Dairy", 7, "200 g", "Unopened"],
-  ["Tomatoes", "🍅", "Vegetables", 5, "4 pieces", "Fresh produce"],
-  ["Eggs", "🥚", "Dairy", 12, "6 pieces", "Unopened"],
-  ["Rice", "🍚", "Pantry", 90, "500 g", "Unopened"],
+  ["Chicken breast", "Meat & fish", 0, "400 g", "Opened"],
+  ["Mushrooms", "Vegetables", 4, "250 g", "Fresh produce"],
+  ["Spinach", "Vegetables", 1, "1 bag", "Opened"],
+  ["Milk", "Dairy", 0, "1 litre", "Opened"],
+  ["Feta cheese", "Dairy", 20, "200 g", "Unopened"],
+  ["Tomatoes", "Vegetables", 2, "4 pieces", "Fresh produce"],
+  ["Eggs", "Dairy", 10, "6 pieces", "Unopened"],
+  ["Rice", "Pantry", 90, "500 g", "Unopened"],
 ];
 
 // `ingredients` are keywords matched against product names. `diets` lists the diets a recipe suits.
@@ -544,20 +545,21 @@ const isDate = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
 const usualPlace = (category) => (category === "Pantry" ? "cupboard" : "fridge");
 
 function seedFoods() {
-  const start = today();
-  return DEMO_FOODS.map(([name, emoji, category, days, quantity, state], i) => ({
-    id: i + 1,
-    name: lang === "el" ? DEMO_FOODS_EL[i][0] : name,
-    emoji,
-    category,
-    added: start,
-    expires: addDays(start, days),
-    quantity: lang === "el" ? DEMO_FOODS_EL[i][1] : quantity,
-    state,
-    place: usualPlace(category),
-    overridden: true,
-    left: 1,
-  }));
+  return DEMO_FOODS.map(([english, category, age, quantity, state], i) => {
+    const name = lang === "el" ? DEMO_FOODS_EL[i][0] : english;
+    const product = { name, category, state, place: usualPlace(category) };
+    const added = addDays(today(), -age);
+    return {
+      id: i + 1,
+      ...product,
+      emoji: emojiFor(name, category),
+      added,
+      expires: estimate(product, added).expires,
+      quantity: lang === "el" ? DEMO_FOODS_EL[i][1] : quantity,
+      overridden: false,
+      left: 1,
+    };
+  });
 }
 
 function loadFoods() {
@@ -630,34 +632,6 @@ function loadStats() {
   return saved && saved.month === thisMonth() && Number.isFinite(saved.saved) ? saved : freshStats();
 }
 
-let profile = cleanProfile(store.get("profile", {}));
-if (!profile.lang) profile.lang = browserLang();
-setLanguage(profile.lang);
-let foods = loadFoods();
-let list = cleanList(store.get("list", []));
-let stats = loadStats();
-let userRecipes = cleanRecipes(store.get("recipes", []));
-let ratings = cleanRatings(store.get("ratings", {}));
-let feedback = cleanFeedback(store.get("feedback", []));
-const allRecipes = () => recipes.concat(userRecipes);
-const findRecipe = (id) => allRecipes().find((x) => x.id === id);
-
-function saveAll() {
-  store.set("foods", foods);
-  store.set("profile", profile);
-  store.set("list", list);
-  store.set("stats", stats);
-  store.set("ratings", ratings);
-  store.set("feedback", feedback);
-  store.set("recipes", userRecipes.map(({ own, description, ...r }) => r));
-}
-
-let lastId = Math.max(0, ...foods.map((f) => f.id), ...list.map((i) => i.id), ...userRecipes.map((r) => r.id));
-function newId() {
-  lastId = Math.max(lastId + 1, Date.now());
-  return lastId;
-}
-
 /* ---------- Matching and estimates ---------- */
 
 const byId = (id) => document.getElementById(id);
@@ -673,10 +647,37 @@ const normalize = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/g
 const wordsOf = (text) => normalize(text).split(/[^\p{L}]+/u).filter(Boolean).map(singular);
 const GREEK_WORDS = Object.fromEntries(Object.entries(GREEK_KEYWORDS).map(([k, words]) => [k, words.map(normalize)]));
 
+// Words that turn a food into something else: coconut milk is not milk, and rice vinegar is not rice.
+const NOT_THE_FOOD = Object.fromEntries(
+  Object.entries({
+    milk: "coconut almond oat soy soya rice condensed evaporated chocolate καρύδας αμυγδάλου βρώμης σόγιας ρυζιού εβαπορέ ζαχαρούχο",
+    butter: "peanut almond cashew nut cocoa bean κακάο",
+    chicken: "stock broth soup ζωμός σούπα",
+    beef: "stock broth ζωμός",
+    fish: "sauce stock σάλτσα ζωμός",
+    egg: "noodle chocolate σοκολατένια",
+    cheese: "cake cracker",
+    tomato: "sauce paste puree ketchup soup juice σάλτσα πελτές πελτέ χυμός σούπα",
+    mushroom: "soup σούπα",
+    pepper: "black white ground cayenne",
+    onion: "powder ring soup",
+    potato: "chip crisp starch τσιπς",
+    lemon: "juice χυμός",
+    apple: "juice cider vinegar sauce jam χυμός ξίδι μαρμελάδα",
+    banana: "bread chip yogurt ψωμί τσιπς",
+    berry: "jam juice yogurt μαρμελάδα χυμός",
+    strawberry: "jam juice yogurt μαρμελάδα χυμός",
+    bread: "crumb",
+    rice: "vinegar milk cake cracker noodle paper flour ξίδι γάλα αλεύρι",
+    pasta: "sauce σάλτσα",
+  }).map(([food, words]) => [food, wordsOf(words)]),
+);
+
 // Whole-word match that ignores case and plural endings: "Chicken breast" and "chicken thighs" match "chicken".
 // Greek names match through their listed singular and plural forms: "Στήθος κοτόπουλο" matches "chicken".
 function matches(productName, keyword) {
   const words = wordsOf(productName);
+  if ((NOT_THE_FOOD[keyword] || []).some((w) => words.includes(w))) return false;
   return words.includes(singular(keyword)) || (GREEK_WORDS[keyword] || []).some((w) => words.includes(w));
 }
 
@@ -804,6 +805,37 @@ function missingFor(r) {
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+/* ---------- State ---------- */
+
+// After the estimates, because the demo products are estimated here on the first visit.
+let profile = cleanProfile(store.get("profile", {}));
+if (!profile.lang) profile.lang = browserLang();
+setLanguage(profile.lang);
+let feedback = cleanFeedback(store.get("feedback", []));
+let foods = loadFoods();
+let list = cleanList(store.get("list", []));
+let stats = loadStats();
+let userRecipes = cleanRecipes(store.get("recipes", []));
+let ratings = cleanRatings(store.get("ratings", {}));
+const allRecipes = () => recipes.concat(userRecipes);
+const findRecipe = (id) => allRecipes().find((x) => x.id === id);
+
+function saveAll() {
+  store.set("foods", foods);
+  store.set("profile", profile);
+  store.set("list", list);
+  store.set("stats", stats);
+  store.set("ratings", ratings);
+  store.set("feedback", feedback);
+  store.set("recipes", userRecipes.map(({ own, description, ...r }) => r));
+}
+
+let lastId = Math.max(0, ...foods.map((f) => f.id), ...list.map((i) => i.id), ...userRecipes.map((r) => r.id));
+function newId() {
+  lastId = Math.max(lastId + 1, Date.now());
+  return lastId;
 }
 
 /* ---------- Templates ---------- */
@@ -1630,7 +1662,6 @@ function skipName() {
 }
 
 function resetAll() {
-  foods = seedFoods();
   list = [];
   stats = freshStats();
   userRecipes = [];
@@ -1638,6 +1669,7 @@ function resetAll() {
   feedback = [];
   starterOffset = 0;
   profile = { ...cleanProfile({}), lang, theme: profile.theme };
+  foods = seedFoods();
   saveAll();
   resetForm();
   navigate("home");

@@ -1,63 +1,77 @@
 # LastBite
 
-LastBite is a small phone app that keeps track of the food in your fridge, estimates when each item will go off, and suggests recipes that use the most urgent ingredients first. The aim is simple: eat your food down to the last bite instead of throwing it away. It started as a university team project. It runs in the browser on any phone or computer, can be installed on your home screen, and works offline, with no account and no server.
+LastBite keeps track of the food in your fridge, predicts when each item will go off and suggests recipes that use it up in time. It started as a university team project.
 
-## Features
+It runs in the browser on a phone or computer, in English and Greek. There is no account and no server, and once installed it works offline.
 
-- Add a product with its name, storage state, where you keep it and the date you bought or opened it. LastBite guesses the category (or asks you to check it when it does not know the product), predicts the expiry date with a trained decision tree, shows what the estimate is based on, and lets you set your own date instead. Your fridge temperature, set on the Profile page, counts too. Dates read day/month/year, and the calendar won't offer a purchase date after today or an expiry date before today.
-- See what to use first on the home page. Expired food is never suggested for a recipe. A banner lists anything that expires today or tomorrow or has already expired, and the Fridge menu item shows how many there are.
-- Rate recipes from 1 to 5 stars. The home page offers a few to start with. After three ratings, a k-NN recommender predicts how much you will like the others and mixes that with what expires soon.
-- Edit products, mark all or part of them as used, or remove them. A message with an Undo button appears after each change. After you use or remove a product it also asks "Was it still good?".
-- Browse 24 recipes, including Greek dishes and eight vegan ones, ranked by how many of their ingredients you have and how soon those expire. Ingredients match by keyword, so "Chicken", "chicken thighs" and "Chicken breast" all count as chicken.
-- Open a recipe in a window over the current screen. From there you can mark it as cooked, which asks how much of each ingredient you used, or add the missing ones to your shopping list.
-- Keep a shopping list. Add your own items, and tick an item when you buy it to move it into your fridge.
-- Write your own recipes. They are matched with your fridge just like the built-in ones.
-- Set your name, diet and allergies on the Profile page, opened from the avatar. Recipes that don't fit are hidden, and the app tells you how many.
-- Use the app in English or Greek. The language setting is on the Profile page, and Greek product names such as "γάλα" or "ντομάτες" work for the estimates and the recipes.
-- Watch the "Waste avoided" counter, an estimate of the money you saved this month by using food before it expired.
-- Choose a light or dark look, or follow your phone's setting.
-- Export a backup file and import it on another phone or computer.
+![The home page, the form for adding a product and a recipe, on a phone](docs/screenshot.png)
 
-## How to run it
+## Run it
 
-There is nothing to install or build. Clone or download this repository and open `index.html` in a browser.
-
-You can also serve the folder and open it at http://localhost:8000:
+There is nothing to install or build. Download the repository and open `index.html` in a browser, or serve the folder and go to http://localhost:8000:
 
 ```sh
 python3 -m http.server
 ```
 
-Because the app is just static files, it can be published with GitHub Pages, but Pages is not turned on for this repository yet.
+To install it on a phone, the app has to be on an https address such as GitHub Pages, which is not turned on for this repository yet. On Android, use the Install button on the Profile page. On iPhone, tap Share and then Add to Home Screen.
 
-### Install it on your phone
+## What it does
 
-Open LastBite from an https address (for example GitHub Pages) on your phone. On Android, use the Install button on the Profile page or the browser's Install app menu. On iPhone, tap Share and then Add to Home Screen. The installed app opens without the browser bars and keeps working offline. Installing and offline use need https or localhost, so they do not work when you open `index.html` straight from your files.
+**Fridge**
+
+- Add a product and the app predicts its expiry date from the food, whether it is opened, where you keep it and how cold your fridge is. You can always set your own date.
+- The home page shows what to use first and warns you about food that expires today or tomorrow, or already has.
+- Edit a product, mark all or part of it as used, or remove it. Using and removing can be undone.
+- "Waste avoided" estimates the money you saved this month by using food in time.
+
+**Recipes**
+
+- There are 24 recipes, many of them Greek and eight of them vegan. You can add your own.
+- Recipes that use food about to expire come first. Expired food never counts as an ingredient.
+- Rate three recipes and the app starts predicting which others you will like.
+- "I cooked this" takes what you used out of the fridge. Missing ingredients can go on the shopping list, and ticking them there puts them in the fridge.
+
+**Profile**
+
+- Set your diet and allergies to hide recipes that don't fit.
+- Switch between English and Greek, or between light and dark.
+- Save a backup file and open it on another device.
 
 ## The two models
 
-Both models are trained on synthetic data in Python and then run inside the browser, so the app still needs no server.
+We generated synthetic data, trained both models on it in Python and exported them to `models.js`, which the app runs in the browser.
 
 | | Expiry predictor | Recipe recommender |
 |---|---|---|
-| Method | Decision tree (CART, regression) | k-nearest neighbours, K = 15 |
-| Synthetic data | `model/shelf_life.csv`, 12,000 products | `model/ratings.csv`, 3,935 ratings from 300 invented people |
-| Looks at | Food, state, storage place, fridge temperature | Your star ratings |
-| Predicts | Days until the food goes off | Stars you would give a recipe |
-| Error on unseen test data | 8.5 days on average | 0.78 stars with 3 ratings, 0.66 with all of a person's other ratings |
-| Simple baseline, same data | 24.9 days (V2's table) | 0.89 stars (each recipe's average) |
+| Method | Decision tree | k-nearest neighbours (k-NN), K = 15 |
+| Data | 12,000 invented products | 3,935 ratings from 300 invented people |
+| Input | Food, state, storage place, fridge temperature | Your star ratings |
+| Output | Days until the food goes off | The stars you would give a recipe |
+| Average error on test data | 8.5 days | 0.78 stars after 3 ratings, 0.66 with all ratings |
+| Baseline on the same data | 24.9 days (the fixed table from V2) | 0.89 stars (the recipe's average) |
 
-**Expiry predictor.** The tree splits by squared error instead of Gini, because it predicts a number and not a class. Each leaf answers with the lower quartile of its products, so estimates lean early: 14% were too long on the test data, against 30% for V2's table. V2 did not know where food was kept, which explains most of the gap. For food in the fridge alone the errors are 6.2 days and 7.1 days. The averages are in days, so long-lasting foods such as rice and frozen food dominate them.
+We invented the data, so these scores show how well the models learned our own assumptions. They are not evidence about real food safety or real people's tastes.
 
-We improved the first version of the tree, which gave unopened feta 16 days instead of about 30. Doubling the data and adding one input, how long the food usually lasts in that place and state, lowered its loss on the same test products from 0.060 to 0.052 and brought feta to 32 days.
+### Expiry predictor
 
-**Recipe recommender.** Two people are compared on the recipes both have rated: match = 1 − (average star gap) ÷ 4. The 15 closest people vote on each recipe, and closer people count more. K was chosen on validation people the model had not seen. k-NN has no other training step: it keeps the ratings and compares you with them.
+The tree asks yes/no questions, like the one we saw in class. That one chose between classes with the Gini index. Ours predicts a number of days, so it picks its questions by squared error.
 
-**What these numbers don't show.** We invented the data, so the scores only say how well the models learned our own assumptions. They say nothing about real food safety or real people's tastes.
+It leans early on purpose, because a date that is too late is worse than one that is too early. On the test data 14% of its dates were too late, against 30% for V2's table. Most of the improvement comes from knowing where the food is kept, which V2 never asked. For food in the fridge the gap is small: 6.2 days against 7.1.
 
-**Collecting real data.** The app asks "Was it still good?" when you use or remove a product. The answers stay on the device. If something went off early, the app shortens its next estimate for the same food kept the same way. It never makes an estimate longer because of an answer, to stay on the safe side. You can export the answers from the Profile page as a CSV file. It leaves out the product names you typed, and `model/check_answers.py` compares it with the model's predictions. The tree is not retrained on these answers yet: "still good after 3 days" doesn't say how long the food would have lasted, so they can't simply be added to the training data.
+The first version of the tree gave unopened feta 16 days, when our data assumed about 30. We doubled the data and added one input, how long that food usually lasts in that place and state. Feta now gets 32 days.
 
-To regenerate the data, train again and check that the browser gives the same predictions as Python:
+### Recipe recommender
+
+This is the k-NN method from class. The app compares your ratings with those of the invented people, using match = 1 − (average star gap) ÷ 4. The 15 closest people vote on each recipe, and the closer they are, the more their vote counts. We tried ten values of K and kept the one with the lowest error on people held back from the comparison.
+
+### Learning from real use
+
+When you use or remove a product, the app asks "Was it still good?". If it went off early, the next estimate for the same food gets shorter. An answer never makes an estimate longer than the model's.
+
+You can export your answers from the Profile page as a CSV file and compare them with the predictions using `model/check_answers.py`. We don't retrain the tree on them yet. "Still good after 3 days" doesn't say how long the food would have lasted, so the answers don't fit the training data as they are.
+
+### Train them again
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r model/requirements.txt
@@ -66,66 +80,50 @@ python3 -m venv .venv && .venv/bin/pip install -r model/requirements.txt
 node model/check.js
 ```
 
-## What changed from V2 to V3
-
-- The two models above replace the fixed shelf-life table and extend the recipe ranking. To feed them, the app now asks where you keep each product, has a fridge temperature setting and lets you rate recipes.
-- The home page asks new users to rate three recipes, so the recommender can start.
-- A product the app doesn't know goes under Other with a note to check the category. V2 filed it under Vegetables without saying so.
-- The app asks "Was it still good?", learns from early spoilage and can export the answers.
-- Six new vegan recipes, so there are 24 recipes and eight of them are vegan. Before, vegans had too few recipes to rate and got no suggestions.
-- Expired food no longer counts as a priority ingredient. V2 pushed recipes that used it to the top.
-- "I cooked this" asks how much you used. V2 removed the whole product, for example all six eggs.
-- Using part of a sealed packet marks it as opened and shortens its expiry date.
-- Unticking an item on the shopping list takes the product back out of the fridge, so ticking it again no longer adds a duplicate. An item you bought before can go back on the list.
-- Fridge search ignores accents, so "ντοματες" finds "Ντομάτες". There is a filter for expired products.
+The last command checks that the browser code gives the same predictions as Python.
 
 ## Known issues
 
-- **Some product names are misread.** The app looks for a known food word in the name, so "Coconut milk" is treated as milk and "Peanut butter" as butter. We tried counting only the last word of the name. It did not fix those two, and it stopped "Chicken breast" and "Mushrooms, sliced" from being recognised, so we kept the simple rule. You can correct the expiry date by hand, but recipes will still count the product as that ingredient.
-- **The tree can contradict itself.** Its answers are noisy where it has few examples, so on its own it sometimes says that a warmer fridge keeps food longer. We first tried forcing the right order during training, but that gave cheese in a cupboard 11 days instead of 0. We now take the shortest answer over all cooler temperatures. This hides the problem and keeps mistakes on the cautious side, but the noise in the tree is still there.
-- **The app doesn't ask "Was it still good?" after you cook.** A recipe uses several products at once, so a single "No" would not say which one had gone off. We left the question out there and ask only when you use or remove one product. It also skips products whose storage changed along the way, for example from the fridge to the freezer.
-- **The recommender can't predict your own recipes.** Nobody in the synthetic data has rated them, so there are no neighbours to ask. They get a neutral score until you rate them yourself.
+**Some product names are misread.** The app looks for a food it knows inside the name, so "Cheese sandwich" counts as cheese. First we tried looking only at the last word, but then "Chicken breast" was no longer chicken. We then added a list of exceptions, which fixed common cases such as coconut milk, peanut butter and tomato sauce. Anything not on the list can still be misread.
 
-## What changed from V1 to V2
+**The tree can contradict itself.** Where it has few examples, it sometimes says food lasts longer in a warmer fridge. We tried forbidding that during training, but then it gave cheese 11 days in a cupboard instead of 0. Now the app also asks the tree about every colder temperature and takes the shortest answer. The dates are consistent, but the tree underneath still has the problem.
 
-Four teams from our class tested V1 and told us what confused them and what they missed. V2 is built from that feedback:
+**The app doesn't ask "Was it still good?" after cooking.** A recipe uses several products, so one "No" wouldn't say which had gone off. We ask only when you use or remove a single product.
 
-- The shelf life is estimated automatically instead of typed by hand, and the days left now count down.
-- Your products, profile, shopping list and savings are saved in the browser, so nothing is lost on refresh.
-- Products can be edited, and removals can be undone.
-- "Used" and "I cooked this" buttons drive a real waste counter instead of a fixed number.
-- Recipes open in a window, there are 18 instead of 5, and the home page uses the same ranking as the Recipes screen.
-- New expiry alerts, a greeting that follows the time of day, a Profile page with diet and allergy filters, and a shopping list.
-- One name everywhere, LastBite, and a new look with scannable icons that keeps everything the testers liked.
-- A Greek version of the whole app.
-- A phone app first: an installable app that works offline, with a dark theme.
-- A guessed category, partial use, a shopping list linked to the fridge, your own recipes and a backup file.
-- Better support for keyboards and screen readers, with clear error messages in the forms.
+**Your own recipes get no taste prediction.** None of the invented people have rated them. They are ranked by their ingredients until you rate them yourself.
 
-The full feedback, what we changed and the suggestions we didn't take are in [docs/v2-feedback-report.md](docs/v2-feedback-report.md). V1 is still available at the `v1.0` tag.
+**Your data lives in one browser.** Clearing the browser data deletes it, so export a backup first.
 
-## Limits
+Always follow the product label and check the food itself. An estimate from this app can't tell you that something is safe to eat.
 
-- Expiry dates are estimates from a model trained on made-up data, not food-safety advice. Always follow the product label and check the food itself.
-- Your data stays in this browser's local storage. It is not backed up or shared between devices, and clearing your browser data deletes it.
-- "Waste avoided" uses an average value for each food category, not what you actually paid.
+## What changed
 
-## Future work
+### V3
 
-- Adding products by scanning their barcode.
-- Phone notifications when something is about to expire.
-- User accounts, so your data stays in step between devices without a backup file.
-- Swipe gestures on fridge cards, next to the buttons.
+- Both models are new. V2 used a fixed table for expiry dates and a points formula for recipes.
+- New inputs for the models: storage place, fridge temperature and star ratings.
+- The app asks whether food was still good and learns when it wasn't.
+- Six new vegan recipes.
+- Fixed: V2 recommended recipes that used expired food.
+- Fixed: "I cooked this" removed whole products, such as all six eggs. It now asks how much you used.
+- Fixed: opening a sealed packet didn't change its expiry date.
+- Fixed: unticking and ticking a shopping item added it to the fridge twice.
+- Fixed: products the app didn't know were filed under Vegetables.
+- Fixed: Greek search only worked with the right accents.
+
+### V2
+
+Four teams from our class tested V1, and V2 was built from their feedback. It added estimated expiry dates, saved data, editing and undo, the shopping list, your own recipes, the Greek version, the dark theme and offline use. The [feedback report](docs/v2-feedback-report.md) has the details. V1 is still available at the `v1.0` tag and V2 at `v2.0`.
 
 ## Files
 
-- `index.html`: the page and its screens.
-- `styles.css`: the look and the layout for phones and desktops.
-- `script.js`: the recipes and everything the app does.
-- `models.js`: the two trained models, written by `model/train.py`.
-- `predict.js`: runs the models in the browser.
-- `model/`: the synthetic data, the scripts that generate it and train the models, and the check against Python.
-- `i18n.js`: the English and Greek text, including the Greek recipes.
-- `manifest.webmanifest` and `sw.js`: what makes LastBite installable and lets it work offline.
-- `icons/` and `brand/`: the app icons and the bitten raviolo logo.
-- `docs/v2-feedback-report.md`: the classmate feedback and the V2 plan.
+| Path | What it is |
+|---|---|
+| `index.html`, `styles.css`, `script.js` | The app |
+| `i18n.js` | English and Greek text |
+| `models.js` | The trained models, written by `model/train.py` |
+| `predict.js` | Runs the models in the browser |
+| `model/` | Synthetic data, training scripts and checks |
+| `sw.js`, `manifest.webmanifest` | Offline use and installing |
+| `icons/`, `brand/` | Icons and logo |
+| `docs/` | Feedback report and screenshot |
