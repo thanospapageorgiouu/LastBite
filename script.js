@@ -1479,6 +1479,7 @@ function focusFirstError(form) {
 
 let categoryTouched = false;
 let placeTouched = false;
+let dateTouched = false;
 // While editing: what the saved expiry date was based on. The date only changes if one of these does.
 let savedBasis = null;
 const basisOf = (v) => JSON.stringify([v.name, v.category, v.state, v.place, v.added]);
@@ -1551,6 +1552,7 @@ function resetForm() {
   expiryTouched = false;
   categoryTouched = false;
   placeTouched = false;
+  dateTouched = false;
   savedBasis = null;
   byId("category-hint").hidden = true;
   byId("add-form").querySelectorAll("[aria-invalid]").forEach((el) => showError(el, ""));
@@ -1971,7 +1973,11 @@ byId("product-place").addEventListener("input", () => {
   placeTouched = true;
   updateEstimate();
 });
-["product-date", "product-state"].forEach((id) => byId(id).addEventListener("input", updateEstimate));
+byId("product-date").addEventListener("input", () => {
+  dateTouched = true;
+  updateEstimate();
+});
+byId("product-state").addEventListener("input", updateEstimate);
 // A field's error clears as soon as the user edits it.
 document.addEventListener("input", (event) => {
   if (event.target.getAttribute && event.target.getAttribute("aria-invalid")) showError(event.target, "");
@@ -2046,6 +2052,26 @@ byId("shopping-list").addEventListener("change", (event) => {
     update(focus);
   });
 });
+
+/* ---------- Coming back to the app ---------- */
+
+// An installed app can stay open for days, so the days left are redrawn when the date changes.
+let shownDay = today();
+function refreshDay() {
+  if (today() === shownDay) return;
+  shownDay = today();
+  // A form nobody has started on moves to the new date; one in progress keeps its own.
+  if (editingId === null && !dateTouched && !byId("product-name").value.trim()) byId("product-date").value = shownDay;
+  updateEstimate();
+  renderAll();
+}
+
+function comeBack() {
+  if (document.visibilityState === "visible") refreshDay();
+}
+document.addEventListener("visibilitychange", comeBack);
+window.addEventListener("pageshow", comeBack);
+setInterval(refreshDay, 60000);
 
 /* ---------- Start ---------- */
 
