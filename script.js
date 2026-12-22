@@ -508,7 +508,11 @@ function addDays(iso, n) {
 const daysBetween = (from, to) => Math.round((parseDate(to) - parseDate(from)) / 86400000);
 const daysLeft = (f) => daysBetween(today(), f.expires);
 
-const formatDate = (iso) => dateFormat.format(parseDate(iso));
+// The year shows only when it isn't this one.
+function formatDate(iso) {
+  const year = iso.slice(0, 4);
+  return dateFormat.format(parseDate(iso)) + (year === today().slice(0, 4) ? "" : ` ${year}`);
+}
 // Form fields show dates as dd/mm/yyyy in both languages.
 const numericDate = (iso) => iso.split("-").reverse().join("/");
 function relativeDays(n) {
