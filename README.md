@@ -9,7 +9,7 @@ LastBite keeps track of the food in your fridge, predicts when each item will go
 
 The app runs in the browser on a phone or computer, in English and Greek. It needs no account or server, and once installed it works offline.
 
-![Three phone screens: the home page with what to use first, a predicted expiry date for opened yogurt, and a recipe with its star rating](docs/screenshot.png)
+![Three phone screens: the home page with what to use first, cooked rice that should be eaten by tomorrow, and a recipe with its star rating](docs/screenshot.png)
 
 ## Run it
 
@@ -25,7 +25,8 @@ To install LastBite on a phone, you have to open it from an https address such a
 
 ### Fridge
 
-- Predicts an expiry date from the food, whether it is opened, where you keep it and how cold your fridge is. You can set your own date instead.
+- Predicts an expiry date from the food, whether it is opened or cooked, where you keep it and how cold your fridge is. You can set your own date instead.
+- Works out a new date when you open, freeze, thaw or cook something.
 - Shows what to use first, with a warning for anything that has expired or will by tomorrow.
 - Lets you edit a product, mark all or part of it as used, or remove it. You can undo using and removing.
 - Estimates how much money you saved this month by using food in time.
@@ -50,11 +51,13 @@ We generated synthetic data and trained both models on it in Python. The app run
 | | Expiry predictor | Recipe recommender |
 |---|---|---|
 | Method | Decision tree | k-nearest neighbours (k-NN), K = 15 |
-| Data | [12,000 invented products](model/shelf_life.csv) | [3,935 ratings](model/ratings.csv) from 300 invented people |
-| Input | Food, state, storage place, fridge temperature | Your star ratings |
+| Data | [16,000 invented products](model/shelf_life.csv), 4,000 of them cooked | [3,935 ratings](model/ratings.csv) from 300 invented people |
+| Input | Food, state (such as opened or cooked), storage place, fridge temperature | Your star ratings |
 | Output | Days until the food goes off | The stars you would give a recipe |
 | Average error on test data | 8.5 days | 0.78 stars after 3 ratings, 0.66 with all ratings |
 | Baseline on the same data | 24.9 days (the fixed table from V2) | 0.89 stars (the recipe's average) |
+
+The expiry errors in the table leave out cooked food, which V2 didn't know about. For cooked food the average error is 0.7 days in the fridge and 15.7 days in the freezer.
 
 Because we invented the data, these scores only show how well the models learned our own assumptions. They say nothing about real food safety or real people's tastes.
 
@@ -62,9 +65,11 @@ Because we invented the data, these scores only show how well the models learned
 
 The tree asks yes/no questions, like the one we saw in class. The class example chose between two classes and used the Gini index. Ours predicts a number of days, so it picks its questions by squared error.
 
-A date that is too late is worse than one that is too early, so we made the tree lean early. On the test data 14% of its dates were too late, against 30% for V2's table. Most of the improvement comes from knowing where the food is kept, which V2 never asked. For food in the fridge the gap is small: 6.2 days against 7.1.
+A date that is too late is worse than one that is too early, so we made the tree lean early. On the test data 13% of its dates were too late, against 30% for V2's table. Most of the improvement comes from knowing where the food is kept, which V2 never asked. For food in the fridge the gap is small: 6.2 days against 7.1.
 
 Our first tree gave unopened feta 16 days, although the data assumed about 30. After we doubled the data and added one input, how long that food usually lasts in that place and state, feta got 32 days.
+
+Leftovers follow published advice. Our data gives cooked food about 3 days in the fridge, the short end of the [3 to 4 days](https://food.unl.edu/article/leftover-food-safety/) the USDA recommends. Rice gets 1 day, because [Food Standards Scotland](https://www.foodstandards.gov.scot/consumers/food-safety/at-home/rice) says to eat it within 24 hours.
 
 ### Recipe recommender
 
@@ -85,13 +90,19 @@ python3 -m venv .venv && .venv/bin/pip install -r model/requirements.txt
 node model/check.js
 ```
 
-The last command checks that the browser gives the same predictions as Python.
+The last command checks that the browser gives the same predictions as Python, and that no cooked food gets more than 4 days in the fridge.
 
 ## Known issues
 
 ### Some product names are misread
 
 The app looks for a food it knows inside the name, so "Cheese sandwich" counts as cheese. We tried looking only at the last word, but then "Chicken breast" was no longer chicken. A list of exceptions fixed common cases such as coconut milk, peanut butter and tomato sauce. Names that aren't on the list can still be misread.
+
+### Leftovers are only as good as their name
+
+The app gives cooked rice 1 day when it sees "rice" in the name. A dish like spanakorizo contains rice without saying so and gets 3 days. "I cooked this" doesn't add the leftovers to your fridge yet, so you have to add them yourself.
+
+Leftovers you saved in V3 keep their old date until you edit them and choose Cooked.
 
 ### The tree can contradict itself
 
@@ -114,6 +125,16 @@ Clearing the browser data deletes it, so export a backup first.
 
 ## What changed
 
+### V3.1
+
+This version fixes five problems we found in V3:
+
+- Leftovers got the dates of dry food, so cooked rice was good for 401 days. There is now a Cooked state, and the app picks it when the name says "cooked" or "leftover".
+- Thawed or newly opened food could look expired, because the app still counted from the day you bought it.
+- The days left didn't change if the app stayed open overnight.
+- With LastBite open in two tabs, saving in one could undo what you did in the other.
+- Dates in another year didn't show the year.
+
 ### V3
 
 V2 used a fixed table for expiry dates and a points formula for recipes. V3 adds the two trained models, and asks for the storage place, fridge temperature and star ratings they need. It also learns from "Was it still good?" and has six new vegan recipes.
@@ -129,6 +150,6 @@ We fixed these problems from V2:
 
 ### V2
 
-Four teams from our class tested V1, and we built V2 from their feedback. It added estimated expiry dates, saved data, editing and undo, the shopping list, your own recipes, the Greek version, the dark theme and offline use. The [feedback report](docs/v2-feedback-report.md) has the details.
+Five teams from our class tested V1, and we built V2 from their feedback. It added estimated expiry dates, saved data, editing and undo, the shopping list, your own recipes, the Greek version, the dark theme and offline use. The [feedback report](docs/v2-feedback-report.md) has the details.
 
-The older versions are still available at the `v1.0` and `v2.0` tags.
+The older versions are still available at the `v1.0`, `v2.0` and `v3.0` tags.
