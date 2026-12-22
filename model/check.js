@@ -23,6 +23,9 @@ for (const [ratings, expected] of cases.stars) {
     if (stars === null || expected[i] === null ? stars !== expected[i] : Math.abs(stars - expected[i]) > 1e-9) wrongStars++;
   });
 }
+// Whatever the training does, leftovers must never get long dates.
+const tooLong = cases.days.filter(([, state, place, , days]) => state === "Cooked" && ((place === "fridge" && days > 4) || (place === "cupboard" && days > 0)));
 console.log(`expiry: ${cases.days.length - wrong} of ${cases.days.length} predictions match Python`);
 console.log(`recipes: ${compared - wrongStars} of ${compared} predictions match Python`);
-process.exit(wrong || wrongStars ? 1 : 0);
+console.log(`cooked food with too long an estimate: ${tooLong.length}`);
+process.exit(wrong || wrongStars || tooLong.length ? 1 : 0);

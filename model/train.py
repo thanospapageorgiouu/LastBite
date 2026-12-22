@@ -15,7 +15,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeRegressor, export_text
 
-from generate_data import FOODS, PLACES, STATES
+from generate_data import BOUGHT, FOODS, PLACES, STATES
 
 HERE = Path(__file__).parent
 SEED = 42
@@ -32,7 +32,7 @@ MIN_COMMON = 3
 
 # ---------- 1. Expiry predictor ----------
 
-FEATURES = [f"usual_{x}" for x in PLACES + STATES] + ["opened", "fresh", "freezer", "cupboard", "fridge_temp", "usual_here"]
+FEATURES = [f"usual_{x}" for x in PLACES + STATES] + ["opened", "fresh", "cooked", "freezer", "cupboard", "fridge_temp", "usual_here"]
 COOLEST = 1
 
 
@@ -54,12 +54,13 @@ def food_profiles(train):
 
 def make_features(data, profiles):
     profile = np.array([profiles[f] for f in data.food])
-    usual, by_both = profile[:, :6], profile[:, 6:]
+    general = len(PLACES + STATES)
+    usual, by_both = profile[:, :general], profile[:, general:]
     here = [PLACES.index(p) * len(STATES) + STATES.index(s) for p, s in zip(data.place, data.state)]
     usual_here = by_both[np.arange(len(data)), here]
     temperature = np.where(data.place == "fridge", data.fridge_temp, NEUTRAL_TEMP)
     flags = np.column_stack(
-        [data.state == "Opened", data.state == "Fresh produce", data.place == "freezer", data.place == "cupboard", temperature]
+        [data.state == "Opened", data.state == "Fresh produce", data.state == "Cooked", data.place == "freezer", data.place == "cupboard", temperature]
     )
     return np.column_stack([usual, flags, usual_here]).astype(float)
 
@@ -98,14 +99,18 @@ def caution_loss(actual, predicted):
 
 
 def v2_table(data):
-    """What V2 would have said: it knew the food and the state, not the place or the temperature."""
-    return np.array([FOODS[f][1][STATES.index(s)] for f, s in zip(data.food, data.state)])
+    """What V2 would have said: it knew the food and the state, not the place or the temperature, or cooked food."""
+    return np.array([FOODS[f][1][BOUGHT.index(s)] for f, s in zip(data.food, data.state)])
 
 
 def train_expiry():
     data = pd.read_csv(HERE / "shelf_life.csv")
-    rest, test = train_test_split(data, test_size=0.2, random_state=SEED)
-    train, validation = train_test_split(rest, test_size=0.25, random_state=SEED)
+    # Cooked food is split on its own, so the other products land in the same groups as before it was added.
+    parts = []
+    for group in (data[data.state != "Cooked"], data[data.state == "Cooked"]):
+        rest, test = train_test_split(group, test_size=0.2, random_state=SEED)
+        parts.append((rest, test, *train_test_split(rest, test_size=0.25, random_state=SEED)))
+    rest, test, train, validation = (pd.concat(part) for part in zip(*parts))
 
     print("EXPIRY PREDICTOR (decision tree)")
     print(f"train {len(train)}, validation {len(validation)}, test {len(test)} products\n")
@@ -120,6 +125,8 @@ def train_expiry():
     print(f"chosen: depth {depth}, at least {leaf_size} products per leaf\n")
 
     model = fit_tree(rest, depth, leaf_size)
+    cooked = test[test.state == "Cooked"]
+    test = test[test.state != "Cooked"]
     predicted = predict_days(model, test)
     fridge = (test.place == "fridge").to_numpy()
     print(f"{'test products':<24}{'model':>18}{'V2 table':>18}")
@@ -129,6 +136,8 @@ def train_expiry():
             error = guess[rows] - test.days.to_numpy()[rows]
             cells.append(f"{np.abs(error).mean():6.1f}d {np.mean(error > 0):6.0%} late")
         print(f"{name:<24}{cells[0]:>18}{cells[1]:>18}")
+    error = predict_days(model, cooked) - cooked.days.to_numpy()
+    print(f"{'cooked':<24}{f'{np.abs(error).mean():6.1f}d {np.mean(error > 0):6.0%} late':>18}{'did not know it':>18}")
     print(f"(mean absolute error in days, and how often the estimate was too long)")
     print(f"loss: model {caution_loss(test.days, predicted):.4f}, V2 table {caution_loss(test.days, v2_table(test)):.4f}\n")
     print("first questions of the tree:")

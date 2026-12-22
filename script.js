@@ -3,8 +3,8 @@
 
 /* ---------- Reference data ---------- */
 
-const STATES = ["Unopened", "Opened", "Fresh produce"];
-const STATE_WORDS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh" };
+const STATES = ["Unopened", "Opened", "Fresh produce", "Cooked"];
+const STATE_WORDS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh", Cooked: "cooked" };
 
 const PLACES = ["fridge", "freezer", "cupboard"];
 
@@ -458,7 +458,7 @@ const screenTitles = {
 
 // Stored values (categories, states, places, recipe keywords) stay in English; only what is shown is translated.
 const CATEGORY_KEYS = { Vegetables: "catVegetables", Fruit: "catFruit", Dairy: "catDairy", "Meat & fish": "catMeat", Pantry: "catPantry", Other: "catOther" };
-const STATE_KEYS = { Unopened: "stateUnopened", Opened: "stateOpened", "Fresh produce": "stateFresh" };
+const STATE_KEYS = { Unopened: "stateUnopened", Opened: "stateOpened", "Fresh produce": "stateFresh", Cooked: "stateCooked" };
 const PLACE_KEYS = { fridge: "placeFridge", freezer: "placeFreezer", cupboard: "placeCupboard" };
 const DIET_KEYS = { vegetarian: "dietVegetarian", vegan: "dietVegan" };
 const ALLERGEN_KEYS = { dairy: "allergyDairy", eggs: "allergyEggs", gluten: "allergyGluten", nuts: "allergyNuts", fish: "allergyFish" };
@@ -688,8 +688,18 @@ function matches(productName, keyword) {
 
 const knownFood = (name) => KNOWN_FOODS.find((k) => matches(name, k)) || null;
 
+const LEFTOVER_WORDS = wordsOf("leftover περίσσευμα περισσεύματα");
+const COOKED_WORDS = wordsOf("cooked boiled μαγειρεμένο μαγειρεμένος μαγειρεμένη μαγειρεμένα μαγειρεμένες μαγειρεμένοι βραστό βραστός βραστή βραστά βραστές βραστοί");
+// Whether a name describes cooked food. "Cooked ham" doesn't count, as that is what sealed packs say.
+function soundsCooked(name) {
+  const words = wordsOf(name);
+  return LEFTOVER_WORDS.some((w) => words.includes(w)) || (COOKED_WORDS.some((w) => words.includes(w)) && knownFood(name) !== "ham");
+}
+
+// The food an estimate is based on. Cooked rice goes off before any other leftovers, so a cooked dish with rice counts as rice.
+const basisFood = (name, state) => (state === "Cooked" && matches(name, "rice") ? "rice" : knownFood(name));
 // The name the model uses: a known food, or "any " and the category.
-const modelFood = (name, category) => knownFood(name) || `any ${category}`;
+const modelFood = (name, category, state) => basisFood(name, state) || `any ${category}`;
 const feedbackName = (name) => knownFood(name) || wordsOf(name).join(" ");
 
 // If the same food, kept the same way, went off on the user after some days, the days it kept before that.
@@ -703,10 +713,10 @@ function learnedLimit({ name, state, place }) {
 
 function estimate(product, from) {
   const { name, category, state, place } = product;
-  const predicted = predictDays(modelFood(name, category), state, place, profile.fridgeTemp);
+  const predicted = predictDays(modelFood(name, category, state), state, place, profile.fridgeTemp);
   const limit = learnedLimit(product);
   const days = Math.min(predicted, limit);
-  return { expires: addDays(from, days), days, key: knownFood(name), category, state, place, learned: limit < predicted };
+  return { expires: addDays(from, days), days, key: basisFood(name, state), category, state, place, learned: limit < predicted };
 }
 
 // What the estimate was based on, e.g. "opened milk" or "γάλα (ανοιγμένο)".
@@ -733,6 +743,8 @@ function guessCategory(name) {
   return Object.keys(KEYWORD_CATEGORY).find((c) => KEYWORD_CATEGORY[c].includes(key)) || null;
 }
 const guessPlace = (name, category) => (CUPBOARD_FOODS.includes(knownFood(name)) ? "cupboard" : usualPlace(category));
+// Rice lives in the cupboard, but cooked rice does not.
+const placeFor = (state, place) => (state === "Cooked" && place === "cupboard" ? "fridge" : place);
 
 function emojiFor(name, category) {
   return KEYWORD_EMOJI[knownFood(name)] || CATEGORIES[category].emoji;
@@ -865,7 +877,7 @@ function daysLabel(f) {
   return t("badgeDays", n);
 }
 
-const STATE_ICONS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh" };
+const STATE_ICONS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh", Cooked: "cooked" };
 const fraction = (x) => ({ 0.25: "¼", 0.5: "½", 0.75: "¾" })[x] || `${Math.round(x * 100)}%`;
 const quantityLabel = (f) => (!f.quantity ? categoryLabel(f.category) : f.quantity === "Not specified" ? t("notSpecified") : f.quantity);
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -1124,7 +1136,7 @@ function runUndo() {
 function askIfGood(f) {
   if (f.mixed) return null;
   const { category, state, place } = f;
-  const food = modelFood(f.name, category);
+  const food = modelFood(f.name, category, state);
   const predicted = predictDays(food, state, place, profile.fridgeTemp);
   return { name: feedbackName(f.name), food, category, state, place, fridgeTemp: profile.fridgeTemp, days: Math.max(0, daysBetween(f.added, today())), predicted };
 }
@@ -1453,7 +1465,8 @@ function clearList() {
 function productFromName(name) {
   const category = guessCategory(name) || "Other";
   const added = today();
-  const product = { name, category, state: "Unopened", place: guessPlace(name, category) };
+  const state = soundsCooked(name) ? "Cooked" : "Unopened";
+  const product = { name, category, state, place: placeFor(state, guessPlace(name, category)) };
   const { expires } = estimate(product, added);
   return { id: newId(), ...product, emoji: emojiFor(name, category), added, expires, quantity: "", overridden: false, left: 1 };
 }
@@ -1492,13 +1505,14 @@ function focusFirstError(form) {
 }
 
 let categoryTouched = false;
+let stateTouched = false;
 let placeTouched = false;
 let dateTouched = false;
 // While editing: what the saved expiry date was based on. The date only changes if one of these does.
 let savedBasis = null;
 const basisOf = (v) => JSON.stringify([v.name, v.category, v.state, v.place, v.added]);
 
-// Until the user picks a category or a place, guess them from the name. A name the app
+// Until the user picks a category, a state or a place, guess them from the name. A name the app
 // doesn't know goes under Other, with a hint asking the user to check the category.
 function guessFormCategory() {
   if (categoryTouched) return;
@@ -1510,8 +1524,15 @@ function guessFormCategory() {
   hint.textContent = t(hint.dataset.i18n);
   byId("product-category").value = guess || "Other";
 }
+function guessFormState() {
+  if (!stateTouched) byId("product-state").value = soundsCooked(byId("product-name").value) ? "Cooked" : "Unopened";
+}
+// While editing, the place stays as saved, apart from cooked food in a cupboard.
 function guessFormPlace() {
-  if (!placeTouched) byId("product-place").value = guessPlace(byId("product-name").value, byId("product-category").value);
+  if (placeTouched) return;
+  const saved = foods.find((f) => f.id === editingId);
+  const place = saved ? saved.place : guessPlace(byId("product-name").value, byId("product-category").value);
+  byId("product-place").value = placeFor(byId("product-state").value, place);
 }
 
 function formValues() {
@@ -1565,6 +1586,7 @@ function resetForm() {
   editingId = null;
   expiryTouched = false;
   categoryTouched = false;
+  stateTouched = false;
   placeTouched = false;
   dateTouched = false;
   savedBasis = null;
@@ -1594,7 +1616,8 @@ function startEdit(id) {
   byId("product-expiry").value = f.expires;
   expiryTouched = Boolean(f.overridden);
   categoryTouched = true;
-  placeTouched = true;
+  stateTouched = true;
+  placeTouched = false;
   savedBasis = { key: basisOf(formValues()), expires: f.expires };
   byId("category-hint").hidden = true;
   updateEstimate();
@@ -1974,6 +1997,7 @@ byId("recipe-filter").addEventListener("change", renderRecipes);
 byId("add-form").addEventListener("submit", saveFood);
 byId("product-name").addEventListener("input", () => {
   guessFormCategory();
+  guessFormState();
   guessFormPlace();
   updateEstimate();
 });
@@ -1991,7 +2015,11 @@ byId("product-date").addEventListener("input", () => {
   dateTouched = true;
   updateEstimate();
 });
-byId("product-state").addEventListener("input", updateEstimate);
+byId("product-state").addEventListener("input", () => {
+  stateTouched = true;
+  guessFormPlace();
+  updateEstimate();
+});
 // A field's error clears as soon as the user edits it.
 document.addEventListener("input", (event) => {
   if (event.target.getAttribute && event.target.getAttribute("aria-invalid")) showError(event.target, "");

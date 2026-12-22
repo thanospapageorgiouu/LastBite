@@ -11999,3 +11999,4003 @@ yogurt,Dairy,Opened,freezer,3,27
 spinach,Vegetables,Fresh produce,cupboard,5,1
 lettuce,Vegetables,Opened,cupboard,2,1
 any Other,Other,Unopened,fridge,4,8
+berry,Fruit,Cooked,fridge,5,4
+beef,Meat & fish,Cooked,fridge,6,3
+salmon,Meat & fish,Cooked,freezer,4,88
+butter,Dairy,Cooked,fridge,3,4
+potato,Vegetables,Cooked,fridge,3,4
+banana,Fruit,Cooked,fridge,6,3
+apple,Fruit,Cooked,fridge,6,2
+any Vegetables,Vegetables,Cooked,fridge,3,3
+banana,Fruit,Cooked,freezer,4,79
+berry,Fruit,Cooked,freezer,3,79
+milk,Dairy,Cooked,cupboard,5,0
+yogurt,Dairy,Cooked,fridge,6,2
+potato,Vegetables,Cooked,cupboard,3,0
+rice,Pantry,Cooked,cupboard,7,0
+potato,Vegetables,Cooked,freezer,3,88
+cheese,Dairy,Cooked,freezer,4,65
+yogurt,Dairy,Cooked,fridge,1,4
+any Vegetables,Vegetables,Cooked,fridge,8,3
+lemon,Fruit,Cooked,cupboard,8,0
+strawberry,Fruit,Cooked,fridge,5,4
+rice,Pantry,Cooked,fridge,4,1
+beef,Meat & fish,Cooked,fridge,3,4
+cheese,Dairy,Cooked,freezer,7,71
+bread,Pantry,Cooked,fridge,2,4
+pork,Meat & fish,Cooked,fridge,6,2
+any Pantry,Pantry,Cooked,fridge,2,3
+carrot,Vegetables,Cooked,fridge,2,5
+ham,Meat & fish,Cooked,cupboard,8,0
+cucumber,Vegetables,Cooked,freezer,3,77
+rice,Pantry,Cooked,freezer,7,80
+apple,Fruit,Cooked,fridge,3,3
+strawberry,Fruit,Cooked,fridge,8,2
+spinach,Vegetables,Cooked,cupboard,4,0
+onion,Vegetables,Cooked,cupboard,4,0
+lettuce,Vegetables,Cooked,fridge,7,2
+carrot,Vegetables,Cooked,fridge,3,3
+mince,Meat & fish,Cooked,cupboard,7,0
+any Dairy,Dairy,Cooked,fridge,6,3
+butter,Dairy,Cooked,fridge,10,1
+milk,Dairy,Cooked,cupboard,3,0
+tomato,Vegetables,Cooked,fridge,8,2
+pepper,Vegetables,Cooked,cupboard,3,0
+spinach,Vegetables,Cooked,fridge,6,2
+onion,Vegetables,Cooked,fridge,2,3
+salad,Vegetables,Cooked,freezer,8,71
+salmon,Meat & fish,Cooked,cupboard,6,0
+zucchini,Vegetables,Cooked,fridge,5,3
+chicken,Meat & fish,Cooked,fridge,6,3
+any Other,Other,Cooked,fridge,5,3
+zucchini,Vegetables,Cooked,cupboard,4,0
+any Dairy,Dairy,Cooked,fridge,10,2
+zucchini,Vegetables,Cooked,fridge,6,4
+yogurt,Dairy,Cooked,cupboard,6,0
+strawberry,Fruit,Cooked,freezer,2,75
+rice,Pantry,Cooked,fridge,7,1
+tomato,Vegetables,Cooked,fridge,3,3
+any Fruit,Fruit,Cooked,cupboard,1,0
+berry,Fruit,Cooked,fridge,3,4
+any Pantry,Pantry,Cooked,fridge,2,4
+any Fruit,Fruit,Cooked,fridge,2,4
+bread,Pantry,Cooked,freezer,4,75
+potato,Vegetables,Cooked,freezer,7,97
+cheese,Dairy,Cooked,fridge,4,5
+milk,Dairy,Cooked,freezer,6,67
+apple,Fruit,Cooked,fridge,6,3
+tomato,Vegetables,Cooked,freezer,5,86
+banana,Fruit,Cooked,fridge,2,4
+any Vegetables,Vegetables,Cooked,fridge,5,4
+cucumber,Vegetables,Cooked,cupboard,7,0
+feta,Dairy,Cooked,fridge,3,4
+mince,Meat & fish,Cooked,fridge,7,2
+yogurt,Dairy,Cooked,fridge,4,6
+any Vegetables,Vegetables,Cooked,fridge,5,4
+spinach,Vegetables,Cooked,fridge,5,3
+feta,Dairy,Cooked,freezer,2,64
+tomato,Vegetables,Cooked,fridge,5,4
+pepper,Vegetables,Cooked,fridge,4,5
+pasta,Pantry,Cooked,fridge,4,3
+salmon,Meat & fish,Cooked,fridge,2,4
+lettuce,Vegetables,Cooked,freezer,8,86
+beef,Meat & fish,Cooked,freezer,2,56
+yogurt,Dairy,Cooked,freezer,5,71
+any Meat & fish,Meat & fish,Cooked,fridge,1,3
+ham,Meat & fish,Cooked,freezer,5,65
+strawberry,Fruit,Cooked,fridge,6,3
+butter,Dairy,Cooked,fridge,5,3
+ham,Meat & fish,Cooked,cupboard,6,0
+salad,Vegetables,Cooked,fridge,6,4
+zucchini,Vegetables,Cooked,fridge,5,3
+any Vegetables,Vegetables,Cooked,fridge,3,4
+fish,Meat & fish,Cooked,fridge,7,2
+salad,Vegetables,Cooked,fridge,1,5
+zucchini,Vegetables,Cooked,cupboard,4,0
+zucchini,Vegetables,Cooked,freezer,6,59
+banana,Fruit,Cooked,fridge,5,3
+potato,Vegetables,Cooked,freezer,6,81
+lettuce,Vegetables,Cooked,freezer,6,101
+cheese,Dairy,Cooked,freezer,10,79
+feta,Dairy,Cooked,fridge,5,3
+cheese,Dairy,Cooked,freezer,5,53
+strawberry,Fruit,Cooked,cupboard,1,0
+any Meat & fish,Meat & fish,Cooked,cupboard,3,0
+cucumber,Vegetables,Cooked,fridge,7,2
+pasta,Pantry,Cooked,fridge,5,4
+any Fruit,Fruit,Cooked,fridge,2,3
+lettuce,Vegetables,Cooked,fridge,6,3
+pasta,Pantry,Cooked,fridge,1,3
+rice,Pantry,Cooked,freezer,5,54
+potato,Vegetables,Cooked,fridge,6,4
+mince,Meat & fish,Cooked,fridge,3,4
+chicken,Meat & fish,Cooked,cupboard,4,0
+any Other,Other,Cooked,cupboard,7,0
+pork,Meat & fish,Cooked,cupboard,4,0
+lettuce,Vegetables,Cooked,fridge,3,4
+any Meat & fish,Meat & fish,Cooked,fridge,6,3
+potato,Vegetables,Cooked,fridge,5,3
+potato,Vegetables,Cooked,fridge,5,4
+any Other,Other,Cooked,cupboard,4,0
+mince,Meat & fish,Cooked,cupboard,6,0
+cheese,Dairy,Cooked,fridge,6,3
+any Dairy,Dairy,Cooked,fridge,7,2
+zucchini,Vegetables,Cooked,freezer,4,76
+salad,Vegetables,Cooked,freezer,6,90
+butter,Dairy,Cooked,freezer,5,73
+strawberry,Fruit,Cooked,fridge,4,4
+potato,Vegetables,Cooked,fridge,5,5
+mince,Meat & fish,Cooked,freezer,7,92
+pork,Meat & fish,Cooked,fridge,6,4
+pasta,Pantry,Cooked,fridge,7,2
+onion,Vegetables,Cooked,fridge,6,2
+any Fruit,Fruit,Cooked,fridge,2,3
+any Other,Other,Cooked,freezer,4,65
+cheese,Dairy,Cooked,freezer,4,68
+cucumber,Vegetables,Cooked,fridge,3,3
+yogurt,Dairy,Cooked,fridge,1,5
+milk,Dairy,Cooked,fridge,8,2
+mince,Meat & fish,Cooked,fridge,3,3
+rice,Pantry,Cooked,cupboard,3,0
+any Other,Other,Cooked,cupboard,4,0
+chicken,Meat & fish,Cooked,cupboard,4,0
+lemon,Fruit,Cooked,cupboard,2,0
+feta,Dairy,Cooked,fridge,6,3
+egg,Dairy,Cooked,cupboard,5,0
+any Vegetables,Vegetables,Cooked,freezer,6,66
+pork,Meat & fish,Cooked,fridge,2,4
+pork,Meat & fish,Cooked,fridge,3,4
+carrot,Vegetables,Cooked,freezer,7,65
+rice,Pantry,Cooked,fridge,6,1
+lettuce,Vegetables,Cooked,cupboard,3,0
+mince,Meat & fish,Cooked,fridge,7,2
+any Meat & fish,Meat & fish,Cooked,cupboard,4,0
+cucumber,Vegetables,Cooked,fridge,4,3
+lettuce,Vegetables,Cooked,freezer,5,78
+tomato,Vegetables,Cooked,fridge,5,3
+lettuce,Vegetables,Cooked,fridge,3,4
+yogurt,Dairy,Cooked,fridge,2,3
+any Pantry,Pantry,Cooked,fridge,5,3
+cucumber,Vegetables,Cooked,freezer,3,88
+ham,Meat & fish,Cooked,freezer,6,101
+pepper,Vegetables,Cooked,fridge,6,4
+fish,Meat & fish,Cooked,fridge,5,3
+beef,Meat & fish,Cooked,fridge,3,4
+beef,Meat & fish,Cooked,fridge,1,3
+mince,Meat & fish,Cooked,freezer,8,65
+bread,Pantry,Cooked,cupboard,4,0
+onion,Vegetables,Cooked,freezer,6,74
+pasta,Pantry,Cooked,fridge,5,4
+lettuce,Vegetables,Cooked,fridge,4,4
+pasta,Pantry,Cooked,fridge,4,6
+salad,Vegetables,Cooked,freezer,3,88
+pork,Meat & fish,Cooked,freezer,2,88
+banana,Fruit,Cooked,fridge,2,4
+chicken,Meat & fish,Cooked,fridge,5,3
+any Meat & fish,Meat & fish,Cooked,cupboard,1,0
+any Fruit,Fruit,Cooked,fridge,2,3
+salmon,Meat & fish,Cooked,freezer,4,93
+chicken,Meat & fish,Cooked,fridge,6,3
+mince,Meat & fish,Cooked,cupboard,7,0
+berry,Fruit,Cooked,cupboard,4,0
+spinach,Vegetables,Cooked,fridge,7,3
+beef,Meat & fish,Cooked,fridge,4,3
+ham,Meat & fish,Cooked,fridge,4,4
+pasta,Pantry,Cooked,fridge,2,3
+chicken,Meat & fish,Cooked,freezer,6,56
+salad,Vegetables,Cooked,cupboard,5,0
+milk,Dairy,Cooked,fridge,5,3
+any Meat & fish,Meat & fish,Cooked,freezer,5,69
+lettuce,Vegetables,Cooked,fridge,4,4
+tomato,Vegetables,Cooked,fridge,7,3
+banana,Fruit,Cooked,fridge,7,4
+spinach,Vegetables,Cooked,fridge,1,4
+rice,Pantry,Cooked,freezer,7,73
+bread,Pantry,Cooked,freezer,8,76
+strawberry,Fruit,Cooked,cupboard,6,0
+apple,Fruit,Cooked,freezer,6,86
+beef,Meat & fish,Cooked,freezer,4,73
+rice,Pantry,Cooked,fridge,6,1
+zucchini,Vegetables,Cooked,freezer,3,82
+any Pantry,Pantry,Cooked,cupboard,2,0
+mince,Meat & fish,Cooked,fridge,5,3
+egg,Dairy,Cooked,fridge,6,2
+butter,Dairy,Cooked,fridge,7,3
+any Other,Other,Cooked,fridge,4,4
+banana,Fruit,Cooked,fridge,7,3
+any Fruit,Fruit,Cooked,freezer,2,64
+mince,Meat & fish,Cooked,fridge,7,3
+beef,Meat & fish,Cooked,cupboard,5,0
+any Dairy,Dairy,Cooked,freezer,5,79
+tomato,Vegetables,Cooked,fridge,7,2
+any Pantry,Pantry,Cooked,fridge,4,4
+apple,Fruit,Cooked,cupboard,3,0
+milk,Dairy,Cooked,cupboard,1,0
+yogurt,Dairy,Cooked,fridge,7,2
+spinach,Vegetables,Cooked,fridge,7,2
+milk,Dairy,Cooked,cupboard,7,0
+rice,Pantry,Cooked,cupboard,6,0
+apple,Fruit,Cooked,freezer,6,86
+cheese,Dairy,Cooked,cupboard,5,0
+cucumber,Vegetables,Cooked,cupboard,7,0
+cucumber,Vegetables,Cooked,freezer,2,63
+cucumber,Vegetables,Cooked,fridge,6,3
+rice,Pantry,Cooked,freezer,4,86
+any Fruit,Fruit,Cooked,fridge,4,4
+carrot,Vegetables,Cooked,fridge,5,4
+tomato,Vegetables,Cooked,fridge,5,4
+fish,Meat & fish,Cooked,fridge,3,7
+feta,Dairy,Cooked,fridge,5,3
+chicken,Meat & fish,Cooked,fridge,5,3
+salmon,Meat & fish,Cooked,cupboard,6,0
+apple,Fruit,Cooked,freezer,2,82
+any Fruit,Fruit,Cooked,fridge,3,4
+salad,Vegetables,Cooked,fridge,2,5
+banana,Fruit,Cooked,fridge,6,2
+salad,Vegetables,Cooked,freezer,7,84
+mushroom,Vegetables,Cooked,freezer,5,72
+any Pantry,Pantry,Cooked,freezer,2,94
+pasta,Pantry,Cooked,cupboard,4,0
+any Fruit,Fruit,Cooked,fridge,3,4
+cucumber,Vegetables,Cooked,fridge,4,4
+milk,Dairy,Cooked,fridge,4,5
+mince,Meat & fish,Cooked,fridge,1,4
+bread,Pantry,Cooked,fridge,3,4
+chicken,Meat & fish,Cooked,fridge,5,2
+potato,Vegetables,Cooked,freezer,7,73
+berry,Fruit,Cooked,cupboard,4,0
+any Other,Other,Cooked,freezer,4,92
+potato,Vegetables,Cooked,fridge,3,3
+ham,Meat & fish,Cooked,fridge,3,3
+any Fruit,Fruit,Cooked,fridge,4,3
+carrot,Vegetables,Cooked,fridge,4,4
+any Meat & fish,Meat & fish,Cooked,fridge,5,2
+mince,Meat & fish,Cooked,cupboard,7,0
+yogurt,Dairy,Cooked,fridge,3,5
+rice,Pantry,Cooked,fridge,6,1
+any Other,Other,Cooked,fridge,6,3
+tomato,Vegetables,Cooked,fridge,6,3
+lemon,Fruit,Cooked,fridge,2,3
+milk,Dairy,Cooked,fridge,3,5
+rice,Pantry,Cooked,fridge,1,2
+pepper,Vegetables,Cooked,fridge,6,2
+banana,Fruit,Cooked,freezer,4,68
+spinach,Vegetables,Cooked,cupboard,2,0
+rice,Pantry,Cooked,fridge,5,1
+pepper,Vegetables,Cooked,freezer,4,73
+banana,Fruit,Cooked,fridge,4,4
+salad,Vegetables,Cooked,freezer,6,66
+lemon,Fruit,Cooked,fridge,1,3
+salad,Vegetables,Cooked,fridge,4,3
+beef,Meat & fish,Cooked,cupboard,6,0
+fish,Meat & fish,Cooked,fridge,6,4
+zucchini,Vegetables,Cooked,fridge,7,2
+carrot,Vegetables,Cooked,cupboard,5,0
+any Fruit,Fruit,Cooked,fridge,6,3
+strawberry,Fruit,Cooked,cupboard,5,0
+pork,Meat & fish,Cooked,fridge,7,2
+cucumber,Vegetables,Cooked,fridge,2,4
+any Meat & fish,Meat & fish,Cooked,fridge,1,3
+pork,Meat & fish,Cooked,fridge,4,4
+any Meat & fish,Meat & fish,Cooked,fridge,3,4
+cucumber,Vegetables,Cooked,freezer,4,78
+apple,Fruit,Cooked,freezer,4,79
+spinach,Vegetables,Cooked,fridge,5,3
+pasta,Pantry,Cooked,fridge,2,4
+lettuce,Vegetables,Cooked,freezer,6,80
+feta,Dairy,Cooked,freezer,5,60
+any Vegetables,Vegetables,Cooked,freezer,3,106
+potato,Vegetables,Cooked,freezer,3,72
+salad,Vegetables,Cooked,fridge,7,4
+pepper,Vegetables,Cooked,cupboard,5,0
+any Other,Other,Cooked,fridge,4,3
+salmon,Meat & fish,Cooked,fridge,5,3
+pasta,Pantry,Cooked,cupboard,3,0
+any Meat & fish,Meat & fish,Cooked,freezer,1,83
+pork,Meat & fish,Cooked,freezer,2,64
+any Dairy,Dairy,Cooked,cupboard,4,0
+ham,Meat & fish,Cooked,freezer,4,112
+any Vegetables,Vegetables,Cooked,fridge,4,4
+potato,Vegetables,Cooked,fridge,7,3
+onion,Vegetables,Cooked,cupboard,4,0
+egg,Dairy,Cooked,fridge,6,3
+rice,Pantry,Cooked,fridge,7,1
+any Fruit,Fruit,Cooked,fridge,3,4
+cheese,Dairy,Cooked,fridge,2,3
+lettuce,Vegetables,Cooked,fridge,6,3
+any Vegetables,Vegetables,Cooked,fridge,6,3
+strawberry,Fruit,Cooked,cupboard,5,0
+cheese,Dairy,Cooked,fridge,6,3
+egg,Dairy,Cooked,fridge,4,4
+bread,Pantry,Cooked,freezer,2,77
+beef,Meat & fish,Cooked,fridge,4,3
+cucumber,Vegetables,Cooked,fridge,1,3
+any Vegetables,Vegetables,Cooked,freezer,3,110
+any Vegetables,Vegetables,Cooked,freezer,6,74
+pork,Meat & fish,Cooked,freezer,5,68
+any Fruit,Fruit,Cooked,cupboard,3,0
+any Pantry,Pantry,Cooked,fridge,5,5
+any Pantry,Pantry,Cooked,fridge,6,3
+lettuce,Vegetables,Cooked,freezer,4,93
+lemon,Fruit,Cooked,fridge,8,2
+potato,Vegetables,Cooked,freezer,5,70
+salmon,Meat & fish,Cooked,cupboard,2,0
+any Dairy,Dairy,Cooked,fridge,5,3
+cheese,Dairy,Cooked,cupboard,4,0
+milk,Dairy,Cooked,cupboard,3,0
+bread,Pantry,Cooked,fridge,4,3
+strawberry,Fruit,Cooked,cupboard,3,0
+any Pantry,Pantry,Cooked,freezer,6,73
+potato,Vegetables,Cooked,cupboard,4,0
+any Dairy,Dairy,Cooked,fridge,5,2
+pasta,Pantry,Cooked,fridge,5,4
+salad,Vegetables,Cooked,fridge,6,3
+bread,Pantry,Cooked,fridge,1,4
+fish,Meat & fish,Cooked,fridge,6,3
+mushroom,Vegetables,Cooked,fridge,4,3
+ham,Meat & fish,Cooked,freezer,3,56
+lettuce,Vegetables,Cooked,fridge,4,3
+berry,Fruit,Cooked,freezer,3,74
+potato,Vegetables,Cooked,fridge,9,2
+pepper,Vegetables,Cooked,fridge,3,4
+feta,Dairy,Cooked,fridge,2,4
+mince,Meat & fish,Cooked,cupboard,5,0
+egg,Dairy,Cooked,fridge,4,3
+egg,Dairy,Cooked,fridge,3,3
+salad,Vegetables,Cooked,fridge,4,4
+cheese,Dairy,Cooked,cupboard,5,0
+pasta,Pantry,Cooked,cupboard,5,0
+zucchini,Vegetables,Cooked,freezer,3,74
+strawberry,Fruit,Cooked,freezer,5,65
+salad,Vegetables,Cooked,cupboard,4,0
+milk,Dairy,Cooked,freezer,5,70
+pasta,Pantry,Cooked,fridge,4,3
+any Fruit,Fruit,Cooked,cupboard,3,0
+ham,Meat & fish,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,freezer,2,100
+cheese,Dairy,Cooked,cupboard,4,0
+any Vegetables,Vegetables,Cooked,freezer,2,83
+any Dairy,Dairy,Cooked,fridge,5,2
+onion,Vegetables,Cooked,freezer,2,103
+cucumber,Vegetables,Cooked,fridge,4,4
+ham,Meat & fish,Cooked,cupboard,6,0
+any Dairy,Dairy,Cooked,cupboard,4,0
+berry,Fruit,Cooked,freezer,6,94
+spinach,Vegetables,Cooked,fridge,5,4
+egg,Dairy,Cooked,cupboard,3,0
+apple,Fruit,Cooked,freezer,6,74
+pork,Meat & fish,Cooked,freezer,4,77
+spinach,Vegetables,Cooked,cupboard,5,0
+any Other,Other,Cooked,freezer,5,65
+lettuce,Vegetables,Cooked,cupboard,3,0
+zucchini,Vegetables,Cooked,fridge,5,4
+onion,Vegetables,Cooked,fridge,4,3
+salmon,Meat & fish,Cooked,fridge,7,2
+any Meat & fish,Meat & fish,Cooked,cupboard,5,0
+strawberry,Fruit,Cooked,freezer,2,62
+any Fruit,Fruit,Cooked,fridge,2,3
+zucchini,Vegetables,Cooked,cupboard,6,0
+strawberry,Fruit,Cooked,fridge,3,4
+spinach,Vegetables,Cooked,fridge,5,3
+salmon,Meat & fish,Cooked,fridge,5,4
+egg,Dairy,Cooked,freezer,8,74
+beef,Meat & fish,Cooked,fridge,8,3
+salmon,Meat & fish,Cooked,fridge,4,4
+salmon,Meat & fish,Cooked,cupboard,3,0
+spinach,Vegetables,Cooked,freezer,7,80
+pepper,Vegetables,Cooked,fridge,5,3
+egg,Dairy,Cooked,fridge,7,2
+onion,Vegetables,Cooked,freezer,4,91
+any Pantry,Pantry,Cooked,fridge,1,5
+spinach,Vegetables,Cooked,fridge,7,2
+mushroom,Vegetables,Cooked,fridge,4,6
+feta,Dairy,Cooked,freezer,4,59
+any Vegetables,Vegetables,Cooked,cupboard,4,0
+cheese,Dairy,Cooked,fridge,2,3
+pork,Meat & fish,Cooked,cupboard,3,0
+lettuce,Vegetables,Cooked,fridge,3,3
+onion,Vegetables,Cooked,fridge,5,3
+fish,Meat & fish,Cooked,cupboard,1,0
+ham,Meat & fish,Cooked,freezer,5,62
+pasta,Pantry,Cooked,fridge,3,3
+ham,Meat & fish,Cooked,fridge,3,5
+pepper,Vegetables,Cooked,freezer,4,74
+pepper,Vegetables,Cooked,cupboard,6,0
+butter,Dairy,Cooked,fridge,4,3
+banana,Fruit,Cooked,fridge,5,4
+fish,Meat & fish,Cooked,cupboard,8,0
+yogurt,Dairy,Cooked,fridge,3,3
+milk,Dairy,Cooked,cupboard,5,0
+strawberry,Fruit,Cooked,cupboard,4,0
+any Pantry,Pantry,Cooked,cupboard,1,0
+any Dairy,Dairy,Cooked,freezer,3,74
+potato,Vegetables,Cooked,freezer,6,62
+mince,Meat & fish,Cooked,fridge,5,4
+lemon,Fruit,Cooked,freezer,4,80
+strawberry,Fruit,Cooked,fridge,3,4
+lettuce,Vegetables,Cooked,freezer,1,56
+pork,Meat & fish,Cooked,cupboard,6,0
+any Other,Other,Cooked,cupboard,5,0
+apple,Fruit,Cooked,fridge,7,3
+ham,Meat & fish,Cooked,cupboard,4,0
+cheese,Dairy,Cooked,fridge,5,3
+mushroom,Vegetables,Cooked,fridge,3,3
+lemon,Fruit,Cooked,fridge,3,3
+yogurt,Dairy,Cooked,fridge,3,2
+any Vegetables,Vegetables,Cooked,cupboard,6,0
+rice,Pantry,Cooked,cupboard,2,0
+any Meat & fish,Meat & fish,Cooked,fridge,4,3
+any Pantry,Pantry,Cooked,fridge,3,4
+salmon,Meat & fish,Cooked,cupboard,2,0
+ham,Meat & fish,Cooked,fridge,5,3
+egg,Dairy,Cooked,fridge,7,2
+onion,Vegetables,Cooked,fridge,8,2
+beef,Meat & fish,Cooked,freezer,3,58
+banana,Fruit,Cooked,fridge,8,1
+zucchini,Vegetables,Cooked,freezer,6,53
+any Vegetables,Vegetables,Cooked,cupboard,5,0
+pasta,Pantry,Cooked,freezer,6,88
+cheese,Dairy,Cooked,fridge,5,2
+any Other,Other,Cooked,fridge,4,6
+any Other,Other,Cooked,freezer,3,96
+banana,Fruit,Cooked,cupboard,4,0
+mushroom,Vegetables,Cooked,fridge,4,4
+cucumber,Vegetables,Cooked,fridge,5,4
+spinach,Vegetables,Cooked,cupboard,7,0
+feta,Dairy,Cooked,fridge,3,3
+yogurt,Dairy,Cooked,cupboard,8,0
+any Dairy,Dairy,Cooked,freezer,4,70
+any Dairy,Dairy,Cooked,fridge,5,4
+salmon,Meat & fish,Cooked,fridge,5,3
+cucumber,Vegetables,Cooked,cupboard,7,0
+salmon,Meat & fish,Cooked,fridge,2,4
+any Meat & fish,Meat & fish,Cooked,freezer,5,58
+mushroom,Vegetables,Cooked,fridge,3,3
+any Other,Other,Cooked,cupboard,5,0
+carrot,Vegetables,Cooked,cupboard,5,0
+mushroom,Vegetables,Cooked,cupboard,5,0
+onion,Vegetables,Cooked,fridge,1,4
+any Dairy,Dairy,Cooked,freezer,9,84
+apple,Fruit,Cooked,fridge,6,3
+any Vegetables,Vegetables,Cooked,fridge,5,3
+lettuce,Vegetables,Cooked,fridge,4,3
+potato,Vegetables,Cooked,cupboard,4,0
+pasta,Pantry,Cooked,fridge,3,3
+pepper,Vegetables,Cooked,fridge,1,3
+any Vegetables,Vegetables,Cooked,freezer,6,72
+pasta,Pantry,Cooked,fridge,8,2
+any Fruit,Fruit,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,cupboard,5,0
+lettuce,Vegetables,Cooked,fridge,3,4
+chicken,Meat & fish,Cooked,freezer,4,66
+potato,Vegetables,Cooked,fridge,6,3
+carrot,Vegetables,Cooked,fridge,5,2
+butter,Dairy,Cooked,fridge,5,3
+milk,Dairy,Cooked,cupboard,3,0
+pasta,Pantry,Cooked,freezer,2,73
+salmon,Meat & fish,Cooked,fridge,3,3
+bread,Pantry,Cooked,freezer,3,67
+salad,Vegetables,Cooked,freezer,5,67
+salmon,Meat & fish,Cooked,freezer,6,61
+chicken,Meat & fish,Cooked,fridge,1,4
+apple,Fruit,Cooked,cupboard,4,0
+ham,Meat & fish,Cooked,freezer,4,64
+apple,Fruit,Cooked,fridge,5,3
+butter,Dairy,Cooked,freezer,4,71
+any Fruit,Fruit,Cooked,fridge,3,4
+pasta,Pantry,Cooked,freezer,6,71
+strawberry,Fruit,Cooked,fridge,6,4
+beef,Meat & fish,Cooked,freezer,4,73
+any Fruit,Fruit,Cooked,fridge,6,3
+lemon,Fruit,Cooked,cupboard,4,0
+lettuce,Vegetables,Cooked,fridge,6,3
+pepper,Vegetables,Cooked,fridge,5,4
+pasta,Pantry,Cooked,freezer,8,68
+potato,Vegetables,Cooked,fridge,6,3
+any Pantry,Pantry,Cooked,fridge,10,3
+salad,Vegetables,Cooked,fridge,4,4
+bread,Pantry,Cooked,fridge,6,2
+pepper,Vegetables,Cooked,fridge,3,3
+banana,Fruit,Cooked,freezer,3,106
+any Fruit,Fruit,Cooked,fridge,2,4
+pasta,Pantry,Cooked,fridge,6,3
+apple,Fruit,Cooked,fridge,4,3
+ham,Meat & fish,Cooked,fridge,4,3
+salmon,Meat & fish,Cooked,cupboard,6,0
+potato,Vegetables,Cooked,fridge,4,4
+apple,Fruit,Cooked,fridge,6,3
+salmon,Meat & fish,Cooked,fridge,3,3
+berry,Fruit,Cooked,fridge,6,2
+fish,Meat & fish,Cooked,fridge,7,3
+spinach,Vegetables,Cooked,freezer,6,83
+cheese,Dairy,Cooked,fridge,5,3
+egg,Dairy,Cooked,freezer,4,72
+pepper,Vegetables,Cooked,fridge,3,5
+pork,Meat & fish,Cooked,fridge,3,4
+pasta,Pantry,Cooked,fridge,5,4
+spinach,Vegetables,Cooked,cupboard,1,0
+any Pantry,Pantry,Cooked,freezer,4,68
+mushroom,Vegetables,Cooked,cupboard,3,0
+zucchini,Vegetables,Cooked,fridge,8,2
+potato,Vegetables,Cooked,fridge,5,4
+any Pantry,Pantry,Cooked,fridge,2,4
+lemon,Fruit,Cooked,freezer,2,112
+any Meat & fish,Meat & fish,Cooked,fridge,8,2
+cheese,Dairy,Cooked,cupboard,7,0
+carrot,Vegetables,Cooked,fridge,3,4
+mushroom,Vegetables,Cooked,fridge,5,3
+any Other,Other,Cooked,freezer,6,87
+any Meat & fish,Meat & fish,Cooked,cupboard,3,0
+salmon,Meat & fish,Cooked,cupboard,3,0
+zucchini,Vegetables,Cooked,fridge,7,2
+spinach,Vegetables,Cooked,fridge,5,3
+rice,Pantry,Cooked,fridge,4,1
+carrot,Vegetables,Cooked,freezer,7,72
+beef,Meat & fish,Cooked,cupboard,7,0
+any Other,Other,Cooked,freezer,7,129
+pork,Meat & fish,Cooked,fridge,3,5
+butter,Dairy,Cooked,freezer,5,91
+tomato,Vegetables,Cooked,cupboard,6,0
+fish,Meat & fish,Cooked,freezer,4,82
+rice,Pantry,Cooked,fridge,6,1
+salmon,Meat & fish,Cooked,fridge,5,3
+any Fruit,Fruit,Cooked,fridge,3,3
+zucchini,Vegetables,Cooked,fridge,5,4
+pasta,Pantry,Cooked,fridge,3,3
+yogurt,Dairy,Cooked,freezer,6,102
+yogurt,Dairy,Cooked,freezer,5,78
+any Pantry,Pantry,Cooked,freezer,6,104
+onion,Vegetables,Cooked,cupboard,5,0
+feta,Dairy,Cooked,fridge,3,4
+butter,Dairy,Cooked,freezer,4,77
+any Other,Other,Cooked,freezer,3,46
+feta,Dairy,Cooked,fridge,4,4
+potato,Vegetables,Cooked,freezer,4,95
+any Other,Other,Cooked,fridge,3,3
+rice,Pantry,Cooked,fridge,6,1
+mince,Meat & fish,Cooked,fridge,6,3
+any Vegetables,Vegetables,Cooked,fridge,7,3
+spinach,Vegetables,Cooked,fridge,4,4
+any Meat & fish,Meat & fish,Cooked,fridge,4,3
+tomato,Vegetables,Cooked,fridge,3,3
+cheese,Dairy,Cooked,cupboard,5,0
+salad,Vegetables,Cooked,cupboard,6,0
+potato,Vegetables,Cooked,fridge,6,2
+pasta,Pantry,Cooked,fridge,2,4
+apple,Fruit,Cooked,fridge,4,3
+carrot,Vegetables,Cooked,fridge,4,3
+tomato,Vegetables,Cooked,freezer,6,62
+ham,Meat & fish,Cooked,cupboard,5,0
+cucumber,Vegetables,Cooked,fridge,5,3
+ham,Meat & fish,Cooked,fridge,6,2
+any Fruit,Fruit,Cooked,fridge,6,2
+egg,Dairy,Cooked,cupboard,5,0
+mushroom,Vegetables,Cooked,freezer,5,80
+banana,Fruit,Cooked,freezer,5,86
+lemon,Fruit,Cooked,fridge,1,5
+cucumber,Vegetables,Cooked,fridge,4,5
+pepper,Vegetables,Cooked,freezer,4,64
+salmon,Meat & fish,Cooked,fridge,4,3
+mince,Meat & fish,Cooked,fridge,4,5
+lettuce,Vegetables,Cooked,fridge,3,3
+cucumber,Vegetables,Cooked,fridge,4,3
+lettuce,Vegetables,Cooked,freezer,5,87
+apple,Fruit,Cooked,fridge,7,3
+spinach,Vegetables,Cooked,freezer,8,86
+beef,Meat & fish,Cooked,fridge,10,2
+any Fruit,Fruit,Cooked,freezer,3,66
+any Dairy,Dairy,Cooked,cupboard,8,0
+any Meat & fish,Meat & fish,Cooked,fridge,6,3
+egg,Dairy,Cooked,cupboard,6,0
+cucumber,Vegetables,Cooked,fridge,4,3
+tomato,Vegetables,Cooked,cupboard,5,0
+mushroom,Vegetables,Cooked,fridge,3,4
+salad,Vegetables,Cooked,fridge,3,4
+onion,Vegetables,Cooked,fridge,5,3
+cheese,Dairy,Cooked,fridge,4,3
+cucumber,Vegetables,Cooked,cupboard,3,0
+lemon,Fruit,Cooked,freezer,3,55
+lettuce,Vegetables,Cooked,fridge,1,4
+milk,Dairy,Cooked,fridge,5,5
+tomato,Vegetables,Cooked,fridge,4,4
+any Vegetables,Vegetables,Cooked,cupboard,5,0
+mushroom,Vegetables,Cooked,fridge,5,4
+chicken,Meat & fish,Cooked,freezer,5,56
+carrot,Vegetables,Cooked,fridge,7,3
+cucumber,Vegetables,Cooked,cupboard,7,0
+potato,Vegetables,Cooked,cupboard,5,0
+apple,Fruit,Cooked,fridge,2,3
+chicken,Meat & fish,Cooked,freezer,1,83
+carrot,Vegetables,Cooked,cupboard,4,0
+lemon,Fruit,Cooked,fridge,1,5
+salmon,Meat & fish,Cooked,freezer,4,101
+apple,Fruit,Cooked,cupboard,5,0
+feta,Dairy,Cooked,fridge,3,3
+mushroom,Vegetables,Cooked,fridge,5,4
+salad,Vegetables,Cooked,fridge,2,3
+any Other,Other,Cooked,fridge,6,2
+feta,Dairy,Cooked,freezer,4,119
+ham,Meat & fish,Cooked,cupboard,7,0
+ham,Meat & fish,Cooked,fridge,7,3
+zucchini,Vegetables,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,freezer,6,83
+milk,Dairy,Cooked,fridge,3,3
+banana,Fruit,Cooked,cupboard,5,0
+apple,Fruit,Cooked,freezer,8,72
+rice,Pantry,Cooked,fridge,3,2
+any Other,Other,Cooked,fridge,4,4
+pork,Meat & fish,Cooked,cupboard,4,0
+bread,Pantry,Cooked,fridge,3,3
+pepper,Vegetables,Cooked,fridge,3,4
+onion,Vegetables,Cooked,fridge,6,2
+apple,Fruit,Cooked,freezer,1,92
+cucumber,Vegetables,Cooked,cupboard,4,0
+pepper,Vegetables,Cooked,fridge,8,2
+tomato,Vegetables,Cooked,fridge,5,4
+fish,Meat & fish,Cooked,fridge,1,3
+banana,Fruit,Cooked,freezer,5,93
+feta,Dairy,Cooked,fridge,5,4
+salad,Vegetables,Cooked,cupboard,1,0
+banana,Fruit,Cooked,freezer,8,64
+zucchini,Vegetables,Cooked,fridge,5,2
+any Other,Other,Cooked,fridge,3,4
+any Pantry,Pantry,Cooked,freezer,4,79
+mince,Meat & fish,Cooked,freezer,7,111
+fish,Meat & fish,Cooked,fridge,8,2
+pasta,Pantry,Cooked,cupboard,6,0
+ham,Meat & fish,Cooked,fridge,2,5
+salmon,Meat & fish,Cooked,fridge,4,3
+chicken,Meat & fish,Cooked,fridge,4,4
+cheese,Dairy,Cooked,cupboard,4,0
+tomato,Vegetables,Cooked,fridge,2,5
+any Meat & fish,Meat & fish,Cooked,fridge,2,3
+fish,Meat & fish,Cooked,fridge,5,5
+any Dairy,Dairy,Cooked,fridge,6,3
+rice,Pantry,Cooked,fridge,7,1
+carrot,Vegetables,Cooked,fridge,7,3
+feta,Dairy,Cooked,freezer,6,75
+mushroom,Vegetables,Cooked,cupboard,4,0
+berry,Fruit,Cooked,fridge,4,4
+lettuce,Vegetables,Cooked,freezer,5,57
+potato,Vegetables,Cooked,freezer,6,78
+pepper,Vegetables,Cooked,freezer,2,77
+any Meat & fish,Meat & fish,Cooked,cupboard,7,0
+bread,Pantry,Cooked,fridge,6,4
+bread,Pantry,Cooked,fridge,4,4
+pork,Meat & fish,Cooked,fridge,4,4
+egg,Dairy,Cooked,cupboard,3,0
+any Meat & fish,Meat & fish,Cooked,fridge,1,5
+onion,Vegetables,Cooked,freezer,7,85
+milk,Dairy,Cooked,freezer,9,89
+spinach,Vegetables,Cooked,cupboard,5,0
+carrot,Vegetables,Cooked,cupboard,3,0
+ham,Meat & fish,Cooked,fridge,2,5
+any Vegetables,Vegetables,Cooked,fridge,5,2
+milk,Dairy,Cooked,fridge,7,2
+strawberry,Fruit,Cooked,cupboard,4,0
+ham,Meat & fish,Cooked,fridge,7,2
+pork,Meat & fish,Cooked,fridge,5,4
+strawberry,Fruit,Cooked,fridge,5,4
+any Pantry,Pantry,Cooked,fridge,6,3
+butter,Dairy,Cooked,fridge,6,5
+mince,Meat & fish,Cooked,fridge,4,3
+ham,Meat & fish,Cooked,cupboard,4,0
+any Dairy,Dairy,Cooked,freezer,3,61
+pork,Meat & fish,Cooked,fridge,7,3
+strawberry,Fruit,Cooked,fridge,2,3
+tomato,Vegetables,Cooked,fridge,4,5
+spinach,Vegetables,Cooked,fridge,5,3
+cheese,Dairy,Cooked,fridge,5,3
+salmon,Meat & fish,Cooked,freezer,3,97
+milk,Dairy,Cooked,freezer,7,82
+ham,Meat & fish,Cooked,fridge,4,3
+yogurt,Dairy,Cooked,fridge,4,2
+any Fruit,Fruit,Cooked,fridge,4,2
+rice,Pantry,Cooked,fridge,4,1
+mince,Meat & fish,Cooked,fridge,5,3
+zucchini,Vegetables,Cooked,fridge,3,3
+any Meat & fish,Meat & fish,Cooked,fridge,4,3
+egg,Dairy,Cooked,freezer,7,81
+butter,Dairy,Cooked,fridge,8,2
+salmon,Meat & fish,Cooked,cupboard,4,0
+berry,Fruit,Cooked,fridge,5,3
+lettuce,Vegetables,Cooked,cupboard,6,0
+cheese,Dairy,Cooked,cupboard,1,0
+ham,Meat & fish,Cooked,fridge,5,3
+salmon,Meat & fish,Cooked,fridge,6,3
+rice,Pantry,Cooked,fridge,7,1
+potato,Vegetables,Cooked,fridge,4,5
+apple,Fruit,Cooked,fridge,9,2
+lemon,Fruit,Cooked,cupboard,4,0
+feta,Dairy,Cooked,fridge,4,3
+tomato,Vegetables,Cooked,fridge,3,3
+zucchini,Vegetables,Cooked,cupboard,4,0
+strawberry,Fruit,Cooked,fridge,5,4
+lettuce,Vegetables,Cooked,fridge,6,3
+spinach,Vegetables,Cooked,freezer,8,56
+cucumber,Vegetables,Cooked,fridge,2,4
+zucchini,Vegetables,Cooked,fridge,6,3
+milk,Dairy,Cooked,fridge,6,3
+mince,Meat & fish,Cooked,freezer,3,118
+fish,Meat & fish,Cooked,fridge,5,5
+milk,Dairy,Cooked,freezer,2,47
+ham,Meat & fish,Cooked,fridge,4,4
+any Vegetables,Vegetables,Cooked,fridge,3,4
+bread,Pantry,Cooked,cupboard,5,0
+salad,Vegetables,Cooked,freezer,3,62
+salad,Vegetables,Cooked,freezer,7,57
+any Fruit,Fruit,Cooked,freezer,5,67
+rice,Pantry,Cooked,freezer,6,77
+egg,Dairy,Cooked,fridge,5,6
+lettuce,Vegetables,Cooked,fridge,7,3
+any Pantry,Pantry,Cooked,freezer,2,98
+butter,Dairy,Cooked,fridge,7,2
+fish,Meat & fish,Cooked,cupboard,5,0
+mushroom,Vegetables,Cooked,fridge,2,4
+bread,Pantry,Cooked,fridge,2,3
+salmon,Meat & fish,Cooked,fridge,5,3
+carrot,Vegetables,Cooked,freezer,5,66
+any Dairy,Dairy,Cooked,fridge,5,4
+apple,Fruit,Cooked,fridge,4,3
+mushroom,Vegetables,Cooked,fridge,3,5
+salad,Vegetables,Cooked,fridge,4,5
+cucumber,Vegetables,Cooked,fridge,4,4
+any Dairy,Dairy,Cooked,fridge,3,4
+any Meat & fish,Meat & fish,Cooked,fridge,7,2
+any Other,Other,Cooked,freezer,4,59
+tomato,Vegetables,Cooked,freezer,7,72
+chicken,Meat & fish,Cooked,cupboard,6,0
+pork,Meat & fish,Cooked,freezer,2,92
+onion,Vegetables,Cooked,fridge,5,3
+any Meat & fish,Meat & fish,Cooked,fridge,3,3
+pork,Meat & fish,Cooked,cupboard,4,0
+mushroom,Vegetables,Cooked,fridge,5,3
+salmon,Meat & fish,Cooked,freezer,4,48
+mince,Meat & fish,Cooked,cupboard,5,0
+fish,Meat & fish,Cooked,fridge,6,3
+feta,Dairy,Cooked,cupboard,6,0
+mushroom,Vegetables,Cooked,freezer,3,58
+pepper,Vegetables,Cooked,fridge,4,5
+strawberry,Fruit,Cooked,cupboard,5,0
+pasta,Pantry,Cooked,fridge,5,4
+any Meat & fish,Meat & fish,Cooked,fridge,4,2
+feta,Dairy,Cooked,freezer,2,59
+yogurt,Dairy,Cooked,fridge,3,4
+beef,Meat & fish,Cooked,fridge,7,2
+any Vegetables,Vegetables,Cooked,freezer,3,63
+chicken,Meat & fish,Cooked,freezer,6,54
+ham,Meat & fish,Cooked,fridge,2,4
+strawberry,Fruit,Cooked,fridge,4,5
+yogurt,Dairy,Cooked,fridge,7,3
+yogurt,Dairy,Cooked,fridge,4,3
+any Pantry,Pantry,Cooked,cupboard,6,0
+zucchini,Vegetables,Cooked,freezer,4,75
+salmon,Meat & fish,Cooked,fridge,2,3
+yogurt,Dairy,Cooked,cupboard,4,0
+any Pantry,Pantry,Cooked,fridge,5,3
+rice,Pantry,Cooked,fridge,3,1
+salad,Vegetables,Cooked,fridge,5,4
+cheese,Dairy,Cooked,fridge,6,3
+zucchini,Vegetables,Cooked,freezer,7,57
+any Meat & fish,Meat & fish,Cooked,fridge,4,3
+beef,Meat & fish,Cooked,fridge,4,4
+spinach,Vegetables,Cooked,freezer,1,78
+banana,Fruit,Cooked,cupboard,2,0
+carrot,Vegetables,Cooked,cupboard,6,0
+salad,Vegetables,Cooked,cupboard,1,0
+berry,Fruit,Cooked,fridge,3,3
+any Dairy,Dairy,Cooked,fridge,6,4
+any Pantry,Pantry,Cooked,fridge,4,4
+salmon,Meat & fish,Cooked,freezer,3,78
+spinach,Vegetables,Cooked,fridge,7,2
+strawberry,Fruit,Cooked,fridge,5,2
+fish,Meat & fish,Cooked,fridge,2,3
+mushroom,Vegetables,Cooked,freezer,2,93
+tomato,Vegetables,Cooked,fridge,6,2
+salad,Vegetables,Cooked,cupboard,4,0
+yogurt,Dairy,Cooked,freezer,6,80
+any Dairy,Dairy,Cooked,cupboard,3,0
+salmon,Meat & fish,Cooked,fridge,5,5
+pepper,Vegetables,Cooked,fridge,7,4
+fish,Meat & fish,Cooked,cupboard,7,0
+zucchini,Vegetables,Cooked,cupboard,9,0
+cucumber,Vegetables,Cooked,cupboard,4,0
+berry,Fruit,Cooked,cupboard,4,0
+potato,Vegetables,Cooked,fridge,5,4
+any Vegetables,Vegetables,Cooked,freezer,3,69
+salmon,Meat & fish,Cooked,fridge,2,6
+mince,Meat & fish,Cooked,freezer,4,58
+any Dairy,Dairy,Cooked,cupboard,3,0
+milk,Dairy,Cooked,freezer,5,59
+rice,Pantry,Cooked,cupboard,4,0
+yogurt,Dairy,Cooked,freezer,6,55
+spinach,Vegetables,Cooked,cupboard,5,0
+chicken,Meat & fish,Cooked,fridge,5,4
+salad,Vegetables,Cooked,fridge,3,5
+any Pantry,Pantry,Cooked,fridge,2,3
+lettuce,Vegetables,Cooked,fridge,3,4
+mince,Meat & fish,Cooked,fridge,6,3
+cheese,Dairy,Cooked,freezer,5,78
+pork,Meat & fish,Cooked,cupboard,5,0
+milk,Dairy,Cooked,fridge,6,4
+any Dairy,Dairy,Cooked,fridge,4,4
+beef,Meat & fish,Cooked,fridge,2,6
+strawberry,Fruit,Cooked,fridge,5,4
+potato,Vegetables,Cooked,fridge,6,3
+onion,Vegetables,Cooked,cupboard,4,0
+any Pantry,Pantry,Cooked,fridge,3,4
+ham,Meat & fish,Cooked,cupboard,5,0
+spinach,Vegetables,Cooked,fridge,5,3
+apple,Fruit,Cooked,fridge,3,3
+beef,Meat & fish,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,fridge,2,3
+milk,Dairy,Cooked,cupboard,5,0
+cucumber,Vegetables,Cooked,freezer,2,69
+potato,Vegetables,Cooked,cupboard,5,0
+egg,Dairy,Cooked,fridge,7,3
+feta,Dairy,Cooked,cupboard,7,0
+salmon,Meat & fish,Cooked,cupboard,8,0
+any Other,Other,Cooked,fridge,7,3
+chicken,Meat & fish,Cooked,fridge,4,3
+mushroom,Vegetables,Cooked,fridge,7,4
+apple,Fruit,Cooked,freezer,6,124
+carrot,Vegetables,Cooked,fridge,3,6
+pepper,Vegetables,Cooked,fridge,5,3
+milk,Dairy,Cooked,cupboard,4,0
+bread,Pantry,Cooked,cupboard,5,0
+chicken,Meat & fish,Cooked,fridge,6,3
+banana,Fruit,Cooked,cupboard,7,0
+cheese,Dairy,Cooked,cupboard,5,0
+pork,Meat & fish,Cooked,freezer,9,61
+butter,Dairy,Cooked,fridge,5,3
+potato,Vegetables,Cooked,fridge,4,5
+any Meat & fish,Meat & fish,Cooked,fridge,6,5
+tomato,Vegetables,Cooked,freezer,3,117
+rice,Pantry,Cooked,fridge,1,1
+cucumber,Vegetables,Cooked,freezer,1,79
+any Dairy,Dairy,Cooked,fridge,7,3
+pepper,Vegetables,Cooked,freezer,1,50
+zucchini,Vegetables,Cooked,fridge,4,5
+any Other,Other,Cooked,cupboard,4,0
+onion,Vegetables,Cooked,fridge,5,3
+onion,Vegetables,Cooked,fridge,4,3
+milk,Dairy,Cooked,freezer,4,93
+spinach,Vegetables,Cooked,fridge,1,4
+mince,Meat & fish,Cooked,freezer,3,89
+any Meat & fish,Meat & fish,Cooked,freezer,1,72
+salad,Vegetables,Cooked,fridge,6,2
+cheese,Dairy,Cooked,freezer,6,64
+any Meat & fish,Meat & fish,Cooked,fridge,4,3
+apple,Fruit,Cooked,freezer,4,88
+any Vegetables,Vegetables,Cooked,fridge,6,3
+any Vegetables,Vegetables,Cooked,fridge,4,3
+ham,Meat & fish,Cooked,fridge,6,3
+lettuce,Vegetables,Cooked,freezer,6,73
+egg,Dairy,Cooked,cupboard,3,0
+any Pantry,Pantry,Cooked,cupboard,4,0
+feta,Dairy,Cooked,fridge,2,3
+spinach,Vegetables,Cooked,fridge,7,3
+any Other,Other,Cooked,fridge,1,5
+rice,Pantry,Cooked,fridge,4,1
+apple,Fruit,Cooked,cupboard,4,0
+pork,Meat & fish,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,cupboard,6,0
+pepper,Vegetables,Cooked,fridge,4,4
+cheese,Dairy,Cooked,fridge,6,2
+banana,Fruit,Cooked,fridge,5,4
+cheese,Dairy,Cooked,fridge,5,3
+rice,Pantry,Cooked,fridge,5,1
+any Fruit,Fruit,Cooked,fridge,3,4
+potato,Vegetables,Cooked,freezer,8,108
+pepper,Vegetables,Cooked,fridge,1,7
+cucumber,Vegetables,Cooked,fridge,2,7
+spinach,Vegetables,Cooked,fridge,3,4
+any Meat & fish,Meat & fish,Cooked,fridge,6,3
+milk,Dairy,Cooked,cupboard,6,0
+any Meat & fish,Meat & fish,Cooked,cupboard,4,0
+mince,Meat & fish,Cooked,freezer,5,72
+bread,Pantry,Cooked,fridge,6,3
+cheese,Dairy,Cooked,cupboard,8,0
+berry,Fruit,Cooked,cupboard,6,0
+potato,Vegetables,Cooked,cupboard,3,0
+lemon,Fruit,Cooked,freezer,8,89
+rice,Pantry,Cooked,cupboard,6,0
+pepper,Vegetables,Cooked,fridge,5,4
+bread,Pantry,Cooked,cupboard,2,0
+salad,Vegetables,Cooked,fridge,4,4
+rice,Pantry,Cooked,fridge,3,1
+mushroom,Vegetables,Cooked,fridge,5,3
+fish,Meat & fish,Cooked,fridge,2,3
+any Pantry,Pantry,Cooked,fridge,6,3
+yogurt,Dairy,Cooked,cupboard,6,0
+cheese,Dairy,Cooked,freezer,4,76
+any Meat & fish,Meat & fish,Cooked,fridge,6,3
+lemon,Fruit,Cooked,freezer,4,58
+banana,Fruit,Cooked,freezer,3,82
+any Fruit,Fruit,Cooked,fridge,4,3
+pepper,Vegetables,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,cupboard,3,0
+zucchini,Vegetables,Cooked,fridge,5,4
+pasta,Pantry,Cooked,fridge,4,3
+any Pantry,Pantry,Cooked,fridge,6,3
+beef,Meat & fish,Cooked,cupboard,9,0
+lettuce,Vegetables,Cooked,fridge,6,2
+tomato,Vegetables,Cooked,fridge,4,4
+any Dairy,Dairy,Cooked,fridge,4,4
+feta,Dairy,Cooked,cupboard,3,0
+rice,Pantry,Cooked,fridge,3,2
+spinach,Vegetables,Cooked,fridge,5,3
+pasta,Pantry,Cooked,fridge,2,3
+onion,Vegetables,Cooked,fridge,5,5
+rice,Pantry,Cooked,freezer,2,93
+carrot,Vegetables,Cooked,freezer,3,66
+milk,Dairy,Cooked,fridge,5,3
+pasta,Pantry,Cooked,freezer,3,92
+mushroom,Vegetables,Cooked,fridge,5,3
+beef,Meat & fish,Cooked,cupboard,8,0
+strawberry,Fruit,Cooked,fridge,4,5
+berry,Fruit,Cooked,fridge,5,4
+butter,Dairy,Cooked,freezer,5,80
+banana,Fruit,Cooked,fridge,6,3
+pepper,Vegetables,Cooked,cupboard,2,0
+lettuce,Vegetables,Cooked,fridge,3,5
+strawberry,Fruit,Cooked,fridge,5,3
+salmon,Meat & fish,Cooked,fridge,4,3
+butter,Dairy,Cooked,fridge,7,3
+yogurt,Dairy,Cooked,fridge,7,2
+any Fruit,Fruit,Cooked,fridge,4,3
+beef,Meat & fish,Cooked,cupboard,6,0
+any Fruit,Fruit,Cooked,freezer,4,68
+any Dairy,Dairy,Cooked,freezer,6,84
+any Meat & fish,Meat & fish,Cooked,fridge,3,4
+pepper,Vegetables,Cooked,fridge,7,2
+milk,Dairy,Cooked,cupboard,1,0
+pork,Meat & fish,Cooked,fridge,5,3
+berry,Fruit,Cooked,freezer,5,63
+any Fruit,Fruit,Cooked,fridge,5,3
+potato,Vegetables,Cooked,cupboard,4,0
+carrot,Vegetables,Cooked,fridge,9,2
+any Other,Other,Cooked,fridge,3,4
+spinach,Vegetables,Cooked,freezer,5,103
+ham,Meat & fish,Cooked,cupboard,2,0
+rice,Pantry,Cooked,freezer,5,76
+cucumber,Vegetables,Cooked,cupboard,5,0
+pepper,Vegetables,Cooked,fridge,6,3
+zucchini,Vegetables,Cooked,cupboard,3,0
+pepper,Vegetables,Cooked,fridge,2,4
+any Fruit,Fruit,Cooked,fridge,3,4
+spinach,Vegetables,Cooked,cupboard,4,0
+cucumber,Vegetables,Cooked,freezer,1,104
+cucumber,Vegetables,Cooked,fridge,4,5
+pepper,Vegetables,Cooked,cupboard,6,0
+butter,Dairy,Cooked,fridge,4,5
+carrot,Vegetables,Cooked,fridge,1,3
+yogurt,Dairy,Cooked,fridge,6,3
+pepper,Vegetables,Cooked,freezer,8,49
+milk,Dairy,Cooked,cupboard,3,0
+any Dairy,Dairy,Cooked,cupboard,5,0
+any Vegetables,Vegetables,Cooked,fridge,4,3
+lemon,Fruit,Cooked,fridge,6,2
+yogurt,Dairy,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,fridge,6,5
+lemon,Fruit,Cooked,cupboard,3,0
+lettuce,Vegetables,Cooked,freezer,5,78
+pasta,Pantry,Cooked,freezer,3,86
+lettuce,Vegetables,Cooked,fridge,7,2
+mushroom,Vegetables,Cooked,fridge,2,3
+tomato,Vegetables,Cooked,fridge,5,3
+berry,Fruit,Cooked,cupboard,7,0
+apple,Fruit,Cooked,freezer,4,77
+salad,Vegetables,Cooked,fridge,4,4
+butter,Dairy,Cooked,freezer,6,102
+strawberry,Fruit,Cooked,cupboard,5,0
+bread,Pantry,Cooked,fridge,3,3
+milk,Dairy,Cooked,fridge,4,5
+any Fruit,Fruit,Cooked,fridge,3,5
+mince,Meat & fish,Cooked,cupboard,5,0
+cheese,Dairy,Cooked,fridge,4,3
+salmon,Meat & fish,Cooked,fridge,4,5
+milk,Dairy,Cooked,fridge,3,4
+rice,Pantry,Cooked,freezer,2,72
+any Dairy,Dairy,Cooked,fridge,3,4
+ham,Meat & fish,Cooked,fridge,3,5
+milk,Dairy,Cooked,cupboard,6,0
+ham,Meat & fish,Cooked,fridge,5,3
+onion,Vegetables,Cooked,fridge,8,3
+ham,Meat & fish,Cooked,fridge,3,3
+cucumber,Vegetables,Cooked,fridge,3,5
+tomato,Vegetables,Cooked,fridge,1,4
+beef,Meat & fish,Cooked,fridge,5,4
+lettuce,Vegetables,Cooked,fridge,7,2
+chicken,Meat & fish,Cooked,cupboard,5,0
+lettuce,Vegetables,Cooked,freezer,2,80
+any Pantry,Pantry,Cooked,cupboard,7,0
+banana,Fruit,Cooked,fridge,6,3
+rice,Pantry,Cooked,freezer,1,54
+any Vegetables,Vegetables,Cooked,freezer,6,57
+any Dairy,Dairy,Cooked,cupboard,1,0
+onion,Vegetables,Cooked,fridge,5,4
+banana,Fruit,Cooked,freezer,7,82
+chicken,Meat & fish,Cooked,fridge,5,2
+any Other,Other,Cooked,fridge,3,4
+butter,Dairy,Cooked,fridge,5,2
+mince,Meat & fish,Cooked,fridge,5,2
+ham,Meat & fish,Cooked,cupboard,6,0
+beef,Meat & fish,Cooked,fridge,7,3
+rice,Pantry,Cooked,fridge,5,1
+tomato,Vegetables,Cooked,fridge,8,2
+mince,Meat & fish,Cooked,cupboard,7,0
+mince,Meat & fish,Cooked,fridge,5,3
+apple,Fruit,Cooked,fridge,6,4
+berry,Fruit,Cooked,fridge,2,4
+butter,Dairy,Cooked,fridge,3,5
+spinach,Vegetables,Cooked,fridge,3,2
+apple,Fruit,Cooked,cupboard,7,0
+cucumber,Vegetables,Cooked,cupboard,2,0
+spinach,Vegetables,Cooked,fridge,5,4
+mushroom,Vegetables,Cooked,freezer,7,80
+pepper,Vegetables,Cooked,fridge,4,4
+ham,Meat & fish,Cooked,cupboard,6,0
+cheese,Dairy,Cooked,fridge,4,4
+berry,Fruit,Cooked,fridge,5,5
+potato,Vegetables,Cooked,fridge,3,5
+any Meat & fish,Meat & fish,Cooked,freezer,5,101
+ham,Meat & fish,Cooked,fridge,4,3
+egg,Dairy,Cooked,cupboard,3,0
+banana,Fruit,Cooked,fridge,1,4
+rice,Pantry,Cooked,fridge,5,1
+onion,Vegetables,Cooked,cupboard,6,0
+any Vegetables,Vegetables,Cooked,cupboard,4,0
+banana,Fruit,Cooked,freezer,7,88
+ham,Meat & fish,Cooked,fridge,3,3
+strawberry,Fruit,Cooked,fridge,5,4
+any Vegetables,Vegetables,Cooked,fridge,8,2
+cheese,Dairy,Cooked,fridge,5,3
+salad,Vegetables,Cooked,fridge,2,4
+pork,Meat & fish,Cooked,fridge,5,3
+any Meat & fish,Meat & fish,Cooked,fridge,7,3
+any Dairy,Dairy,Cooked,freezer,4,82
+pork,Meat & fish,Cooked,fridge,4,5
+berry,Fruit,Cooked,freezer,1,51
+feta,Dairy,Cooked,fridge,5,3
+any Vegetables,Vegetables,Cooked,cupboard,2,0
+any Meat & fish,Meat & fish,Cooked,fridge,4,4
+pork,Meat & fish,Cooked,freezer,5,70
+carrot,Vegetables,Cooked,fridge,2,3
+lemon,Fruit,Cooked,fridge,7,2
+banana,Fruit,Cooked,fridge,8,2
+feta,Dairy,Cooked,fridge,2,3
+spinach,Vegetables,Cooked,freezer,6,82
+feta,Dairy,Cooked,fridge,6,3
+beef,Meat & fish,Cooked,cupboard,3,0
+carrot,Vegetables,Cooked,fridge,5,4
+strawberry,Fruit,Cooked,fridge,3,4
+spinach,Vegetables,Cooked,fridge,6,3
+zucchini,Vegetables,Cooked,freezer,7,63
+cheese,Dairy,Cooked,fridge,3,4
+feta,Dairy,Cooked,cupboard,6,0
+any Fruit,Fruit,Cooked,freezer,4,97
+onion,Vegetables,Cooked,cupboard,8,0
+lemon,Fruit,Cooked,freezer,2,75
+any Dairy,Dairy,Cooked,cupboard,5,0
+any Pantry,Pantry,Cooked,fridge,3,4
+apple,Fruit,Cooked,fridge,5,4
+salad,Vegetables,Cooked,fridge,3,4
+carrot,Vegetables,Cooked,fridge,4,5
+spinach,Vegetables,Cooked,fridge,3,3
+butter,Dairy,Cooked,fridge,3,4
+salmon,Meat & fish,Cooked,fridge,4,4
+any Meat & fish,Meat & fish,Cooked,cupboard,2,0
+lemon,Fruit,Cooked,fridge,5,4
+banana,Fruit,Cooked,fridge,4,4
+cucumber,Vegetables,Cooked,cupboard,4,0
+ham,Meat & fish,Cooked,fridge,1,3
+tomato,Vegetables,Cooked,cupboard,4,0
+mushroom,Vegetables,Cooked,freezer,4,71
+bread,Pantry,Cooked,fridge,10,2
+pork,Meat & fish,Cooked,freezer,5,61
+ham,Meat & fish,Cooked,fridge,4,3
+potato,Vegetables,Cooked,cupboard,6,0
+cucumber,Vegetables,Cooked,fridge,5,3
+mince,Meat & fish,Cooked,cupboard,5,0
+pepper,Vegetables,Cooked,freezer,3,83
+pepper,Vegetables,Cooked,freezer,5,60
+ham,Meat & fish,Cooked,fridge,2,4
+lettuce,Vegetables,Cooked,cupboard,5,0
+any Pantry,Pantry,Cooked,fridge,5,2
+milk,Dairy,Cooked,freezer,5,83
+banana,Fruit,Cooked,freezer,6,62
+lettuce,Vegetables,Cooked,fridge,6,2
+ham,Meat & fish,Cooked,fridge,2,4
+bread,Pantry,Cooked,fridge,6,3
+egg,Dairy,Cooked,fridge,5,3
+onion,Vegetables,Cooked,freezer,6,85
+apple,Fruit,Cooked,fridge,4,4
+bread,Pantry,Cooked,fridge,5,3
+tomato,Vegetables,Cooked,cupboard,3,0
+any Vegetables,Vegetables,Cooked,fridge,4,5
+mince,Meat & fish,Cooked,fridge,7,3
+feta,Dairy,Cooked,fridge,8,2
+pork,Meat & fish,Cooked,fridge,3,2
+rice,Pantry,Cooked,cupboard,6,0
+fish,Meat & fish,Cooked,fridge,4,3
+pepper,Vegetables,Cooked,freezer,4,47
+chicken,Meat & fish,Cooked,fridge,5,4
+egg,Dairy,Cooked,fridge,4,5
+banana,Fruit,Cooked,freezer,3,70
+egg,Dairy,Cooked,fridge,3,3
+tomato,Vegetables,Cooked,fridge,3,5
+chicken,Meat & fish,Cooked,cupboard,6,0
+ham,Meat & fish,Cooked,cupboard,5,0
+any Vegetables,Vegetables,Cooked,fridge,4,3
+mince,Meat & fish,Cooked,fridge,4,3
+any Other,Other,Cooked,cupboard,5,0
+butter,Dairy,Cooked,fridge,3,5
+bread,Pantry,Cooked,fridge,7,2
+pepper,Vegetables,Cooked,cupboard,3,0
+bread,Pantry,Cooked,fridge,4,3
+lemon,Fruit,Cooked,fridge,3,5
+lettuce,Vegetables,Cooked,fridge,4,2
+pepper,Vegetables,Cooked,fridge,6,4
+berry,Fruit,Cooked,fridge,4,3
+mince,Meat & fish,Cooked,cupboard,7,0
+fish,Meat & fish,Cooked,cupboard,5,0
+cheese,Dairy,Cooked,cupboard,5,0
+milk,Dairy,Cooked,cupboard,5,0
+rice,Pantry,Cooked,fridge,2,1
+spinach,Vegetables,Cooked,freezer,6,71
+mince,Meat & fish,Cooked,fridge,6,3
+cheese,Dairy,Cooked,cupboard,1,0
+any Vegetables,Vegetables,Cooked,fridge,8,2
+ham,Meat & fish,Cooked,fridge,3,4
+pasta,Pantry,Cooked,fridge,7,2
+lettuce,Vegetables,Cooked,cupboard,4,0
+yogurt,Dairy,Cooked,fridge,7,2
+butter,Dairy,Cooked,fridge,7,2
+bread,Pantry,Cooked,cupboard,7,0
+mince,Meat & fish,Cooked,freezer,5,96
+yogurt,Dairy,Cooked,cupboard,5,0
+any Pantry,Pantry,Cooked,fridge,4,6
+any Fruit,Fruit,Cooked,fridge,3,4
+pasta,Pantry,Cooked,fridge,2,3
+yogurt,Dairy,Cooked,fridge,2,5
+lemon,Fruit,Cooked,fridge,5,3
+any Other,Other,Cooked,fridge,2,5
+pepper,Vegetables,Cooked,fridge,4,4
+rice,Pantry,Cooked,fridge,9,1
+bread,Pantry,Cooked,fridge,3,3
+milk,Dairy,Cooked,cupboard,5,0
+butter,Dairy,Cooked,cupboard,5,0
+carrot,Vegetables,Cooked,fridge,3,4
+bread,Pantry,Cooked,fridge,5,3
+carrot,Vegetables,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,fridge,4,5
+any Dairy,Dairy,Cooked,cupboard,2,0
+egg,Dairy,Cooked,freezer,6,68
+carrot,Vegetables,Cooked,freezer,4,92
+any Vegetables,Vegetables,Cooked,cupboard,5,0
+salad,Vegetables,Cooked,fridge,5,4
+salad,Vegetables,Cooked,cupboard,5,0
+pepper,Vegetables,Cooked,cupboard,4,0
+any Vegetables,Vegetables,Cooked,fridge,6,2
+rice,Pantry,Cooked,fridge,5,1
+lemon,Fruit,Cooked,fridge,1,4
+chicken,Meat & fish,Cooked,freezer,6,77
+any Fruit,Fruit,Cooked,freezer,4,85
+carrot,Vegetables,Cooked,fridge,3,5
+butter,Dairy,Cooked,cupboard,5,0
+salmon,Meat & fish,Cooked,freezer,4,74
+strawberry,Fruit,Cooked,fridge,8,2
+egg,Dairy,Cooked,fridge,3,3
+any Fruit,Fruit,Cooked,fridge,5,4
+carrot,Vegetables,Cooked,fridge,5,3
+butter,Dairy,Cooked,cupboard,3,0
+butter,Dairy,Cooked,fridge,4,5
+beef,Meat & fish,Cooked,fridge,5,2
+any Other,Other,Cooked,fridge,3,3
+zucchini,Vegetables,Cooked,cupboard,2,0
+any Pantry,Pantry,Cooked,fridge,5,4
+lemon,Fruit,Cooked,freezer,4,70
+beef,Meat & fish,Cooked,fridge,7,3
+zucchini,Vegetables,Cooked,freezer,4,97
+pasta,Pantry,Cooked,fridge,5,3
+onion,Vegetables,Cooked,fridge,2,4
+bread,Pantry,Cooked,freezer,6,94
+onion,Vegetables,Cooked,fridge,5,3
+any Other,Other,Cooked,cupboard,4,0
+apple,Fruit,Cooked,cupboard,5,0
+mushroom,Vegetables,Cooked,cupboard,7,0
+tomato,Vegetables,Cooked,freezer,2,57
+any Other,Other,Cooked,fridge,3,4
+any Fruit,Fruit,Cooked,fridge,3,4
+any Vegetables,Vegetables,Cooked,cupboard,7,0
+pork,Meat & fish,Cooked,cupboard,3,0
+lettuce,Vegetables,Cooked,cupboard,6,0
+carrot,Vegetables,Cooked,fridge,5,3
+beef,Meat & fish,Cooked,fridge,6,3
+bread,Pantry,Cooked,fridge,1,4
+egg,Dairy,Cooked,fridge,3,3
+apple,Fruit,Cooked,fridge,6,2
+salmon,Meat & fish,Cooked,fridge,3,4
+onion,Vegetables,Cooked,fridge,10,2
+carrot,Vegetables,Cooked,fridge,7,2
+any Dairy,Dairy,Cooked,fridge,5,4
+milk,Dairy,Cooked,cupboard,6,0
+any Pantry,Pantry,Cooked,fridge,4,4
+salad,Vegetables,Cooked,fridge,4,5
+rice,Pantry,Cooked,fridge,4,1
+rice,Pantry,Cooked,fridge,5,1
+rice,Pantry,Cooked,cupboard,3,0
+any Pantry,Pantry,Cooked,fridge,2,3
+apple,Fruit,Cooked,fridge,3,4
+any Pantry,Pantry,Cooked,fridge,4,5
+carrot,Vegetables,Cooked,fridge,4,4
+berry,Fruit,Cooked,fridge,4,4
+any Fruit,Fruit,Cooked,fridge,4,4
+banana,Fruit,Cooked,fridge,3,3
+yogurt,Dairy,Cooked,cupboard,2,0
+banana,Fruit,Cooked,fridge,2,3
+cucumber,Vegetables,Cooked,cupboard,6,0
+fish,Meat & fish,Cooked,fridge,2,3
+potato,Vegetables,Cooked,cupboard,4,0
+any Meat & fish,Meat & fish,Cooked,fridge,3,3
+potato,Vegetables,Cooked,fridge,5,2
+pepper,Vegetables,Cooked,fridge,4,3
+carrot,Vegetables,Cooked,freezer,3,72
+mince,Meat & fish,Cooked,freezer,1,100
+egg,Dairy,Cooked,fridge,6,2
+chicken,Meat & fish,Cooked,fridge,5,3
+fish,Meat & fish,Cooked,fridge,1,4
+bread,Pantry,Cooked,fridge,7,4
+any Fruit,Fruit,Cooked,fridge,5,4
+onion,Vegetables,Cooked,fridge,6,2
+mince,Meat & fish,Cooked,fridge,3,4
+any Other,Other,Cooked,fridge,7,3
+carrot,Vegetables,Cooked,fridge,4,5
+butter,Dairy,Cooked,cupboard,7,0
+fish,Meat & fish,Cooked,fridge,5,3
+pepper,Vegetables,Cooked,cupboard,4,0
+milk,Dairy,Cooked,freezer,4,88
+onion,Vegetables,Cooked,cupboard,5,0
+rice,Pantry,Cooked,fridge,8,1
+cucumber,Vegetables,Cooked,freezer,5,94
+any Dairy,Dairy,Cooked,fridge,3,4
+lettuce,Vegetables,Cooked,freezer,3,81
+any Vegetables,Vegetables,Cooked,cupboard,6,0
+banana,Fruit,Cooked,fridge,6,3
+any Pantry,Pantry,Cooked,fridge,5,3
+mushroom,Vegetables,Cooked,fridge,4,4
+pork,Meat & fish,Cooked,fridge,3,3
+mushroom,Vegetables,Cooked,freezer,3,76
+cheese,Dairy,Cooked,fridge,8,2
+chicken,Meat & fish,Cooked,fridge,4,4
+tomato,Vegetables,Cooked,fridge,4,5
+mushroom,Vegetables,Cooked,fridge,4,4
+ham,Meat & fish,Cooked,fridge,3,3
+any Other,Other,Cooked,cupboard,3,0
+berry,Fruit,Cooked,freezer,3,118
+potato,Vegetables,Cooked,fridge,3,3
+mushroom,Vegetables,Cooked,fridge,6,3
+pork,Meat & fish,Cooked,fridge,6,3
+mushroom,Vegetables,Cooked,cupboard,1,0
+ham,Meat & fish,Cooked,fridge,2,5
+lemon,Fruit,Cooked,freezer,7,84
+salad,Vegetables,Cooked,fridge,3,3
+any Dairy,Dairy,Cooked,fridge,5,3
+any Vegetables,Vegetables,Cooked,freezer,5,86
+any Meat & fish,Meat & fish,Cooked,fridge,5,3
+cheese,Dairy,Cooked,fridge,4,5
+any Pantry,Pantry,Cooked,fridge,6,4
+pork,Meat & fish,Cooked,fridge,2,4
+any Meat & fish,Meat & fish,Cooked,fridge,6,3
+butter,Dairy,Cooked,fridge,4,3
+egg,Dairy,Cooked,fridge,3,3
+lettuce,Vegetables,Cooked,fridge,5,4
+pasta,Pantry,Cooked,fridge,3,3
+feta,Dairy,Cooked,cupboard,6,0
+mince,Meat & fish,Cooked,freezer,7,80
+mushroom,Vegetables,Cooked,fridge,3,6
+beef,Meat & fish,Cooked,fridge,7,2
+feta,Dairy,Cooked,cupboard,5,0
+zucchini,Vegetables,Cooked,fridge,6,2
+mushroom,Vegetables,Cooked,fridge,3,3
+yogurt,Dairy,Cooked,fridge,3,4
+ham,Meat & fish,Cooked,cupboard,5,0
+strawberry,Fruit,Cooked,cupboard,2,0
+zucchini,Vegetables,Cooked,fridge,1,5
+mushroom,Vegetables,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,fridge,7,2
+pepper,Vegetables,Cooked,fridge,3,4
+chicken,Meat & fish,Cooked,cupboard,5,0
+any Other,Other,Cooked,fridge,4,5
+any Fruit,Fruit,Cooked,fridge,5,4
+feta,Dairy,Cooked,cupboard,5,0
+apple,Fruit,Cooked,fridge,4,3
+milk,Dairy,Cooked,fridge,7,2
+berry,Fruit,Cooked,fridge,4,3
+fish,Meat & fish,Cooked,fridge,5,3
+lemon,Fruit,Cooked,fridge,3,4
+carrot,Vegetables,Cooked,fridge,6,4
+apple,Fruit,Cooked,fridge,8,2
+lemon,Fruit,Cooked,fridge,3,3
+any Pantry,Pantry,Cooked,fridge,2,3
+pork,Meat & fish,Cooked,fridge,6,3
+banana,Fruit,Cooked,cupboard,2,0
+feta,Dairy,Cooked,fridge,3,4
+bread,Pantry,Cooked,fridge,6,3
+ham,Meat & fish,Cooked,cupboard,7,0
+spinach,Vegetables,Cooked,fridge,4,4
+any Other,Other,Cooked,fridge,4,4
+cucumber,Vegetables,Cooked,fridge,7,3
+rice,Pantry,Cooked,fridge,1,1
+salmon,Meat & fish,Cooked,fridge,2,3
+butter,Dairy,Cooked,cupboard,5,0
+spinach,Vegetables,Cooked,cupboard,3,0
+any Dairy,Dairy,Cooked,fridge,4,3
+any Meat & fish,Meat & fish,Cooked,fridge,5,3
+yogurt,Dairy,Cooked,fridge,2,4
+lettuce,Vegetables,Cooked,cupboard,5,0
+bread,Pantry,Cooked,fridge,4,3
+pork,Meat & fish,Cooked,cupboard,1,0
+any Vegetables,Vegetables,Cooked,fridge,1,3
+cucumber,Vegetables,Cooked,fridge,5,3
+milk,Dairy,Cooked,fridge,7,2
+strawberry,Fruit,Cooked,cupboard,6,0
+bread,Pantry,Cooked,fridge,5,4
+any Pantry,Pantry,Cooked,freezer,6,76
+strawberry,Fruit,Cooked,cupboard,5,0
+fish,Meat & fish,Cooked,fridge,7,2
+any Vegetables,Vegetables,Cooked,freezer,5,111
+pork,Meat & fish,Cooked,fridge,8,2
+potato,Vegetables,Cooked,fridge,7,3
+spinach,Vegetables,Cooked,fridge,1,4
+any Meat & fish,Meat & fish,Cooked,fridge,5,3
+any Pantry,Pantry,Cooked,cupboard,4,0
+banana,Fruit,Cooked,freezer,1,74
+bread,Pantry,Cooked,fridge,8,3
+apple,Fruit,Cooked,fridge,1,3
+apple,Fruit,Cooked,fridge,4,3
+any Fruit,Fruit,Cooked,fridge,4,5
+egg,Dairy,Cooked,fridge,5,2
+pork,Meat & fish,Cooked,fridge,6,4
+any Other,Other,Cooked,fridge,6,3
+berry,Fruit,Cooked,fridge,5,3
+potato,Vegetables,Cooked,freezer,6,144
+lettuce,Vegetables,Cooked,fridge,5,3
+butter,Dairy,Cooked,fridge,4,5
+strawberry,Fruit,Cooked,freezer,6,66
+feta,Dairy,Cooked,cupboard,5,0
+bread,Pantry,Cooked,fridge,4,4
+fish,Meat & fish,Cooked,freezer,4,83
+salmon,Meat & fish,Cooked,cupboard,5,0
+feta,Dairy,Cooked,fridge,4,7
+cheese,Dairy,Cooked,fridge,6,4
+banana,Fruit,Cooked,cupboard,5,0
+any Meat & fish,Meat & fish,Cooked,fridge,5,3
+pasta,Pantry,Cooked,fridge,2,4
+any Other,Other,Cooked,freezer,5,52
+any Fruit,Fruit,Cooked,fridge,1,4
+any Meat & fish,Meat & fish,Cooked,fridge,4,4
+carrot,Vegetables,Cooked,fridge,2,3
+cucumber,Vegetables,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,cupboard,6,0
+salmon,Meat & fish,Cooked,fridge,2,4
+tomato,Vegetables,Cooked,fridge,4,5
+lemon,Fruit,Cooked,fridge,4,4
+any Vegetables,Vegetables,Cooked,cupboard,7,0
+lettuce,Vegetables,Cooked,freezer,4,65
+apple,Fruit,Cooked,fridge,2,4
+feta,Dairy,Cooked,fridge,3,4
+egg,Dairy,Cooked,fridge,6,2
+onion,Vegetables,Cooked,fridge,4,4
+yogurt,Dairy,Cooked,fridge,3,3
+chicken,Meat & fish,Cooked,cupboard,4,0
+zucchini,Vegetables,Cooked,cupboard,7,0
+milk,Dairy,Cooked,fridge,5,5
+lemon,Fruit,Cooked,cupboard,4,0
+any Fruit,Fruit,Cooked,fridge,7,4
+pasta,Pantry,Cooked,fridge,3,4
+berry,Fruit,Cooked,fridge,4,4
+feta,Dairy,Cooked,freezer,3,78
+lettuce,Vegetables,Cooked,fridge,7,2
+onion,Vegetables,Cooked,fridge,6,4
+pepper,Vegetables,Cooked,cupboard,3,0
+mushroom,Vegetables,Cooked,fridge,5,3
+butter,Dairy,Cooked,freezer,8,49
+any Meat & fish,Meat & fish,Cooked,freezer,4,68
+any Meat & fish,Meat & fish,Cooked,fridge,3,3
+any Pantry,Pantry,Cooked,fridge,2,4
+any Dairy,Dairy,Cooked,freezer,6,80
+bread,Pantry,Cooked,fridge,4,4
+strawberry,Fruit,Cooked,freezer,5,70
+cucumber,Vegetables,Cooked,cupboard,4,0
+carrot,Vegetables,Cooked,cupboard,2,0
+pepper,Vegetables,Cooked,fridge,7,3
+fish,Meat & fish,Cooked,fridge,3,4
+any Other,Other,Cooked,cupboard,2,0
+any Fruit,Fruit,Cooked,cupboard,4,0
+salmon,Meat & fish,Cooked,fridge,4,5
+spinach,Vegetables,Cooked,cupboard,4,0
+mince,Meat & fish,Cooked,fridge,2,4
+salmon,Meat & fish,Cooked,fridge,4,5
+yogurt,Dairy,Cooked,fridge,2,4
+onion,Vegetables,Cooked,fridge,7,2
+any Other,Other,Cooked,fridge,4,4
+lemon,Fruit,Cooked,cupboard,3,0
+butter,Dairy,Cooked,freezer,3,66
+spinach,Vegetables,Cooked,freezer,3,102
+pepper,Vegetables,Cooked,freezer,7,79
+any Pantry,Pantry,Cooked,cupboard,5,0
+butter,Dairy,Cooked,fridge,8,3
+banana,Fruit,Cooked,cupboard,2,0
+any Dairy,Dairy,Cooked,cupboard,1,0
+any Other,Other,Cooked,fridge,4,6
+spinach,Vegetables,Cooked,freezer,7,75
+salad,Vegetables,Cooked,fridge,9,2
+any Vegetables,Vegetables,Cooked,freezer,4,80
+bread,Pantry,Cooked,fridge,5,3
+bread,Pantry,Cooked,fridge,3,4
+butter,Dairy,Cooked,fridge,5,3
+butter,Dairy,Cooked,cupboard,5,0
+ham,Meat & fish,Cooked,fridge,5,2
+chicken,Meat & fish,Cooked,cupboard,5,0
+butter,Dairy,Cooked,fridge,6,2
+berry,Fruit,Cooked,fridge,6,3
+pork,Meat & fish,Cooked,fridge,5,3
+egg,Dairy,Cooked,fridge,6,2
+banana,Fruit,Cooked,fridge,3,3
+yogurt,Dairy,Cooked,fridge,1,4
+any Other,Other,Cooked,fridge,5,3
+any Other,Other,Cooked,fridge,5,3
+chicken,Meat & fish,Cooked,freezer,4,79
+pork,Meat & fish,Cooked,fridge,4,4
+strawberry,Fruit,Cooked,cupboard,4,0
+any Dairy,Dairy,Cooked,cupboard,3,0
+cucumber,Vegetables,Cooked,freezer,3,74
+berry,Fruit,Cooked,fridge,4,3
+apple,Fruit,Cooked,cupboard,8,0
+berry,Fruit,Cooked,fridge,1,3
+strawberry,Fruit,Cooked,cupboard,4,0
+pepper,Vegetables,Cooked,fridge,2,3
+rice,Pantry,Cooked,freezer,1,66
+beef,Meat & fish,Cooked,cupboard,4,0
+salmon,Meat & fish,Cooked,fridge,6,2
+apple,Fruit,Cooked,freezer,4,58
+beef,Meat & fish,Cooked,fridge,2,3
+lemon,Fruit,Cooked,cupboard,4,0
+rice,Pantry,Cooked,fridge,6,1
+cucumber,Vegetables,Cooked,freezer,3,71
+banana,Fruit,Cooked,cupboard,6,0
+any Other,Other,Cooked,freezer,5,46
+milk,Dairy,Cooked,fridge,4,4
+potato,Vegetables,Cooked,freezer,4,89
+pasta,Pantry,Cooked,fridge,4,3
+berry,Fruit,Cooked,cupboard,2,0
+lemon,Fruit,Cooked,fridge,8,3
+carrot,Vegetables,Cooked,fridge,7,3
+any Vegetables,Vegetables,Cooked,fridge,4,4
+feta,Dairy,Cooked,freezer,6,69
+butter,Dairy,Cooked,fridge,6,2
+pasta,Pantry,Cooked,fridge,2,3
+carrot,Vegetables,Cooked,fridge,7,3
+mince,Meat & fish,Cooked,fridge,5,3
+any Other,Other,Cooked,cupboard,6,0
+cheese,Dairy,Cooked,fridge,4,4
+fish,Meat & fish,Cooked,fridge,4,4
+salad,Vegetables,Cooked,freezer,5,84
+any Dairy,Dairy,Cooked,freezer,1,72
+chicken,Meat & fish,Cooked,cupboard,5,0
+any Meat & fish,Meat & fish,Cooked,fridge,3,4
+any Fruit,Fruit,Cooked,fridge,4,4
+any Fruit,Fruit,Cooked,fridge,2,3
+fish,Meat & fish,Cooked,cupboard,8,0
+butter,Dairy,Cooked,fridge,3,4
+cheese,Dairy,Cooked,freezer,4,75
+yogurt,Dairy,Cooked,freezer,6,58
+pasta,Pantry,Cooked,fridge,5,4
+feta,Dairy,Cooked,fridge,4,5
+berry,Fruit,Cooked,cupboard,6,0
+onion,Vegetables,Cooked,cupboard,1,0
+apple,Fruit,Cooked,fridge,2,3
+rice,Pantry,Cooked,fridge,3,2
+any Dairy,Dairy,Cooked,fridge,3,3
+pasta,Pantry,Cooked,fridge,6,2
+milk,Dairy,Cooked,fridge,6,2
+onion,Vegetables,Cooked,freezer,3,80
+ham,Meat & fish,Cooked,fridge,2,3
+pork,Meat & fish,Cooked,fridge,3,4
+any Other,Other,Cooked,fridge,3,3
+spinach,Vegetables,Cooked,fridge,4,3
+apple,Fruit,Cooked,freezer,1,56
+apple,Fruit,Cooked,cupboard,5,0
+fish,Meat & fish,Cooked,freezer,4,90
+spinach,Vegetables,Cooked,fridge,4,4
+any Meat & fish,Meat & fish,Cooked,freezer,7,60
+any Fruit,Fruit,Cooked,cupboard,2,0
+any Fruit,Fruit,Cooked,fridge,3,3
+cheese,Dairy,Cooked,freezer,4,83
+milk,Dairy,Cooked,cupboard,5,0
+mince,Meat & fish,Cooked,cupboard,4,0
+cucumber,Vegetables,Cooked,fridge,1,4
+beef,Meat & fish,Cooked,freezer,4,86
+bread,Pantry,Cooked,freezer,3,80
+apple,Fruit,Cooked,cupboard,3,0
+butter,Dairy,Cooked,freezer,5,67
+salmon,Meat & fish,Cooked,freezer,2,83
+pasta,Pantry,Cooked,freezer,3,78
+tomato,Vegetables,Cooked,cupboard,2,0
+potato,Vegetables,Cooked,freezer,4,84
+salad,Vegetables,Cooked,fridge,6,4
+fish,Meat & fish,Cooked,cupboard,2,0
+pork,Meat & fish,Cooked,fridge,4,4
+lettuce,Vegetables,Cooked,freezer,6,52
+beef,Meat & fish,Cooked,freezer,4,93
+chicken,Meat & fish,Cooked,fridge,7,3
+butter,Dairy,Cooked,fridge,6,3
+any Other,Other,Cooked,fridge,4,4
+any Vegetables,Vegetables,Cooked,fridge,4,3
+zucchini,Vegetables,Cooked,fridge,3,4
+any Other,Other,Cooked,fridge,8,2
+mushroom,Vegetables,Cooked,fridge,7,2
+egg,Dairy,Cooked,fridge,3,4
+lemon,Fruit,Cooked,fridge,5,4
+butter,Dairy,Cooked,freezer,3,65
+carrot,Vegetables,Cooked,fridge,2,3
+rice,Pantry,Cooked,freezer,5,83
+pasta,Pantry,Cooked,fridge,7,3
+salad,Vegetables,Cooked,cupboard,4,0
+beef,Meat & fish,Cooked,fridge,5,4
+lettuce,Vegetables,Cooked,fridge,6,3
+pasta,Pantry,Cooked,cupboard,4,0
+berry,Fruit,Cooked,fridge,5,3
+feta,Dairy,Cooked,fridge,5,4
+chicken,Meat & fish,Cooked,fridge,3,5
+mince,Meat & fish,Cooked,freezer,6,86
+pork,Meat & fish,Cooked,fridge,4,3
+strawberry,Fruit,Cooked,fridge,6,2
+salmon,Meat & fish,Cooked,cupboard,6,0
+cucumber,Vegetables,Cooked,cupboard,3,0
+strawberry,Fruit,Cooked,fridge,5,3
+any Meat & fish,Meat & fish,Cooked,cupboard,4,0
+banana,Fruit,Cooked,fridge,6,4
+any Vegetables,Vegetables,Cooked,cupboard,7,0
+ham,Meat & fish,Cooked,fridge,7,2
+apple,Fruit,Cooked,fridge,6,2
+cucumber,Vegetables,Cooked,fridge,4,3
+pepper,Vegetables,Cooked,fridge,8,2
+any Meat & fish,Meat & fish,Cooked,freezer,2,64
+mince,Meat & fish,Cooked,fridge,3,4
+any Meat & fish,Meat & fish,Cooked,fridge,6,2
+pork,Meat & fish,Cooked,fridge,3,5
+salad,Vegetables,Cooked,cupboard,5,0
+salad,Vegetables,Cooked,cupboard,6,0
+lemon,Fruit,Cooked,fridge,3,5
+feta,Dairy,Cooked,fridge,5,3
+any Fruit,Fruit,Cooked,cupboard,2,0
+tomato,Vegetables,Cooked,freezer,7,66
+pepper,Vegetables,Cooked,fridge,5,4
+carrot,Vegetables,Cooked,fridge,4,4
+yogurt,Dairy,Cooked,freezer,7,74
+cheese,Dairy,Cooked,fridge,7,3
+banana,Fruit,Cooked,fridge,3,4
+carrot,Vegetables,Cooked,fridge,4,4
+fish,Meat & fish,Cooked,cupboard,7,0
+mushroom,Vegetables,Cooked,fridge,1,5
+any Fruit,Fruit,Cooked,cupboard,1,0
+feta,Dairy,Cooked,fridge,6,3
+zucchini,Vegetables,Cooked,fridge,2,4
+tomato,Vegetables,Cooked,fridge,4,5
+salmon,Meat & fish,Cooked,fridge,5,5
+milk,Dairy,Cooked,fridge,6,4
+apple,Fruit,Cooked,freezer,7,86
+any Pantry,Pantry,Cooked,fridge,2,5
+lettuce,Vegetables,Cooked,freezer,3,49
+chicken,Meat & fish,Cooked,fridge,2,4
+zucchini,Vegetables,Cooked,fridge,2,4
+pepper,Vegetables,Cooked,fridge,6,3
+potato,Vegetables,Cooked,fridge,5,4
+potato,Vegetables,Cooked,cupboard,1,0
+lettuce,Vegetables,Cooked,cupboard,6,0
+any Other,Other,Cooked,fridge,4,4
+any Pantry,Pantry,Cooked,cupboard,5,0
+beef,Meat & fish,Cooked,freezer,5,67
+pork,Meat & fish,Cooked,fridge,7,3
+ham,Meat & fish,Cooked,freezer,7,137
+any Fruit,Fruit,Cooked,fridge,3,3
+fish,Meat & fish,Cooked,cupboard,3,0
+any Fruit,Fruit,Cooked,freezer,4,95
+pork,Meat & fish,Cooked,fridge,5,4
+cheese,Dairy,Cooked,fridge,7,2
+salmon,Meat & fish,Cooked,fridge,3,4
+cheese,Dairy,Cooked,fridge,7,3
+berry,Fruit,Cooked,fridge,4,3
+apple,Fruit,Cooked,freezer,6,104
+bread,Pantry,Cooked,cupboard,4,0
+pork,Meat & fish,Cooked,cupboard,4,0
+beef,Meat & fish,Cooked,fridge,5,3
+apple,Fruit,Cooked,fridge,4,5
+ham,Meat & fish,Cooked,fridge,6,3
+cheese,Dairy,Cooked,fridge,4,5
+apple,Fruit,Cooked,fridge,5,4
+tomato,Vegetables,Cooked,cupboard,5,0
+banana,Fruit,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,fridge,1,5
+ham,Meat & fish,Cooked,fridge,5,3
+cucumber,Vegetables,Cooked,fridge,2,2
+any Other,Other,Cooked,fridge,3,4
+pork,Meat & fish,Cooked,cupboard,9,0
+feta,Dairy,Cooked,fridge,3,4
+butter,Dairy,Cooked,fridge,4,5
+pepper,Vegetables,Cooked,cupboard,4,0
+mince,Meat & fish,Cooked,cupboard,6,0
+fish,Meat & fish,Cooked,cupboard,1,0
+berry,Fruit,Cooked,cupboard,4,0
+pepper,Vegetables,Cooked,freezer,6,49
+yogurt,Dairy,Cooked,fridge,7,2
+zucchini,Vegetables,Cooked,fridge,3,7
+any Fruit,Fruit,Cooked,fridge,8,2
+berry,Fruit,Cooked,fridge,5,3
+milk,Dairy,Cooked,fridge,4,3
+cucumber,Vegetables,Cooked,fridge,7,3
+mushroom,Vegetables,Cooked,cupboard,5,0
+milk,Dairy,Cooked,fridge,4,4
+banana,Fruit,Cooked,fridge,7,4
+butter,Dairy,Cooked,fridge,8,2
+any Fruit,Fruit,Cooked,cupboard,1,0
+butter,Dairy,Cooked,fridge,4,5
+potato,Vegetables,Cooked,fridge,4,4
+carrot,Vegetables,Cooked,fridge,1,5
+apple,Fruit,Cooked,fridge,3,3
+any Meat & fish,Meat & fish,Cooked,fridge,4,3
+any Fruit,Fruit,Cooked,cupboard,9,0
+yogurt,Dairy,Cooked,fridge,4,3
+banana,Fruit,Cooked,freezer,3,84
+lemon,Fruit,Cooked,freezer,6,68
+any Other,Other,Cooked,fridge,2,4
+any Meat & fish,Meat & fish,Cooked,fridge,5,3
+egg,Dairy,Cooked,fridge,4,4
+zucchini,Vegetables,Cooked,fridge,5,2
+mince,Meat & fish,Cooked,cupboard,4,0
+zucchini,Vegetables,Cooked,freezer,2,85
+any Meat & fish,Meat & fish,Cooked,fridge,4,4
+berry,Fruit,Cooked,freezer,7,56
+any Meat & fish,Meat & fish,Cooked,cupboard,4,0
+fish,Meat & fish,Cooked,fridge,7,3
+salad,Vegetables,Cooked,fridge,4,4
+banana,Fruit,Cooked,fridge,7,3
+any Other,Other,Cooked,freezer,1,72
+egg,Dairy,Cooked,fridge,2,3
+bread,Pantry,Cooked,cupboard,3,0
+ham,Meat & fish,Cooked,cupboard,2,0
+berry,Fruit,Cooked,fridge,5,3
+any Pantry,Pantry,Cooked,cupboard,5,0
+pork,Meat & fish,Cooked,fridge,3,5
+pasta,Pantry,Cooked,fridge,3,3
+pasta,Pantry,Cooked,fridge,5,3
+mushroom,Vegetables,Cooked,fridge,3,5
+any Pantry,Pantry,Cooked,freezer,5,87
+any Pantry,Pantry,Cooked,fridge,5,5
+potato,Vegetables,Cooked,fridge,3,4
+mince,Meat & fish,Cooked,fridge,1,4
+ham,Meat & fish,Cooked,fridge,4,3
+pepper,Vegetables,Cooked,fridge,7,2
+ham,Meat & fish,Cooked,fridge,7,3
+cheese,Dairy,Cooked,cupboard,5,0
+lemon,Fruit,Cooked,fridge,4,4
+apple,Fruit,Cooked,fridge,2,4
+cucumber,Vegetables,Cooked,cupboard,7,0
+chicken,Meat & fish,Cooked,fridge,3,5
+strawberry,Fruit,Cooked,fridge,6,3
+bread,Pantry,Cooked,fridge,1,3
+berry,Fruit,Cooked,fridge,5,5
+salmon,Meat & fish,Cooked,freezer,6,66
+feta,Dairy,Cooked,freezer,5,104
+mince,Meat & fish,Cooked,freezer,4,80
+bread,Pantry,Cooked,freezer,6,64
+feta,Dairy,Cooked,fridge,6,3
+strawberry,Fruit,Cooked,fridge,5,3
+chicken,Meat & fish,Cooked,fridge,4,4
+any Pantry,Pantry,Cooked,fridge,4,4
+bread,Pantry,Cooked,fridge,1,4
+yogurt,Dairy,Cooked,fridge,5,3
+any Vegetables,Vegetables,Cooked,fridge,7,3
+milk,Dairy,Cooked,cupboard,6,0
+any Fruit,Fruit,Cooked,cupboard,7,0
+any Meat & fish,Meat & fish,Cooked,freezer,1,73
+banana,Fruit,Cooked,fridge,3,3
+strawberry,Fruit,Cooked,freezer,6,67
+pork,Meat & fish,Cooked,freezer,5,84
+zucchini,Vegetables,Cooked,fridge,5,3
+rice,Pantry,Cooked,fridge,7,1
+pasta,Pantry,Cooked,fridge,5,3
+bread,Pantry,Cooked,cupboard,5,0
+beef,Meat & fish,Cooked,fridge,5,3
+any Fruit,Fruit,Cooked,fridge,6,3
+mushroom,Vegetables,Cooked,fridge,6,2
+potato,Vegetables,Cooked,freezer,4,80
+cucumber,Vegetables,Cooked,fridge,5,3
+any Fruit,Fruit,Cooked,freezer,3,56
+berry,Fruit,Cooked,fridge,6,2
+any Meat & fish,Meat & fish,Cooked,fridge,7,2
+salad,Vegetables,Cooked,fridge,6,3
+any Fruit,Fruit,Cooked,cupboard,4,0
+potato,Vegetables,Cooked,fridge,8,3
+any Meat & fish,Meat & fish,Cooked,cupboard,4,0
+mushroom,Vegetables,Cooked,freezer,4,62
+any Other,Other,Cooked,fridge,4,4
+lemon,Fruit,Cooked,cupboard,6,0
+any Fruit,Fruit,Cooked,freezer,2,61
+feta,Dairy,Cooked,fridge,2,3
+onion,Vegetables,Cooked,fridge,6,4
+rice,Pantry,Cooked,fridge,7,1
+cheese,Dairy,Cooked,freezer,4,77
+fish,Meat & fish,Cooked,fridge,3,4
+rice,Pantry,Cooked,cupboard,7,0
+feta,Dairy,Cooked,fridge,5,3
+beef,Meat & fish,Cooked,freezer,4,90
+yogurt,Dairy,Cooked,freezer,4,71
+any Dairy,Dairy,Cooked,fridge,7,3
+pepper,Vegetables,Cooked,cupboard,1,0
+rice,Pantry,Cooked,freezer,8,72
+pasta,Pantry,Cooked,fridge,6,3
+yogurt,Dairy,Cooked,freezer,8,66
+chicken,Meat & fish,Cooked,fridge,7,3
+salmon,Meat & fish,Cooked,fridge,5,4
+tomato,Vegetables,Cooked,fridge,8,3
+banana,Fruit,Cooked,freezer,5,97
+spinach,Vegetables,Cooked,cupboard,6,0
+yogurt,Dairy,Cooked,fridge,4,6
+strawberry,Fruit,Cooked,cupboard,2,0
+berry,Fruit,Cooked,fridge,6,3
+pork,Meat & fish,Cooked,freezer,4,69
+salad,Vegetables,Cooked,cupboard,1,0
+yogurt,Dairy,Cooked,fridge,7,3
+onion,Vegetables,Cooked,fridge,5,4
+rice,Pantry,Cooked,cupboard,7,0
+apple,Fruit,Cooked,fridge,2,3
+berry,Fruit,Cooked,fridge,4,4
+banana,Fruit,Cooked,cupboard,6,0
+tomato,Vegetables,Cooked,freezer,7,78
+cheese,Dairy,Cooked,cupboard,5,0
+zucchini,Vegetables,Cooked,cupboard,5,0
+any Other,Other,Cooked,fridge,5,5
+cucumber,Vegetables,Cooked,freezer,3,80
+salad,Vegetables,Cooked,fridge,10,2
+apple,Fruit,Cooked,cupboard,3,0
+yogurt,Dairy,Cooked,fridge,6,2
+beef,Meat & fish,Cooked,fridge,7,3
+zucchini,Vegetables,Cooked,fridge,7,2
+any Dairy,Dairy,Cooked,cupboard,7,0
+lemon,Fruit,Cooked,fridge,1,5
+pasta,Pantry,Cooked,fridge,6,3
+lettuce,Vegetables,Cooked,fridge,5,3
+zucchini,Vegetables,Cooked,freezer,6,52
+any Dairy,Dairy,Cooked,cupboard,4,0
+pork,Meat & fish,Cooked,fridge,5,4
+pepper,Vegetables,Cooked,freezer,3,45
+egg,Dairy,Cooked,freezer,5,95
+onion,Vegetables,Cooked,cupboard,2,0
+pasta,Pantry,Cooked,fridge,1,3
+rice,Pantry,Cooked,freezer,6,71
+tomato,Vegetables,Cooked,fridge,7,2
+salad,Vegetables,Cooked,freezer,3,69
+beef,Meat & fish,Cooked,cupboard,8,0
+any Dairy,Dairy,Cooked,fridge,2,5
+salad,Vegetables,Cooked,fridge,3,5
+feta,Dairy,Cooked,fridge,1,4
+feta,Dairy,Cooked,fridge,5,4
+cucumber,Vegetables,Cooked,fridge,7,2
+egg,Dairy,Cooked,fridge,2,5
+potato,Vegetables,Cooked,fridge,6,3
+egg,Dairy,Cooked,fridge,7,2
+ham,Meat & fish,Cooked,fridge,5,4
+ham,Meat & fish,Cooked,fridge,4,4
+spinach,Vegetables,Cooked,fridge,3,5
+cucumber,Vegetables,Cooked,fridge,1,4
+pork,Meat & fish,Cooked,fridge,7,2
+zucchini,Vegetables,Cooked,freezer,4,89
+fish,Meat & fish,Cooked,fridge,7,2
+any Fruit,Fruit,Cooked,fridge,4,5
+any Meat & fish,Meat & fish,Cooked,cupboard,6,0
+banana,Fruit,Cooked,fridge,4,3
+any Dairy,Dairy,Cooked,fridge,5,4
+apple,Fruit,Cooked,cupboard,3,0
+fish,Meat & fish,Cooked,fridge,7,2
+yogurt,Dairy,Cooked,fridge,4,3
+any Dairy,Dairy,Cooked,cupboard,7,0
+zucchini,Vegetables,Cooked,cupboard,4,0
+any Meat & fish,Meat & fish,Cooked,fridge,5,3
+tomato,Vegetables,Cooked,cupboard,4,0
+butter,Dairy,Cooked,cupboard,6,0
+any Fruit,Fruit,Cooked,fridge,4,4
+banana,Fruit,Cooked,freezer,3,93
+any Fruit,Fruit,Cooked,fridge,5,4
+lettuce,Vegetables,Cooked,cupboard,4,0
+any Other,Other,Cooked,fridge,5,3
+cucumber,Vegetables,Cooked,fridge,5,4
+berry,Fruit,Cooked,fridge,4,3
+any Fruit,Fruit,Cooked,freezer,4,55
+feta,Dairy,Cooked,fridge,4,5
+pasta,Pantry,Cooked,cupboard,2,0
+bread,Pantry,Cooked,fridge,2,3
+onion,Vegetables,Cooked,fridge,8,2
+yogurt,Dairy,Cooked,cupboard,4,0
+carrot,Vegetables,Cooked,fridge,6,3
+any Dairy,Dairy,Cooked,fridge,4,4
+cucumber,Vegetables,Cooked,fridge,1,4
+any Pantry,Pantry,Cooked,freezer,6,58
+tomato,Vegetables,Cooked,fridge,2,4
+ham,Meat & fish,Cooked,fridge,1,4
+yogurt,Dairy,Cooked,freezer,8,56
+any Dairy,Dairy,Cooked,fridge,6,2
+chicken,Meat & fish,Cooked,fridge,6,3
+spinach,Vegetables,Cooked,fridge,4,5
+chicken,Meat & fish,Cooked,freezer,2,78
+any Other,Other,Cooked,freezer,2,87
+rice,Pantry,Cooked,freezer,2,47
+mince,Meat & fish,Cooked,fridge,2,4
+feta,Dairy,Cooked,fridge,3,3
+salad,Vegetables,Cooked,fridge,5,3
+ham,Meat & fish,Cooked,fridge,1,5
+berry,Fruit,Cooked,freezer,2,97
+cheese,Dairy,Cooked,fridge,5,3
+carrot,Vegetables,Cooked,fridge,7,3
+mushroom,Vegetables,Cooked,fridge,8,2
+carrot,Vegetables,Cooked,fridge,7,2
+rice,Pantry,Cooked,cupboard,4,0
+any Pantry,Pantry,Cooked,fridge,3,4
+mince,Meat & fish,Cooked,freezer,4,87
+spinach,Vegetables,Cooked,fridge,5,3
+potato,Vegetables,Cooked,cupboard,4,0
+egg,Dairy,Cooked,cupboard,4,0
+salmon,Meat & fish,Cooked,fridge,6,3
+lemon,Fruit,Cooked,freezer,4,89
+bread,Pantry,Cooked,fridge,6,3
+pasta,Pantry,Cooked,freezer,6,81
+feta,Dairy,Cooked,fridge,2,3
+berry,Fruit,Cooked,fridge,4,3
+any Meat & fish,Meat & fish,Cooked,fridge,1,5
+feta,Dairy,Cooked,freezer,5,73
+pork,Meat & fish,Cooked,freezer,5,116
+pepper,Vegetables,Cooked,fridge,3,3
+onion,Vegetables,Cooked,fridge,8,3
+rice,Pantry,Cooked,fridge,4,1
+salad,Vegetables,Cooked,fridge,7,2
+any Fruit,Fruit,Cooked,cupboard,6,0
+onion,Vegetables,Cooked,freezer,2,113
+pork,Meat & fish,Cooked,fridge,4,4
+egg,Dairy,Cooked,cupboard,6,0
+mince,Meat & fish,Cooked,fridge,6,3
+any Dairy,Dairy,Cooked,fridge,2,4
+pork,Meat & fish,Cooked,fridge,7,3
+rice,Pantry,Cooked,freezer,5,83
+rice,Pantry,Cooked,fridge,8,1
+banana,Fruit,Cooked,cupboard,4,0
+carrot,Vegetables,Cooked,cupboard,1,0
+yogurt,Dairy,Cooked,cupboard,5,0
+chicken,Meat & fish,Cooked,fridge,6,3
+pepper,Vegetables,Cooked,cupboard,6,0
+salad,Vegetables,Cooked,cupboard,2,0
+any Vegetables,Vegetables,Cooked,fridge,4,5
+any Pantry,Pantry,Cooked,fridge,6,3
+milk,Dairy,Cooked,fridge,2,3
+zucchini,Vegetables,Cooked,freezer,6,71
+carrot,Vegetables,Cooked,fridge,8,2
+butter,Dairy,Cooked,fridge,6,3
+pork,Meat & fish,Cooked,fridge,3,3
+banana,Fruit,Cooked,fridge,6,3
+feta,Dairy,Cooked,fridge,4,4
+carrot,Vegetables,Cooked,fridge,7,2
+pepper,Vegetables,Cooked,fridge,2,6
+yogurt,Dairy,Cooked,fridge,2,3
+zucchini,Vegetables,Cooked,freezer,4,69
+ham,Meat & fish,Cooked,fridge,5,3
+bread,Pantry,Cooked,fridge,4,5
+any Fruit,Fruit,Cooked,fridge,6,2
+mushroom,Vegetables,Cooked,freezer,4,72
+cheese,Dairy,Cooked,cupboard,6,0
+pepper,Vegetables,Cooked,fridge,6,4
+cheese,Dairy,Cooked,fridge,6,3
+spinach,Vegetables,Cooked,freezer,3,53
+any Vegetables,Vegetables,Cooked,freezer,8,93
+pork,Meat & fish,Cooked,fridge,6,2
+salmon,Meat & fish,Cooked,fridge,4,4
+bread,Pantry,Cooked,cupboard,2,0
+banana,Fruit,Cooked,fridge,7,3
+berry,Fruit,Cooked,fridge,6,3
+mince,Meat & fish,Cooked,fridge,6,2
+mince,Meat & fish,Cooked,freezer,5,74
+spinach,Vegetables,Cooked,cupboard,2,0
+lemon,Fruit,Cooked,fridge,2,4
+cucumber,Vegetables,Cooked,cupboard,5,0
+feta,Dairy,Cooked,fridge,3,3
+cucumber,Vegetables,Cooked,fridge,4,5
+lettuce,Vegetables,Cooked,freezer,5,61
+cheese,Dairy,Cooked,fridge,6,3
+pasta,Pantry,Cooked,fridge,9,2
+pepper,Vegetables,Cooked,fridge,4,3
+strawberry,Fruit,Cooked,fridge,3,3
+berry,Fruit,Cooked,cupboard,4,0
+any Dairy,Dairy,Cooked,freezer,5,85
+apple,Fruit,Cooked,fridge,2,3
+lettuce,Vegetables,Cooked,fridge,5,4
+potato,Vegetables,Cooked,fridge,4,5
+tomato,Vegetables,Cooked,cupboard,3,0
+butter,Dairy,Cooked,fridge,5,4
+fish,Meat & fish,Cooked,cupboard,6,0
+egg,Dairy,Cooked,cupboard,4,0
+pepper,Vegetables,Cooked,fridge,5,3
+apple,Fruit,Cooked,fridge,2,3
+beef,Meat & fish,Cooked,cupboard,6,0
+any Pantry,Pantry,Cooked,fridge,1,4
+butter,Dairy,Cooked,fridge,6,4
+any Pantry,Pantry,Cooked,freezer,5,72
+fish,Meat & fish,Cooked,fridge,6,3
+any Pantry,Pantry,Cooked,freezer,1,130
+fish,Meat & fish,Cooked,fridge,4,3
+any Other,Other,Cooked,freezer,4,78
+beef,Meat & fish,Cooked,freezer,3,88
+pork,Meat & fish,Cooked,freezer,6,91
+rice,Pantry,Cooked,cupboard,2,0
+any Other,Other,Cooked,fridge,5,3
+rice,Pantry,Cooked,fridge,7,1
+any Vegetables,Vegetables,Cooked,cupboard,4,0
+egg,Dairy,Cooked,cupboard,6,0
+mince,Meat & fish,Cooked,freezer,7,70
+any Vegetables,Vegetables,Cooked,fridge,2,5
+zucchini,Vegetables,Cooked,fridge,4,5
+spinach,Vegetables,Cooked,freezer,2,87
+any Fruit,Fruit,Cooked,freezer,2,65
+cheese,Dairy,Cooked,fridge,4,3
+pepper,Vegetables,Cooked,cupboard,7,0
+pork,Meat & fish,Cooked,freezer,5,93
+potato,Vegetables,Cooked,cupboard,4,0
+spinach,Vegetables,Cooked,fridge,4,3
+banana,Fruit,Cooked,freezer,6,85
+yogurt,Dairy,Cooked,freezer,5,71
+chicken,Meat & fish,Cooked,fridge,1,5
+apple,Fruit,Cooked,cupboard,3,0
+butter,Dairy,Cooked,fridge,7,2
+mince,Meat & fish,Cooked,fridge,4,4
+cucumber,Vegetables,Cooked,freezer,4,69
+cheese,Dairy,Cooked,fridge,6,3
+mince,Meat & fish,Cooked,cupboard,7,0
+chicken,Meat & fish,Cooked,freezer,1,63
+mince,Meat & fish,Cooked,fridge,4,4
+rice,Pantry,Cooked,fridge,5,1
+any Pantry,Pantry,Cooked,freezer,6,94
+tomato,Vegetables,Cooked,fridge,1,5
+any Dairy,Dairy,Cooked,fridge,3,4
+tomato,Vegetables,Cooked,fridge,6,3
+potato,Vegetables,Cooked,fridge,4,4
+egg,Dairy,Cooked,fridge,6,2
+any Meat & fish,Meat & fish,Cooked,fridge,3,3
+berry,Fruit,Cooked,fridge,4,3
+any Fruit,Fruit,Cooked,cupboard,3,0
+bread,Pantry,Cooked,fridge,5,6
+any Dairy,Dairy,Cooked,fridge,5,3
+zucchini,Vegetables,Cooked,fridge,4,4
+spinach,Vegetables,Cooked,fridge,4,3
+fish,Meat & fish,Cooked,freezer,3,49
+any Other,Other,Cooked,cupboard,4,0
+spinach,Vegetables,Cooked,fridge,6,3
+zucchini,Vegetables,Cooked,cupboard,4,0
+lemon,Fruit,Cooked,freezer,1,98
+strawberry,Fruit,Cooked,fridge,3,3
+lettuce,Vegetables,Cooked,fridge,8,2
+carrot,Vegetables,Cooked,fridge,2,4
+beef,Meat & fish,Cooked,fridge,4,3
+apple,Fruit,Cooked,fridge,3,3
+berry,Fruit,Cooked,fridge,8,2
+spinach,Vegetables,Cooked,freezer,4,77
+apple,Fruit,Cooked,cupboard,5,0
+strawberry,Fruit,Cooked,fridge,5,3
+any Meat & fish,Meat & fish,Cooked,fridge,6,3
+pork,Meat & fish,Cooked,fridge,1,4
+lettuce,Vegetables,Cooked,fridge,4,3
+cheese,Dairy,Cooked,cupboard,9,0
+mushroom,Vegetables,Cooked,cupboard,2,0
+any Vegetables,Vegetables,Cooked,fridge,4,4
+any Vegetables,Vegetables,Cooked,fridge,4,4
+mushroom,Vegetables,Cooked,freezer,6,57
+salmon,Meat & fish,Cooked,cupboard,6,0
+mushroom,Vegetables,Cooked,freezer,4,66
+banana,Fruit,Cooked,fridge,3,4
+pepper,Vegetables,Cooked,fridge,1,4
+egg,Dairy,Cooked,fridge,7,2
+feta,Dairy,Cooked,fridge,3,3
+pasta,Pantry,Cooked,fridge,4,3
+bread,Pantry,Cooked,freezer,6,74
+mushroom,Vegetables,Cooked,freezer,6,65
+fish,Meat & fish,Cooked,freezer,4,73
+beef,Meat & fish,Cooked,freezer,5,80
+chicken,Meat & fish,Cooked,fridge,5,2
+cucumber,Vegetables,Cooked,freezer,1,98
+any Dairy,Dairy,Cooked,fridge,6,4
+any Meat & fish,Meat & fish,Cooked,fridge,5,4
+any Dairy,Dairy,Cooked,freezer,5,119
+butter,Dairy,Cooked,fridge,4,3
+beef,Meat & fish,Cooked,fridge,4,4
+milk,Dairy,Cooked,freezer,1,74
+salmon,Meat & fish,Cooked,fridge,2,4
+lemon,Fruit,Cooked,fridge,7,4
+any Fruit,Fruit,Cooked,cupboard,5,0
+mince,Meat & fish,Cooked,fridge,10,2
+cheese,Dairy,Cooked,fridge,4,5
+milk,Dairy,Cooked,fridge,8,2
+mince,Meat & fish,Cooked,fridge,9,2
+pepper,Vegetables,Cooked,freezer,7,93
+apple,Fruit,Cooked,cupboard,1,0
+bread,Pantry,Cooked,freezer,2,117
+zucchini,Vegetables,Cooked,cupboard,5,0
+any Fruit,Fruit,Cooked,cupboard,5,0
+banana,Fruit,Cooked,freezer,3,54
+apple,Fruit,Cooked,fridge,6,3
+beef,Meat & fish,Cooked,fridge,5,3
+cheese,Dairy,Cooked,fridge,5,4
+ham,Meat & fish,Cooked,fridge,5,2
+onion,Vegetables,Cooked,cupboard,2,0
+salad,Vegetables,Cooked,fridge,6,2
+milk,Dairy,Cooked,fridge,3,3
+any Pantry,Pantry,Cooked,fridge,2,4
+fish,Meat & fish,Cooked,fridge,4,3
+yogurt,Dairy,Cooked,fridge,1,3
+butter,Dairy,Cooked,cupboard,4,0
+lettuce,Vegetables,Cooked,fridge,3,3
+any Pantry,Pantry,Cooked,freezer,5,78
+pork,Meat & fish,Cooked,fridge,6,2
+apple,Fruit,Cooked,fridge,5,4
+spinach,Vegetables,Cooked,fridge,3,5
+pasta,Pantry,Cooked,fridge,2,5
+any Pantry,Pantry,Cooked,freezer,6,67
+milk,Dairy,Cooked,fridge,3,3
+cucumber,Vegetables,Cooked,fridge,3,3
+tomato,Vegetables,Cooked,freezer,8,75
+spinach,Vegetables,Cooked,fridge,5,4
+cheese,Dairy,Cooked,cupboard,6,0
+pepper,Vegetables,Cooked,cupboard,6,0
+pork,Meat & fish,Cooked,fridge,6,4
+bread,Pantry,Cooked,cupboard,5,0
+beef,Meat & fish,Cooked,fridge,8,2
+banana,Fruit,Cooked,fridge,4,3
+pepper,Vegetables,Cooked,cupboard,6,0
+spinach,Vegetables,Cooked,freezer,8,77
+egg,Dairy,Cooked,cupboard,4,0
+pasta,Pantry,Cooked,fridge,5,4
+onion,Vegetables,Cooked,freezer,1,55
+bread,Pantry,Cooked,cupboard,7,0
+any Meat & fish,Meat & fish,Cooked,fridge,4,3
+ham,Meat & fish,Cooked,fridge,6,2
+strawberry,Fruit,Cooked,cupboard,4,0
+ham,Meat & fish,Cooked,fridge,5,3
+feta,Dairy,Cooked,fridge,3,4
+feta,Dairy,Cooked,fridge,6,3
+mince,Meat & fish,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,fridge,3,4
+lemon,Fruit,Cooked,freezer,3,72
+fish,Meat & fish,Cooked,fridge,4,3
+lettuce,Vegetables,Cooked,fridge,6,3
+feta,Dairy,Cooked,fridge,5,2
+chicken,Meat & fish,Cooked,fridge,6,4
+bread,Pantry,Cooked,freezer,4,119
+any Fruit,Fruit,Cooked,freezer,4,66
+chicken,Meat & fish,Cooked,fridge,7,2
+chicken,Meat & fish,Cooked,fridge,5,3
+lettuce,Vegetables,Cooked,cupboard,5,0
+butter,Dairy,Cooked,fridge,2,3
+pasta,Pantry,Cooked,fridge,7,3
+butter,Dairy,Cooked,fridge,4,3
+egg,Dairy,Cooked,fridge,6,2
+any Dairy,Dairy,Cooked,fridge,6,4
+ham,Meat & fish,Cooked,fridge,6,3
+any Vegetables,Vegetables,Cooked,fridge,8,2
+fish,Meat & fish,Cooked,cupboard,3,0
+strawberry,Fruit,Cooked,fridge,2,4
+any Pantry,Pantry,Cooked,freezer,4,112
+tomato,Vegetables,Cooked,fridge,6,4
+fish,Meat & fish,Cooked,fridge,3,5
+any Vegetables,Vegetables,Cooked,cupboard,2,0
+mince,Meat & fish,Cooked,cupboard,5,0
+berry,Fruit,Cooked,cupboard,5,0
+mushroom,Vegetables,Cooked,fridge,6,3
+tomato,Vegetables,Cooked,fridge,4,4
+apple,Fruit,Cooked,fridge,4,4
+beef,Meat & fish,Cooked,freezer,3,73
+any Meat & fish,Meat & fish,Cooked,fridge,2,3
+any Other,Other,Cooked,fridge,8,2
+any Pantry,Pantry,Cooked,cupboard,6,0
+rice,Pantry,Cooked,fridge,6,1
+salad,Vegetables,Cooked,fridge,2,5
+potato,Vegetables,Cooked,freezer,5,99
+apple,Fruit,Cooked,fridge,8,2
+ham,Meat & fish,Cooked,freezer,4,78
+ham,Meat & fish,Cooked,fridge,3,3
+egg,Dairy,Cooked,cupboard,5,0
+strawberry,Fruit,Cooked,fridge,4,5
+mince,Meat & fish,Cooked,fridge,3,3
+ham,Meat & fish,Cooked,cupboard,6,0
+pasta,Pantry,Cooked,fridge,4,5
+banana,Fruit,Cooked,cupboard,5,0
+egg,Dairy,Cooked,freezer,4,84
+milk,Dairy,Cooked,fridge,3,4
+yogurt,Dairy,Cooked,freezer,8,87
+pork,Meat & fish,Cooked,fridge,3,3
+apple,Fruit,Cooked,fridge,5,2
+berry,Fruit,Cooked,fridge,4,5
+any Dairy,Dairy,Cooked,fridge,5,3
+salad,Vegetables,Cooked,freezer,1,80
+ham,Meat & fish,Cooked,fridge,4,4
+potato,Vegetables,Cooked,fridge,5,6
+pasta,Pantry,Cooked,fridge,2,3
+lemon,Fruit,Cooked,fridge,3,4
+cucumber,Vegetables,Cooked,freezer,2,89
+pork,Meat & fish,Cooked,freezer,4,87
+mushroom,Vegetables,Cooked,fridge,7,2
+banana,Fruit,Cooked,freezer,3,75
+any Meat & fish,Meat & fish,Cooked,fridge,4,4
+tomato,Vegetables,Cooked,fridge,5,3
+fish,Meat & fish,Cooked,fridge,4,5
+banana,Fruit,Cooked,freezer,6,76
+berry,Fruit,Cooked,fridge,6,4
+strawberry,Fruit,Cooked,cupboard,4,0
+spinach,Vegetables,Cooked,fridge,7,3
+strawberry,Fruit,Cooked,fridge,7,3
+milk,Dairy,Cooked,fridge,2,3
+strawberry,Fruit,Cooked,fridge,2,4
+apple,Fruit,Cooked,cupboard,3,0
+chicken,Meat & fish,Cooked,cupboard,4,0
+zucchini,Vegetables,Cooked,fridge,5,5
+berry,Fruit,Cooked,freezer,6,64
+any Fruit,Fruit,Cooked,fridge,3,4
+any Fruit,Fruit,Cooked,fridge,8,3
+lemon,Fruit,Cooked,fridge,5,4
+mince,Meat & fish,Cooked,fridge,5,4
+pepper,Vegetables,Cooked,cupboard,2,0
+apple,Fruit,Cooked,freezer,4,74
+fish,Meat & fish,Cooked,fridge,4,4
+lettuce,Vegetables,Cooked,freezer,5,97
+beef,Meat & fish,Cooked,fridge,4,3
+carrot,Vegetables,Cooked,fridge,1,5
+banana,Fruit,Cooked,fridge,6,2
+carrot,Vegetables,Cooked,fridge,4,4
+yogurt,Dairy,Cooked,cupboard,5,0
+pepper,Vegetables,Cooked,fridge,2,4
+any Meat & fish,Meat & fish,Cooked,fridge,3,3
+any Meat & fish,Meat & fish,Cooked,fridge,4,4
+chicken,Meat & fish,Cooked,fridge,2,3
+any Pantry,Pantry,Cooked,fridge,2,5
+butter,Dairy,Cooked,freezer,6,68
+carrot,Vegetables,Cooked,fridge,2,3
+fish,Meat & fish,Cooked,fridge,4,4
+ham,Meat & fish,Cooked,fridge,5,2
+any Fruit,Fruit,Cooked,fridge,3,4
+berry,Fruit,Cooked,fridge,2,4
+salad,Vegetables,Cooked,fridge,4,5
+butter,Dairy,Cooked,fridge,1,4
+cucumber,Vegetables,Cooked,fridge,6,2
+apple,Fruit,Cooked,fridge,7,2
+pork,Meat & fish,Cooked,fridge,5,3
+carrot,Vegetables,Cooked,fridge,5,3
+banana,Fruit,Cooked,fridge,6,3
+salad,Vegetables,Cooked,freezer,3,72
+rice,Pantry,Cooked,cupboard,6,0
+spinach,Vegetables,Cooked,fridge,2,4
+pepper,Vegetables,Cooked,cupboard,7,0
+potato,Vegetables,Cooked,fridge,6,4
+onion,Vegetables,Cooked,fridge,5,3
+any Dairy,Dairy,Cooked,fridge,3,5
+salmon,Meat & fish,Cooked,freezer,4,84
+salad,Vegetables,Cooked,fridge,3,3
+feta,Dairy,Cooked,cupboard,7,0
+butter,Dairy,Cooked,fridge,6,2
+yogurt,Dairy,Cooked,fridge,2,4
+berry,Fruit,Cooked,fridge,5,3
+any Dairy,Dairy,Cooked,fridge,5,4
+lettuce,Vegetables,Cooked,fridge,5,6
+apple,Fruit,Cooked,cupboard,5,0
+carrot,Vegetables,Cooked,fridge,4,3
+tomato,Vegetables,Cooked,fridge,5,4
+tomato,Vegetables,Cooked,fridge,4,3
+egg,Dairy,Cooked,freezer,5,61
+banana,Fruit,Cooked,freezer,1,75
+pepper,Vegetables,Cooked,freezer,6,51
+cheese,Dairy,Cooked,fridge,5,2
+ham,Meat & fish,Cooked,fridge,4,5
+pepper,Vegetables,Cooked,fridge,5,3
+any Fruit,Fruit,Cooked,cupboard,2,0
+mince,Meat & fish,Cooked,cupboard,4,0
+onion,Vegetables,Cooked,fridge,4,5
+any Dairy,Dairy,Cooked,fridge,4,3
+yogurt,Dairy,Cooked,fridge,4,4
+egg,Dairy,Cooked,fridge,3,3
+any Other,Other,Cooked,freezer,7,65
+fish,Meat & fish,Cooked,fridge,3,4
+feta,Dairy,Cooked,fridge,4,5
+rice,Pantry,Cooked,fridge,4,2
+spinach,Vegetables,Cooked,fridge,4,3
+mince,Meat & fish,Cooked,freezer,6,63
+lemon,Fruit,Cooked,cupboard,5,0
+banana,Fruit,Cooked,fridge,4,2
+feta,Dairy,Cooked,fridge,4,3
+zucchini,Vegetables,Cooked,fridge,3,3
+rice,Pantry,Cooked,fridge,4,1
+onion,Vegetables,Cooked,freezer,8,92
+tomato,Vegetables,Cooked,fridge,4,4
+spinach,Vegetables,Cooked,freezer,3,90
+cheese,Dairy,Cooked,cupboard,8,0
+mince,Meat & fish,Cooked,fridge,1,4
+fish,Meat & fish,Cooked,freezer,3,98
+chicken,Meat & fish,Cooked,fridge,4,5
+ham,Meat & fish,Cooked,fridge,5,4
+pepper,Vegetables,Cooked,freezer,8,104
+pasta,Pantry,Cooked,fridge,6,3
+ham,Meat & fish,Cooked,freezer,8,64
+apple,Fruit,Cooked,fridge,9,1
+yogurt,Dairy,Cooked,freezer,2,66
+carrot,Vegetables,Cooked,cupboard,5,0
+cheese,Dairy,Cooked,fridge,6,3
+strawberry,Fruit,Cooked,freezer,4,62
+pork,Meat & fish,Cooked,fridge,4,4
+feta,Dairy,Cooked,cupboard,5,0
+rice,Pantry,Cooked,fridge,2,1
+any Dairy,Dairy,Cooked,freezer,4,101
+banana,Fruit,Cooked,fridge,4,4
+any Other,Other,Cooked,fridge,2,5
+pepper,Vegetables,Cooked,fridge,7,4
+salmon,Meat & fish,Cooked,fridge,5,2
+berry,Fruit,Cooked,fridge,5,3
+beef,Meat & fish,Cooked,freezer,5,60
+pasta,Pantry,Cooked,fridge,6,3
+zucchini,Vegetables,Cooked,freezer,1,69
+rice,Pantry,Cooked,fridge,3,1
+any Fruit,Fruit,Cooked,fridge,5,3
+lemon,Fruit,Cooked,freezer,2,81
+bread,Pantry,Cooked,fridge,4,4
+milk,Dairy,Cooked,fridge,5,3
+mushroom,Vegetables,Cooked,freezer,5,88
+pasta,Pantry,Cooked,fridge,5,4
+carrot,Vegetables,Cooked,freezer,3,56
+yogurt,Dairy,Cooked,fridge,1,4
+carrot,Vegetables,Cooked,fridge,5,5
+pepper,Vegetables,Cooked,fridge,2,3
+chicken,Meat & fish,Cooked,fridge,4,3
+cucumber,Vegetables,Cooked,fridge,6,3
+yogurt,Dairy,Cooked,freezer,2,63
+berry,Fruit,Cooked,fridge,4,3
+strawberry,Fruit,Cooked,fridge,7,3
+bread,Pantry,Cooked,fridge,5,2
+carrot,Vegetables,Cooked,fridge,8,2
+rice,Pantry,Cooked,freezer,5,99
+lemon,Fruit,Cooked,cupboard,10,0
+pasta,Pantry,Cooked,fridge,3,3
+lettuce,Vegetables,Cooked,fridge,6,4
+yogurt,Dairy,Cooked,fridge,2,5
+lettuce,Vegetables,Cooked,fridge,4,4
+pork,Meat & fish,Cooked,fridge,7,2
+fish,Meat & fish,Cooked,fridge,3,4
+ham,Meat & fish,Cooked,fridge,3,4
+zucchini,Vegetables,Cooked,fridge,6,2
+rice,Pantry,Cooked,freezer,5,62
+feta,Dairy,Cooked,cupboard,2,0
+feta,Dairy,Cooked,cupboard,6,0
+any Pantry,Pantry,Cooked,fridge,3,3
+lemon,Fruit,Cooked,freezer,6,61
+fish,Meat & fish,Cooked,freezer,6,81
+berry,Fruit,Cooked,cupboard,7,0
+fish,Meat & fish,Cooked,freezer,6,76
+strawberry,Fruit,Cooked,fridge,2,4
+berry,Fruit,Cooked,freezer,5,71
+yogurt,Dairy,Cooked,fridge,3,4
+cheese,Dairy,Cooked,cupboard,6,0
+cheese,Dairy,Cooked,freezer,6,81
+salmon,Meat & fish,Cooked,fridge,5,3
+salad,Vegetables,Cooked,cupboard,5,0
+onion,Vegetables,Cooked,fridge,5,4
+banana,Fruit,Cooked,freezer,4,43
+apple,Fruit,Cooked,fridge,2,3
+salad,Vegetables,Cooked,fridge,3,3
+any Vegetables,Vegetables,Cooked,cupboard,6,0
+apple,Fruit,Cooked,cupboard,2,0
+lemon,Fruit,Cooked,fridge,5,3
+onion,Vegetables,Cooked,fridge,1,4
+bread,Pantry,Cooked,fridge,4,4
+salad,Vegetables,Cooked,fridge,5,4
+salmon,Meat & fish,Cooked,fridge,4,4
+bread,Pantry,Cooked,fridge,4,4
+rice,Pantry,Cooked,fridge,5,1
+feta,Dairy,Cooked,cupboard,8,0
+pepper,Vegetables,Cooked,fridge,4,4
+any Meat & fish,Meat & fish,Cooked,freezer,2,95
+butter,Dairy,Cooked,fridge,5,4
+pasta,Pantry,Cooked,fridge,3,4
+ham,Meat & fish,Cooked,freezer,8,56
+spinach,Vegetables,Cooked,fridge,5,3
+chicken,Meat & fish,Cooked,fridge,5,3
+banana,Fruit,Cooked,fridge,4,4
+potato,Vegetables,Cooked,fridge,3,5
+fish,Meat & fish,Cooked,freezer,5,110
+strawberry,Fruit,Cooked,cupboard,9,0
+potato,Vegetables,Cooked,fridge,7,2
+any Dairy,Dairy,Cooked,fridge,4,3
+any Meat & fish,Meat & fish,Cooked,freezer,5,68
+ham,Meat & fish,Cooked,fridge,5,3
+any Vegetables,Vegetables,Cooked,fridge,1,4
+pork,Meat & fish,Cooked,cupboard,3,0
+bread,Pantry,Cooked,freezer,6,73
+salad,Vegetables,Cooked,fridge,7,2
+any Pantry,Pantry,Cooked,fridge,2,4
+banana,Fruit,Cooked,fridge,5,5
+any Meat & fish,Meat & fish,Cooked,fridge,7,2
+pasta,Pantry,Cooked,fridge,3,4
+lettuce,Vegetables,Cooked,fridge,5,3
+lettuce,Vegetables,Cooked,freezer,3,89
+pasta,Pantry,Cooked,fridge,5,4
+lemon,Fruit,Cooked,cupboard,4,0
+feta,Dairy,Cooked,fridge,5,3
+zucchini,Vegetables,Cooked,cupboard,8,0
+butter,Dairy,Cooked,fridge,4,3
+fish,Meat & fish,Cooked,fridge,5,4
+pepper,Vegetables,Cooked,fridge,3,4
+banana,Fruit,Cooked,fridge,5,3
+fish,Meat & fish,Cooked,fridge,10,1
+salad,Vegetables,Cooked,fridge,3,2
+rice,Pantry,Cooked,fridge,4,2
+strawberry,Fruit,Cooked,freezer,3,65
+salmon,Meat & fish,Cooked,cupboard,3,0
+onion,Vegetables,Cooked,fridge,3,5
+ham,Meat & fish,Cooked,fridge,6,3
+apple,Fruit,Cooked,freezer,4,70
+pork,Meat & fish,Cooked,fridge,1,6
+ham,Meat & fish,Cooked,fridge,3,3
+zucchini,Vegetables,Cooked,cupboard,5,0
+any Dairy,Dairy,Cooked,fridge,3,4
+banana,Fruit,Cooked,fridge,7,2
+salad,Vegetables,Cooked,fridge,2,4
+onion,Vegetables,Cooked,fridge,6,3
+any Dairy,Dairy,Cooked,fridge,5,3
+fish,Meat & fish,Cooked,fridge,7,2
+berry,Fruit,Cooked,fridge,3,3
+spinach,Vegetables,Cooked,fridge,5,3
+lettuce,Vegetables,Cooked,fridge,5,4
+spinach,Vegetables,Cooked,fridge,5,4
+pork,Meat & fish,Cooked,cupboard,7,0
+carrot,Vegetables,Cooked,freezer,6,70
+spinach,Vegetables,Cooked,fridge,5,3
+egg,Dairy,Cooked,fridge,7,3
+mince,Meat & fish,Cooked,freezer,8,78
+any Fruit,Fruit,Cooked,freezer,3,114
+chicken,Meat & fish,Cooked,cupboard,7,0
+onion,Vegetables,Cooked,fridge,1,3
+beef,Meat & fish,Cooked,fridge,8,3
+egg,Dairy,Cooked,fridge,5,4
+strawberry,Fruit,Cooked,cupboard,8,0
+lettuce,Vegetables,Cooked,fridge,3,4
+bread,Pantry,Cooked,fridge,4,4
+mushroom,Vegetables,Cooked,fridge,4,4
+onion,Vegetables,Cooked,fridge,1,4
+carrot,Vegetables,Cooked,fridge,5,4
+milk,Dairy,Cooked,fridge,6,3
+bread,Pantry,Cooked,fridge,6,2
+fish,Meat & fish,Cooked,fridge,4,3
+salad,Vegetables,Cooked,fridge,3,3
+apple,Fruit,Cooked,freezer,2,101
+carrot,Vegetables,Cooked,fridge,6,3
+any Dairy,Dairy,Cooked,fridge,5,3
+salad,Vegetables,Cooked,fridge,5,4
+beef,Meat & fish,Cooked,fridge,5,4
+chicken,Meat & fish,Cooked,fridge,2,3
+ham,Meat & fish,Cooked,cupboard,7,0
+any Vegetables,Vegetables,Cooked,freezer,5,56
+cheese,Dairy,Cooked,cupboard,7,0
+banana,Fruit,Cooked,freezer,5,94
+lettuce,Vegetables,Cooked,cupboard,8,0
+lemon,Fruit,Cooked,fridge,4,3
+bread,Pantry,Cooked,fridge,6,4
+zucchini,Vegetables,Cooked,fridge,5,2
+cucumber,Vegetables,Cooked,cupboard,6,0
+potato,Vegetables,Cooked,fridge,3,3
+egg,Dairy,Cooked,freezer,4,91
+any Other,Other,Cooked,fridge,8,2
+any Vegetables,Vegetables,Cooked,fridge,5,3
+ham,Meat & fish,Cooked,cupboard,4,0
+milk,Dairy,Cooked,freezer,7,74
+any Meat & fish,Meat & fish,Cooked,cupboard,5,0
+ham,Meat & fish,Cooked,fridge,5,2
+beef,Meat & fish,Cooked,cupboard,3,0
+fish,Meat & fish,Cooked,fridge,5,3
+ham,Meat & fish,Cooked,fridge,4,4
+any Vegetables,Vegetables,Cooked,fridge,6,2
+cucumber,Vegetables,Cooked,fridge,4,4
+strawberry,Fruit,Cooked,freezer,7,78
+salad,Vegetables,Cooked,fridge,3,3
+ham,Meat & fish,Cooked,fridge,3,4
+apple,Fruit,Cooked,fridge,5,3
+any Meat & fish,Meat & fish,Cooked,fridge,3,5
+butter,Dairy,Cooked,cupboard,6,0
+yogurt,Dairy,Cooked,freezer,5,83
+apple,Fruit,Cooked,freezer,4,66
+cucumber,Vegetables,Cooked,fridge,2,5
+beef,Meat & fish,Cooked,fridge,5,4
+spinach,Vegetables,Cooked,cupboard,6,0
+rice,Pantry,Cooked,fridge,3,1
+salmon,Meat & fish,Cooked,fridge,7,2
+fish,Meat & fish,Cooked,fridge,6,2
+rice,Pantry,Cooked,cupboard,4,0
+salad,Vegetables,Cooked,fridge,5,3
+onion,Vegetables,Cooked,fridge,2,6
+any Dairy,Dairy,Cooked,freezer,5,94
+carrot,Vegetables,Cooked,freezer,3,79
+lemon,Fruit,Cooked,fridge,8,2
+milk,Dairy,Cooked,freezer,5,70
+berry,Fruit,Cooked,cupboard,5,0
+salad,Vegetables,Cooked,fridge,4,3
+lettuce,Vegetables,Cooked,freezer,3,66
+any Vegetables,Vegetables,Cooked,fridge,5,3
+any Other,Other,Cooked,freezer,7,77
+lettuce,Vegetables,Cooked,fridge,4,4
+rice,Pantry,Cooked,fridge,4,1
+lettuce,Vegetables,Cooked,fridge,4,3
+feta,Dairy,Cooked,fridge,4,4
+lettuce,Vegetables,Cooked,cupboard,3,0
+pork,Meat & fish,Cooked,fridge,8,2
+pasta,Pantry,Cooked,cupboard,6,0
+lettuce,Vegetables,Cooked,fridge,2,4
+bread,Pantry,Cooked,cupboard,6,0
+spinach,Vegetables,Cooked,fridge,5,5
+chicken,Meat & fish,Cooked,fridge,5,4
+any Dairy,Dairy,Cooked,freezer,4,55
+rice,Pantry,Cooked,fridge,8,1
+mince,Meat & fish,Cooked,cupboard,5,0
+butter,Dairy,Cooked,fridge,5,4
+pork,Meat & fish,Cooked,cupboard,5,0
+cheese,Dairy,Cooked,fridge,6,2
+any Meat & fish,Meat & fish,Cooked,fridge,4,5
+chicken,Meat & fish,Cooked,fridge,4,5
+cucumber,Vegetables,Cooked,cupboard,6,0
+yogurt,Dairy,Cooked,fridge,5,3
+tomato,Vegetables,Cooked,fridge,6,3
+pork,Meat & fish,Cooked,freezer,9,60
+cheese,Dairy,Cooked,fridge,1,5
+spinach,Vegetables,Cooked,cupboard,6,0
+pepper,Vegetables,Cooked,fridge,5,3
+ham,Meat & fish,Cooked,cupboard,2,0
+yogurt,Dairy,Cooked,fridge,7,2
+any Other,Other,Cooked,cupboard,5,0
+potato,Vegetables,Cooked,cupboard,9,0
+pork,Meat & fish,Cooked,fridge,4,5
+fish,Meat & fish,Cooked,fridge,5,3
+lemon,Fruit,Cooked,cupboard,6,0
+apple,Fruit,Cooked,fridge,6,3
+berry,Fruit,Cooked,fridge,3,4
+mushroom,Vegetables,Cooked,fridge,2,4
+any Dairy,Dairy,Cooked,freezer,6,75
+any Meat & fish,Meat & fish,Cooked,fridge,8,2
+any Dairy,Dairy,Cooked,freezer,3,65
+milk,Dairy,Cooked,fridge,6,3
+lemon,Fruit,Cooked,cupboard,4,0
+ham,Meat & fish,Cooked,fridge,3,4
+milk,Dairy,Cooked,fridge,5,3
+berry,Fruit,Cooked,fridge,8,2
+milk,Dairy,Cooked,fridge,3,3
+fish,Meat & fish,Cooked,freezer,6,57
+any Fruit,Fruit,Cooked,fridge,3,3
+lettuce,Vegetables,Cooked,cupboard,5,0
+beef,Meat & fish,Cooked,fridge,3,5
+strawberry,Fruit,Cooked,fridge,4,4
+any Pantry,Pantry,Cooked,fridge,3,3
+yogurt,Dairy,Cooked,freezer,5,49
+mince,Meat & fish,Cooked,fridge,2,3
+ham,Meat & fish,Cooked,cupboard,1,0
+any Vegetables,Vegetables,Cooked,fridge,1,3
+pepper,Vegetables,Cooked,freezer,4,65
+any Meat & fish,Meat & fish,Cooked,freezer,4,73
+any Vegetables,Vegetables,Cooked,fridge,4,4
+any Pantry,Pantry,Cooked,fridge,5,2
+any Pantry,Pantry,Cooked,cupboard,5,0
+chicken,Meat & fish,Cooked,freezer,4,59
+butter,Dairy,Cooked,freezer,7,73
+any Vegetables,Vegetables,Cooked,fridge,8,2
+feta,Dairy,Cooked,fridge,2,5
+spinach,Vegetables,Cooked,freezer,7,84
+mushroom,Vegetables,Cooked,fridge,5,4
+bread,Pantry,Cooked,fridge,5,3
+ham,Meat & fish,Cooked,freezer,7,68
+carrot,Vegetables,Cooked,fridge,5,3
+potato,Vegetables,Cooked,fridge,6,3
+strawberry,Fruit,Cooked,fridge,5,4
+mushroom,Vegetables,Cooked,fridge,5,4
+any Fruit,Fruit,Cooked,fridge,8,2
+ham,Meat & fish,Cooked,fridge,1,4
+chicken,Meat & fish,Cooked,cupboard,7,0
+pepper,Vegetables,Cooked,fridge,4,3
+mushroom,Vegetables,Cooked,freezer,3,73
+any Other,Other,Cooked,fridge,6,3
+ham,Meat & fish,Cooked,fridge,5,4
+butter,Dairy,Cooked,fridge,8,2
+egg,Dairy,Cooked,fridge,4,3
+salmon,Meat & fish,Cooked,cupboard,5,0
+berry,Fruit,Cooked,fridge,3,3
+banana,Fruit,Cooked,cupboard,5,0
+salmon,Meat & fish,Cooked,fridge,5,4
+berry,Fruit,Cooked,fridge,5,5
+any Vegetables,Vegetables,Cooked,cupboard,3,0
+ham,Meat & fish,Cooked,fridge,3,2
+bread,Pantry,Cooked,cupboard,5,0
+carrot,Vegetables,Cooked,fridge,8,2
+chicken,Meat & fish,Cooked,cupboard,4,0
+mushroom,Vegetables,Cooked,fridge,5,3
+beef,Meat & fish,Cooked,cupboard,6,0
+strawberry,Fruit,Cooked,fridge,4,6
+beef,Meat & fish,Cooked,fridge,5,3
+potato,Vegetables,Cooked,freezer,4,74
+potato,Vegetables,Cooked,cupboard,7,0
+ham,Meat & fish,Cooked,fridge,2,3
+salmon,Meat & fish,Cooked,cupboard,4,0
+fish,Meat & fish,Cooked,cupboard,4,0
+any Meat & fish,Meat & fish,Cooked,freezer,4,47
+cheese,Dairy,Cooked,fridge,3,5
+bread,Pantry,Cooked,freezer,4,67
+any Pantry,Pantry,Cooked,cupboard,1,0
+any Meat & fish,Meat & fish,Cooked,fridge,6,3
+carrot,Vegetables,Cooked,fridge,6,3
+any Dairy,Dairy,Cooked,fridge,9,1
+salmon,Meat & fish,Cooked,cupboard,6,0
+mushroom,Vegetables,Cooked,freezer,2,105
+spinach,Vegetables,Cooked,fridge,3,3
+berry,Fruit,Cooked,fridge,2,5
+rice,Pantry,Cooked,cupboard,2,0
+pasta,Pantry,Cooked,fridge,1,4
+berry,Fruit,Cooked,fridge,4,5
+any Pantry,Pantry,Cooked,fridge,5,3
+any Pantry,Pantry,Cooked,fridge,3,4
+carrot,Vegetables,Cooked,fridge,6,3
+beef,Meat & fish,Cooked,fridge,1,3
+any Meat & fish,Meat & fish,Cooked,fridge,6,3
+any Other,Other,Cooked,freezer,2,84
+any Vegetables,Vegetables,Cooked,fridge,9,2
+potato,Vegetables,Cooked,fridge,4,3
+any Pantry,Pantry,Cooked,freezer,5,64
+carrot,Vegetables,Cooked,freezer,4,83
+rice,Pantry,Cooked,freezer,6,89
+chicken,Meat & fish,Cooked,fridge,3,3
+carrot,Vegetables,Cooked,cupboard,4,0
+rice,Pantry,Cooked,fridge,6,1
+any Fruit,Fruit,Cooked,fridge,4,4
+ham,Meat & fish,Cooked,cupboard,5,0
+lemon,Fruit,Cooked,freezer,1,65
+cheese,Dairy,Cooked,cupboard,3,0
+lemon,Fruit,Cooked,cupboard,4,0
+bread,Pantry,Cooked,fridge,6,2
+banana,Fruit,Cooked,fridge,5,2
+pepper,Vegetables,Cooked,freezer,4,79
+tomato,Vegetables,Cooked,fridge,1,3
+spinach,Vegetables,Cooked,fridge,6,3
+fish,Meat & fish,Cooked,fridge,3,5
+beef,Meat & fish,Cooked,fridge,7,2
+any Meat & fish,Meat & fish,Cooked,fridge,4,5
+bread,Pantry,Cooked,fridge,4,3
+salad,Vegetables,Cooked,fridge,2,4
+pepper,Vegetables,Cooked,fridge,4,3
+feta,Dairy,Cooked,cupboard,1,0
+rice,Pantry,Cooked,cupboard,3,0
+potato,Vegetables,Cooked,fridge,5,4
+mince,Meat & fish,Cooked,fridge,3,4
+any Meat & fish,Meat & fish,Cooked,fridge,3,5
+banana,Fruit,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,fridge,6,4
+any Other,Other,Cooked,fridge,2,5
+milk,Dairy,Cooked,cupboard,4,0
+tomato,Vegetables,Cooked,freezer,3,70
+any Meat & fish,Meat & fish,Cooked,fridge,4,4
+fish,Meat & fish,Cooked,fridge,3,4
+beef,Meat & fish,Cooked,cupboard,5,0
+salmon,Meat & fish,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,fridge,4,3
+bread,Pantry,Cooked,freezer,7,68
+bread,Pantry,Cooked,fridge,3,3
+bread,Pantry,Cooked,cupboard,5,0
+butter,Dairy,Cooked,fridge,2,6
+ham,Meat & fish,Cooked,cupboard,4,0
+fish,Meat & fish,Cooked,fridge,3,4
+spinach,Vegetables,Cooked,fridge,1,3
+fish,Meat & fish,Cooked,fridge,4,4
+any Vegetables,Vegetables,Cooked,cupboard,4,0
+berry,Fruit,Cooked,fridge,5,3
+lemon,Fruit,Cooked,freezer,5,62
+salmon,Meat & fish,Cooked,fridge,4,3
+lemon,Fruit,Cooked,fridge,4,3
+onion,Vegetables,Cooked,fridge,2,5
+any Other,Other,Cooked,fridge,5,2
+ham,Meat & fish,Cooked,fridge,5,4
+salmon,Meat & fish,Cooked,cupboard,6,0
+beef,Meat & fish,Cooked,freezer,3,62
+tomato,Vegetables,Cooked,fridge,7,3
+pepper,Vegetables,Cooked,fridge,8,3
+any Fruit,Fruit,Cooked,freezer,6,76
+ham,Meat & fish,Cooked,fridge,5,3
+potato,Vegetables,Cooked,fridge,2,3
+egg,Dairy,Cooked,freezer,4,78
+strawberry,Fruit,Cooked,freezer,6,67
+mince,Meat & fish,Cooked,fridge,2,5
+egg,Dairy,Cooked,fridge,4,4
+any Vegetables,Vegetables,Cooked,fridge,2,5
+zucchini,Vegetables,Cooked,fridge,4,4
+any Fruit,Fruit,Cooked,fridge,4,3
+egg,Dairy,Cooked,fridge,4,5
+spinach,Vegetables,Cooked,fridge,6,3
+mushroom,Vegetables,Cooked,fridge,7,2
+egg,Dairy,Cooked,fridge,7,2
+bread,Pantry,Cooked,cupboard,7,0
+any Meat & fish,Meat & fish,Cooked,fridge,7,2
+any Other,Other,Cooked,fridge,6,4
+lettuce,Vegetables,Cooked,freezer,2,65
+banana,Fruit,Cooked,fridge,3,3
+cheese,Dairy,Cooked,cupboard,3,0
+any Pantry,Pantry,Cooked,fridge,7,3
+bread,Pantry,Cooked,freezer,2,69
+any Other,Other,Cooked,fridge,4,3
+strawberry,Fruit,Cooked,fridge,6,2
+banana,Fruit,Cooked,fridge,2,5
+yogurt,Dairy,Cooked,freezer,2,110
+salad,Vegetables,Cooked,cupboard,7,0
+any Meat & fish,Meat & fish,Cooked,freezer,3,87
+milk,Dairy,Cooked,fridge,7,3
+pork,Meat & fish,Cooked,fridge,4,5
+beef,Meat & fish,Cooked,cupboard,5,0
+carrot,Vegetables,Cooked,cupboard,5,0
+mince,Meat & fish,Cooked,fridge,4,3
+zucchini,Vegetables,Cooked,fridge,3,4
+salmon,Meat & fish,Cooked,fridge,3,5
+egg,Dairy,Cooked,fridge,3,3
+tomato,Vegetables,Cooked,fridge,6,3
+salmon,Meat & fish,Cooked,fridge,7,2
+feta,Dairy,Cooked,freezer,4,79
+apple,Fruit,Cooked,cupboard,5,0
+cucumber,Vegetables,Cooked,fridge,2,5
+spinach,Vegetables,Cooked,freezer,4,70
+egg,Dairy,Cooked,freezer,4,89
+chicken,Meat & fish,Cooked,cupboard,5,0
+egg,Dairy,Cooked,fridge,7,2
+ham,Meat & fish,Cooked,cupboard,3,0
+lettuce,Vegetables,Cooked,freezer,4,73
+onion,Vegetables,Cooked,fridge,6,3
+any Meat & fish,Meat & fish,Cooked,fridge,5,3
+cucumber,Vegetables,Cooked,fridge,5,3
+beef,Meat & fish,Cooked,fridge,3,4
+cheese,Dairy,Cooked,fridge,3,5
+strawberry,Fruit,Cooked,freezer,8,145
+lettuce,Vegetables,Cooked,fridge,6,3
+butter,Dairy,Cooked,cupboard,5,0
+salad,Vegetables,Cooked,fridge,4,3
+lettuce,Vegetables,Cooked,cupboard,4,0
+any Meat & fish,Meat & fish,Cooked,freezer,1,83
+rice,Pantry,Cooked,cupboard,5,0
+ham,Meat & fish,Cooked,fridge,4,3
+any Pantry,Pantry,Cooked,fridge,2,4
+banana,Fruit,Cooked,freezer,6,80
+milk,Dairy,Cooked,fridge,8,3
+mince,Meat & fish,Cooked,fridge,4,4
+beef,Meat & fish,Cooked,cupboard,1,0
+apple,Fruit,Cooked,freezer,7,69
+butter,Dairy,Cooked,cupboard,6,0
+milk,Dairy,Cooked,freezer,4,53
+milk,Dairy,Cooked,fridge,3,5
+any Dairy,Dairy,Cooked,fridge,6,3
+salmon,Meat & fish,Cooked,fridge,4,4
+apple,Fruit,Cooked,fridge,4,3
+carrot,Vegetables,Cooked,fridge,7,2
+chicken,Meat & fish,Cooked,freezer,3,104
+banana,Fruit,Cooked,fridge,4,5
+pepper,Vegetables,Cooked,fridge,3,4
+milk,Dairy,Cooked,fridge,7,2
+any Fruit,Fruit,Cooked,freezer,3,56
+ham,Meat & fish,Cooked,fridge,4,4
+pasta,Pantry,Cooked,freezer,5,66
+mushroom,Vegetables,Cooked,fridge,6,3
+strawberry,Fruit,Cooked,freezer,2,116
+rice,Pantry,Cooked,freezer,4,76
+onion,Vegetables,Cooked,fridge,3,3
+carrot,Vegetables,Cooked,freezer,4,53
+pepper,Vegetables,Cooked,cupboard,7,0
+zucchini,Vegetables,Cooked,fridge,7,2
+apple,Fruit,Cooked,cupboard,4,0
+any Pantry,Pantry,Cooked,fridge,5,4
+potato,Vegetables,Cooked,cupboard,3,0
+any Dairy,Dairy,Cooked,freezer,3,69
+any Dairy,Dairy,Cooked,fridge,5,3
+any Vegetables,Vegetables,Cooked,fridge,4,2
+any Other,Other,Cooked,fridge,2,3
+cucumber,Vegetables,Cooked,fridge,5,3
+milk,Dairy,Cooked,fridge,6,4
+any Vegetables,Vegetables,Cooked,fridge,4,3
+potato,Vegetables,Cooked,fridge,5,3
+bread,Pantry,Cooked,fridge,6,3
+any Pantry,Pantry,Cooked,freezer,5,73
+egg,Dairy,Cooked,fridge,1,3
+any Vegetables,Vegetables,Cooked,fridge,4,4
+pork,Meat & fish,Cooked,freezer,3,81
+yogurt,Dairy,Cooked,fridge,1,4
+mince,Meat & fish,Cooked,fridge,6,2
+mince,Meat & fish,Cooked,freezer,2,68
+feta,Dairy,Cooked,freezer,5,83
+berry,Fruit,Cooked,freezer,8,93
+fish,Meat & fish,Cooked,cupboard,6,0
+rice,Pantry,Cooked,fridge,6,1
+chicken,Meat & fish,Cooked,cupboard,7,0
+any Meat & fish,Meat & fish,Cooked,fridge,4,5
+milk,Dairy,Cooked,fridge,4,4
+strawberry,Fruit,Cooked,fridge,6,4
+feta,Dairy,Cooked,fridge,8,3
+butter,Dairy,Cooked,fridge,7,2
+mince,Meat & fish,Cooked,fridge,6,3
+bread,Pantry,Cooked,fridge,4,3
+apple,Fruit,Cooked,fridge,5,4
+spinach,Vegetables,Cooked,cupboard,7,0
+apple,Fruit,Cooked,fridge,6,4
+mushroom,Vegetables,Cooked,fridge,6,3
+cheese,Dairy,Cooked,fridge,6,2
+salad,Vegetables,Cooked,fridge,5,3
+cheese,Dairy,Cooked,cupboard,8,0
+mince,Meat & fish,Cooked,fridge,3,4
+any Meat & fish,Meat & fish,Cooked,fridge,5,3
+milk,Dairy,Cooked,fridge,3,4
+salmon,Meat & fish,Cooked,fridge,4,3
+banana,Fruit,Cooked,fridge,7,2
+bread,Pantry,Cooked,fridge,8,2
+milk,Dairy,Cooked,fridge,5,3
+berry,Fruit,Cooked,cupboard,4,0
+fish,Meat & fish,Cooked,freezer,2,82
+feta,Dairy,Cooked,freezer,3,66
+bread,Pantry,Cooked,fridge,5,4
+mushroom,Vegetables,Cooked,cupboard,6,0
+banana,Fruit,Cooked,fridge,7,2
+pork,Meat & fish,Cooked,cupboard,5,0
+cucumber,Vegetables,Cooked,fridge,4,4
+mince,Meat & fish,Cooked,fridge,5,3
+beef,Meat & fish,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,fridge,4,5
+rice,Pantry,Cooked,fridge,5,1
+feta,Dairy,Cooked,cupboard,5,0
+zucchini,Vegetables,Cooked,fridge,5,3
+mince,Meat & fish,Cooked,cupboard,1,0
+any Fruit,Fruit,Cooked,cupboard,8,0
+feta,Dairy,Cooked,fridge,5,3
+tomato,Vegetables,Cooked,freezer,3,92
+salad,Vegetables,Cooked,fridge,2,4
+any Fruit,Fruit,Cooked,cupboard,6,0
+fish,Meat & fish,Cooked,cupboard,3,0
+lemon,Fruit,Cooked,fridge,6,3
+feta,Dairy,Cooked,fridge,2,3
+bread,Pantry,Cooked,cupboard,5,0
+berry,Fruit,Cooked,freezer,3,47
+pork,Meat & fish,Cooked,fridge,6,3
+spinach,Vegetables,Cooked,fridge,5,4
+any Pantry,Pantry,Cooked,freezer,3,51
+butter,Dairy,Cooked,fridge,3,4
+any Vegetables,Vegetables,Cooked,fridge,3,5
+lettuce,Vegetables,Cooked,fridge,4,3
+any Meat & fish,Meat & fish,Cooked,fridge,5,3
+cucumber,Vegetables,Cooked,freezer,2,95
+feta,Dairy,Cooked,freezer,5,60
+mince,Meat & fish,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,fridge,9,2
+mushroom,Vegetables,Cooked,fridge,7,3
+any Dairy,Dairy,Cooked,fridge,4,4
+fish,Meat & fish,Cooked,fridge,7,2
+spinach,Vegetables,Cooked,cupboard,6,0
+salad,Vegetables,Cooked,fridge,1,4
+mushroom,Vegetables,Cooked,cupboard,6,0
+lemon,Fruit,Cooked,cupboard,3,0
+pork,Meat & fish,Cooked,fridge,6,4
+beef,Meat & fish,Cooked,fridge,7,3
+banana,Fruit,Cooked,freezer,5,75
+yogurt,Dairy,Cooked,fridge,2,4
+rice,Pantry,Cooked,freezer,6,83
+any Other,Other,Cooked,fridge,5,3
+tomato,Vegetables,Cooked,fridge,6,2
+egg,Dairy,Cooked,fridge,3,4
+chicken,Meat & fish,Cooked,fridge,3,3
+butter,Dairy,Cooked,fridge,7,3
+strawberry,Fruit,Cooked,fridge,3,5
+lettuce,Vegetables,Cooked,fridge,6,3
+lemon,Fruit,Cooked,fridge,4,3
+onion,Vegetables,Cooked,cupboard,6,0
+carrot,Vegetables,Cooked,fridge,4,4
+yogurt,Dairy,Cooked,cupboard,7,0
+milk,Dairy,Cooked,fridge,5,3
+bread,Pantry,Cooked,cupboard,5,0
+banana,Fruit,Cooked,cupboard,1,0
+strawberry,Fruit,Cooked,freezer,4,64
+tomato,Vegetables,Cooked,freezer,5,99
+feta,Dairy,Cooked,fridge,7,3
+carrot,Vegetables,Cooked,cupboard,4,0
+chicken,Meat & fish,Cooked,freezer,6,89
+pork,Meat & fish,Cooked,cupboard,3,0
+bread,Pantry,Cooked,freezer,6,55
+tomato,Vegetables,Cooked,fridge,5,4
+zucchini,Vegetables,Cooked,fridge,4,4
+any Dairy,Dairy,Cooked,fridge,2,3
+egg,Dairy,Cooked,fridge,3,4
+any Dairy,Dairy,Cooked,freezer,6,78
+any Fruit,Fruit,Cooked,freezer,4,80
+fish,Meat & fish,Cooked,cupboard,3,0
+egg,Dairy,Cooked,fridge,5,3
+bread,Pantry,Cooked,fridge,7,2
+fish,Meat & fish,Cooked,cupboard,3,0
+zucchini,Vegetables,Cooked,fridge,5,3
+cucumber,Vegetables,Cooked,freezer,1,62
+any Other,Other,Cooked,freezer,8,73
+banana,Fruit,Cooked,freezer,5,49
+any Dairy,Dairy,Cooked,fridge,3,3
+ham,Meat & fish,Cooked,fridge,3,4
+cucumber,Vegetables,Cooked,freezer,6,82
+onion,Vegetables,Cooked,fridge,1,4
+lemon,Fruit,Cooked,fridge,5,4
+mince,Meat & fish,Cooked,fridge,8,2
+bread,Pantry,Cooked,fridge,7,3
+salmon,Meat & fish,Cooked,fridge,8,2
+salmon,Meat & fish,Cooked,fridge,7,2
+strawberry,Fruit,Cooked,freezer,5,84
+chicken,Meat & fish,Cooked,freezer,4,109
+mince,Meat & fish,Cooked,fridge,7,2
+any Other,Other,Cooked,cupboard,10,0
+mince,Meat & fish,Cooked,fridge,4,5
+egg,Dairy,Cooked,fridge,3,3
+strawberry,Fruit,Cooked,fridge,8,2
+milk,Dairy,Cooked,fridge,4,3
+butter,Dairy,Cooked,fridge,6,2
+any Dairy,Dairy,Cooked,fridge,6,2
+zucchini,Vegetables,Cooked,freezer,4,52
+strawberry,Fruit,Cooked,cupboard,2,0
+pepper,Vegetables,Cooked,fridge,6,3
+potato,Vegetables,Cooked,fridge,4,5
+tomato,Vegetables,Cooked,fridge,4,3
+fish,Meat & fish,Cooked,fridge,3,4
+any Other,Other,Cooked,cupboard,7,0
+feta,Dairy,Cooked,fridge,2,3
+salmon,Meat & fish,Cooked,fridge,4,3
+lemon,Fruit,Cooked,freezer,4,74
+fish,Meat & fish,Cooked,freezer,1,82
+milk,Dairy,Cooked,freezer,5,76
+any Meat & fish,Meat & fish,Cooked,cupboard,4,0
+egg,Dairy,Cooked,fridge,2,4
+spinach,Vegetables,Cooked,fridge,6,4
+any Pantry,Pantry,Cooked,fridge,2,5
+onion,Vegetables,Cooked,cupboard,6,0
+beef,Meat & fish,Cooked,fridge,2,4
+lettuce,Vegetables,Cooked,cupboard,5,0
+egg,Dairy,Cooked,fridge,3,4
+potato,Vegetables,Cooked,fridge,5,3
+pasta,Pantry,Cooked,freezer,7,64
+any Vegetables,Vegetables,Cooked,freezer,7,71
+any Meat & fish,Meat & fish,Cooked,freezer,6,84
+egg,Dairy,Cooked,freezer,4,67
+beef,Meat & fish,Cooked,fridge,5,3
+ham,Meat & fish,Cooked,freezer,6,82
+any Pantry,Pantry,Cooked,freezer,7,103
+apple,Fruit,Cooked,fridge,1,4
+pork,Meat & fish,Cooked,fridge,7,2
+salmon,Meat & fish,Cooked,cupboard,3,0
+tomato,Vegetables,Cooked,freezer,6,86
+berry,Fruit,Cooked,fridge,1,5
+cheese,Dairy,Cooked,fridge,3,4
+any Meat & fish,Meat & fish,Cooked,fridge,4,4
+berry,Fruit,Cooked,freezer,6,54
+cheese,Dairy,Cooked,cupboard,4,0
+rice,Pantry,Cooked,fridge,6,1
+milk,Dairy,Cooked,fridge,9,2
+any Dairy,Dairy,Cooked,freezer,6,96
+strawberry,Fruit,Cooked,fridge,8,2
+lemon,Fruit,Cooked,fridge,6,3
+butter,Dairy,Cooked,fridge,5,3
+onion,Vegetables,Cooked,freezer,1,63
+bread,Pantry,Cooked,fridge,4,3
+beef,Meat & fish,Cooked,fridge,4,3
+fish,Meat & fish,Cooked,freezer,2,67
+banana,Fruit,Cooked,fridge,3,4
+berry,Fruit,Cooked,cupboard,4,0
+milk,Dairy,Cooked,fridge,5,3
+egg,Dairy,Cooked,fridge,2,3
+banana,Fruit,Cooked,fridge,6,2
+lettuce,Vegetables,Cooked,freezer,5,77
+onion,Vegetables,Cooked,freezer,5,125
+pasta,Pantry,Cooked,cupboard,7,0
+lettuce,Vegetables,Cooked,fridge,3,4
+any Vegetables,Vegetables,Cooked,fridge,3,3
+any Fruit,Fruit,Cooked,cupboard,5,0
+pork,Meat & fish,Cooked,cupboard,5,0
+apple,Fruit,Cooked,fridge,8,2
+chicken,Meat & fish,Cooked,freezer,7,86
+chicken,Meat & fish,Cooked,fridge,7,2
+egg,Dairy,Cooked,fridge,4,3
+salad,Vegetables,Cooked,fridge,2,3
+chicken,Meat & fish,Cooked,fridge,5,4
+zucchini,Vegetables,Cooked,fridge,5,5
+salmon,Meat & fish,Cooked,cupboard,3,0
+spinach,Vegetables,Cooked,fridge,4,3
+egg,Dairy,Cooked,fridge,3,4
+bread,Pantry,Cooked,fridge,4,4
+lemon,Fruit,Cooked,fridge,5,3
+egg,Dairy,Cooked,fridge,4,4
+salad,Vegetables,Cooked,fridge,4,4
+pasta,Pantry,Cooked,cupboard,6,0
+spinach,Vegetables,Cooked,fridge,7,3
+banana,Fruit,Cooked,freezer,6,71
+any Other,Other,Cooked,cupboard,4,0
+cheese,Dairy,Cooked,fridge,4,3
+potato,Vegetables,Cooked,fridge,9,1
+milk,Dairy,Cooked,freezer,4,126
+cucumber,Vegetables,Cooked,freezer,3,51
+berry,Fruit,Cooked,fridge,7,3
+rice,Pantry,Cooked,fridge,7,1
+mushroom,Vegetables,Cooked,fridge,3,4
+mince,Meat & fish,Cooked,fridge,5,4
+chicken,Meat & fish,Cooked,fridge,6,3
+milk,Dairy,Cooked,fridge,6,3
+cheese,Dairy,Cooked,fridge,7,3
+spinach,Vegetables,Cooked,fridge,4,4
+onion,Vegetables,Cooked,fridge,7,2
+feta,Dairy,Cooked,fridge,5,4
+salad,Vegetables,Cooked,freezer,2,89
+apple,Fruit,Cooked,cupboard,7,0
+lemon,Fruit,Cooked,freezer,7,91
+cucumber,Vegetables,Cooked,fridge,4,3
+milk,Dairy,Cooked,fridge,6,3
+yogurt,Dairy,Cooked,fridge,5,3
+carrot,Vegetables,Cooked,fridge,5,4
+yogurt,Dairy,Cooked,fridge,4,4
+salad,Vegetables,Cooked,freezer,3,68
+carrot,Vegetables,Cooked,cupboard,8,0
+pork,Meat & fish,Cooked,fridge,4,5
+beef,Meat & fish,Cooked,freezer,2,69
+any Fruit,Fruit,Cooked,cupboard,5,0
+carrot,Vegetables,Cooked,fridge,4,4
+milk,Dairy,Cooked,cupboard,5,0
+zucchini,Vegetables,Cooked,fridge,3,5
+any Dairy,Dairy,Cooked,cupboard,3,0
+pepper,Vegetables,Cooked,fridge,1,4
+any Vegetables,Vegetables,Cooked,fridge,6,3
+butter,Dairy,Cooked,cupboard,2,0
+pasta,Pantry,Cooked,freezer,5,66
+bread,Pantry,Cooked,freezer,5,73
+carrot,Vegetables,Cooked,freezer,6,79
+any Dairy,Dairy,Cooked,fridge,5,3
+any Vegetables,Vegetables,Cooked,fridge,5,4
+yogurt,Dairy,Cooked,fridge,3,4
+pork,Meat & fish,Cooked,fridge,5,3
+any Fruit,Fruit,Cooked,fridge,6,4
+cucumber,Vegetables,Cooked,fridge,4,4
+banana,Fruit,Cooked,cupboard,4,0
+cucumber,Vegetables,Cooked,fridge,4,3
+apple,Fruit,Cooked,fridge,9,1
+tomato,Vegetables,Cooked,fridge,7,3
+any Pantry,Pantry,Cooked,fridge,1,4
+apple,Fruit,Cooked,fridge,1,3
+butter,Dairy,Cooked,cupboard,4,0
+cucumber,Vegetables,Cooked,fridge,7,2
+egg,Dairy,Cooked,fridge,4,5
+ham,Meat & fish,Cooked,cupboard,2,0
+ham,Meat & fish,Cooked,fridge,6,4
+salmon,Meat & fish,Cooked,cupboard,6,0
+pasta,Pantry,Cooked,fridge,2,5
+mushroom,Vegetables,Cooked,fridge,4,4
+cucumber,Vegetables,Cooked,fridge,4,3
+any Pantry,Pantry,Cooked,cupboard,5,0
+carrot,Vegetables,Cooked,fridge,9,2
+milk,Dairy,Cooked,fridge,6,2
+rice,Pantry,Cooked,fridge,4,1
+butter,Dairy,Cooked,cupboard,7,0
+any Pantry,Pantry,Cooked,cupboard,4,0
+potato,Vegetables,Cooked,fridge,5,4
+pasta,Pantry,Cooked,cupboard,6,0
+banana,Fruit,Cooked,cupboard,3,0
+pepper,Vegetables,Cooked,fridge,3,3
+mushroom,Vegetables,Cooked,fridge,2,4
+any Fruit,Fruit,Cooked,fridge,6,3
+any Fruit,Fruit,Cooked,fridge,9,3
+ham,Meat & fish,Cooked,fridge,9,2
+any Fruit,Fruit,Cooked,fridge,7,2
+salmon,Meat & fish,Cooked,cupboard,4,0
+lemon,Fruit,Cooked,fridge,5,4
+bread,Pantry,Cooked,freezer,4,88
+pasta,Pantry,Cooked,fridge,5,4
+yogurt,Dairy,Cooked,fridge,6,3
+mince,Meat & fish,Cooked,cupboard,6,0
+lettuce,Vegetables,Cooked,fridge,2,3
+any Vegetables,Vegetables,Cooked,fridge,5,4
+spinach,Vegetables,Cooked,cupboard,6,0
+any Pantry,Pantry,Cooked,fridge,5,3
+spinach,Vegetables,Cooked,cupboard,3,0
+yogurt,Dairy,Cooked,fridge,4,3
+apple,Fruit,Cooked,cupboard,1,0
+rice,Pantry,Cooked,freezer,3,81
+berry,Fruit,Cooked,cupboard,5,0
+banana,Fruit,Cooked,cupboard,4,0
+fish,Meat & fish,Cooked,fridge,3,3
+banana,Fruit,Cooked,freezer,4,62
+lemon,Fruit,Cooked,freezer,3,101
+any Vegetables,Vegetables,Cooked,fridge,3,4
+potato,Vegetables,Cooked,cupboard,5,0
+butter,Dairy,Cooked,fridge,7,2
+berry,Fruit,Cooked,cupboard,1,0
+any Dairy,Dairy,Cooked,freezer,1,89
+potato,Vegetables,Cooked,fridge,1,3
+carrot,Vegetables,Cooked,fridge,7,3
+zucchini,Vegetables,Cooked,freezer,1,70
+bread,Pantry,Cooked,fridge,2,4
+banana,Fruit,Cooked,cupboard,1,0
+any Pantry,Pantry,Cooked,freezer,6,52
+banana,Fruit,Cooked,freezer,6,72
+bread,Pantry,Cooked,freezer,3,60
+any Vegetables,Vegetables,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,fridge,2,4
+ham,Meat & fish,Cooked,fridge,8,2
+any Dairy,Dairy,Cooked,freezer,3,103
+zucchini,Vegetables,Cooked,fridge,4,4
+salmon,Meat & fish,Cooked,cupboard,6,0
+apple,Fruit,Cooked,fridge,5,4
+egg,Dairy,Cooked,fridge,5,3
+egg,Dairy,Cooked,fridge,4,3
+feta,Dairy,Cooked,freezer,5,82
+pork,Meat & fish,Cooked,fridge,7,2
+berry,Fruit,Cooked,fridge,6,2
+banana,Fruit,Cooked,fridge,6,3
+zucchini,Vegetables,Cooked,fridge,6,3
+butter,Dairy,Cooked,freezer,3,81
+rice,Pantry,Cooked,fridge,2,1
+salmon,Meat & fish,Cooked,fridge,5,3
+tomato,Vegetables,Cooked,freezer,4,73
+any Dairy,Dairy,Cooked,fridge,3,5
+bread,Pantry,Cooked,fridge,5,3
+onion,Vegetables,Cooked,fridge,5,4
+milk,Dairy,Cooked,freezer,4,107
+cheese,Dairy,Cooked,fridge,1,4
+yogurt,Dairy,Cooked,fridge,3,4
+lemon,Fruit,Cooked,fridge,7,3
+strawberry,Fruit,Cooked,cupboard,7,0
+beef,Meat & fish,Cooked,cupboard,3,0
+lettuce,Vegetables,Cooked,fridge,4,3
+zucchini,Vegetables,Cooked,cupboard,9,0
+salmon,Meat & fish,Cooked,fridge,3,5
+any Other,Other,Cooked,fridge,6,3
+feta,Dairy,Cooked,fridge,3,4
+any Dairy,Dairy,Cooked,fridge,1,3
+lemon,Fruit,Cooked,fridge,4,3
+any Dairy,Dairy,Cooked,fridge,5,3
+any Meat & fish,Meat & fish,Cooked,freezer,4,112
+any Dairy,Dairy,Cooked,fridge,4,4
+pork,Meat & fish,Cooked,fridge,1,4
+apple,Fruit,Cooked,fridge,4,5
+rice,Pantry,Cooked,fridge,6,1
+egg,Dairy,Cooked,fridge,3,3
+any Dairy,Dairy,Cooked,fridge,5,4
+zucchini,Vegetables,Cooked,freezer,4,65
+mushroom,Vegetables,Cooked,fridge,6,2
+lemon,Fruit,Cooked,cupboard,4,0
+butter,Dairy,Cooked,cupboard,3,0
+banana,Fruit,Cooked,cupboard,7,0
+any Fruit,Fruit,Cooked,fridge,4,4
+cucumber,Vegetables,Cooked,freezer,5,69
+any Other,Other,Cooked,cupboard,7,0
+berry,Fruit,Cooked,cupboard,4,0
+feta,Dairy,Cooked,fridge,5,3
+butter,Dairy,Cooked,fridge,6,3
+potato,Vegetables,Cooked,freezer,6,83
+spinach,Vegetables,Cooked,fridge,5,3
+beef,Meat & fish,Cooked,fridge,4,4
+feta,Dairy,Cooked,fridge,1,3
+cucumber,Vegetables,Cooked,fridge,3,4
+any Vegetables,Vegetables,Cooked,cupboard,4,0
+tomato,Vegetables,Cooked,fridge,2,3
+potato,Vegetables,Cooked,cupboard,3,0
+lemon,Fruit,Cooked,fridge,6,4
+pepper,Vegetables,Cooked,cupboard,4,0
+spinach,Vegetables,Cooked,cupboard,3,0
+any Pantry,Pantry,Cooked,fridge,2,4
+any Fruit,Fruit,Cooked,fridge,3,3
+any Vegetables,Vegetables,Cooked,fridge,10,2
+pasta,Pantry,Cooked,fridge,5,3
+pasta,Pantry,Cooked,cupboard,6,0
+butter,Dairy,Cooked,cupboard,8,0
+any Vegetables,Vegetables,Cooked,freezer,2,64
+any Fruit,Fruit,Cooked,fridge,3,4
+salmon,Meat & fish,Cooked,freezer,4,55
+cheese,Dairy,Cooked,cupboard,6,0
+zucchini,Vegetables,Cooked,fridge,6,2
+any Other,Other,Cooked,fridge,4,4
+any Vegetables,Vegetables,Cooked,freezer,4,78
+spinach,Vegetables,Cooked,fridge,6,3
+any Pantry,Pantry,Cooked,freezer,5,109
+yogurt,Dairy,Cooked,fridge,6,2
+spinach,Vegetables,Cooked,cupboard,2,0
+any Meat & fish,Meat & fish,Cooked,fridge,2,3
+any Pantry,Pantry,Cooked,cupboard,3,0
+feta,Dairy,Cooked,fridge,4,3
+butter,Dairy,Cooked,fridge,7,3
+mushroom,Vegetables,Cooked,fridge,4,3
+beef,Meat & fish,Cooked,freezer,6,87
+fish,Meat & fish,Cooked,fridge,4,4
+egg,Dairy,Cooked,cupboard,5,0
+onion,Vegetables,Cooked,cupboard,4,0
+fish,Meat & fish,Cooked,fridge,6,4
+spinach,Vegetables,Cooked,fridge,7,2
+milk,Dairy,Cooked,freezer,5,74
+cheese,Dairy,Cooked,fridge,2,3
+lemon,Fruit,Cooked,fridge,3,6
+any Dairy,Dairy,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,cupboard,6,0
+any Other,Other,Cooked,freezer,5,62
+any Other,Other,Cooked,cupboard,3,0
+rice,Pantry,Cooked,fridge,2,1
+mushroom,Vegetables,Cooked,fridge,3,4
+salad,Vegetables,Cooked,cupboard,5,0
+mince,Meat & fish,Cooked,fridge,4,3
+berry,Fruit,Cooked,fridge,5,4
+cucumber,Vegetables,Cooked,fridge,3,3
+mince,Meat & fish,Cooked,cupboard,6,0
+any Dairy,Dairy,Cooked,cupboard,4,0
+mince,Meat & fish,Cooked,freezer,5,103
+lettuce,Vegetables,Cooked,fridge,4,4
+salmon,Meat & fish,Cooked,freezer,3,49
+pepper,Vegetables,Cooked,fridge,4,3
+potato,Vegetables,Cooked,freezer,5,62
+potato,Vegetables,Cooked,cupboard,4,0
+feta,Dairy,Cooked,fridge,4,4
+any Dairy,Dairy,Cooked,fridge,4,4
+carrot,Vegetables,Cooked,fridge,6,3
+mince,Meat & fish,Cooked,fridge,2,4
+egg,Dairy,Cooked,cupboard,5,0
+fish,Meat & fish,Cooked,cupboard,4,0
+banana,Fruit,Cooked,fridge,1,4
+feta,Dairy,Cooked,fridge,3,3
+salad,Vegetables,Cooked,fridge,5,3
+cheese,Dairy,Cooked,fridge,4,3
+berry,Fruit,Cooked,fridge,5,3
+mince,Meat & fish,Cooked,fridge,2,4
+ham,Meat & fish,Cooked,fridge,1,3
+feta,Dairy,Cooked,fridge,6,3
+butter,Dairy,Cooked,fridge,4,4
+berry,Fruit,Cooked,fridge,7,2
+mushroom,Vegetables,Cooked,fridge,3,4
+any Vegetables,Vegetables,Cooked,fridge,6,3
+mushroom,Vegetables,Cooked,freezer,6,80
+tomato,Vegetables,Cooked,cupboard,2,0
+salmon,Meat & fish,Cooked,fridge,3,4
+berry,Fruit,Cooked,cupboard,7,0
+any Meat & fish,Meat & fish,Cooked,fridge,2,4
+lettuce,Vegetables,Cooked,cupboard,3,0
+feta,Dairy,Cooked,cupboard,7,0
+any Fruit,Fruit,Cooked,freezer,3,59
+fish,Meat & fish,Cooked,fridge,5,3
+beef,Meat & fish,Cooked,fridge,5,3
+any Dairy,Dairy,Cooked,fridge,5,3
+any Dairy,Dairy,Cooked,freezer,4,79
+feta,Dairy,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,fridge,7,3
+onion,Vegetables,Cooked,fridge,1,5
+any Fruit,Fruit,Cooked,fridge,8,2
+rice,Pantry,Cooked,freezer,4,108
+butter,Dairy,Cooked,fridge,3,3
+cucumber,Vegetables,Cooked,freezer,1,81
+mince,Meat & fish,Cooked,fridge,5,3
+mushroom,Vegetables,Cooked,fridge,5,3
+potato,Vegetables,Cooked,fridge,2,4
+butter,Dairy,Cooked,cupboard,4,0
+ham,Meat & fish,Cooked,freezer,4,80
+berry,Fruit,Cooked,fridge,3,3
+pasta,Pantry,Cooked,fridge,7,2
+feta,Dairy,Cooked,fridge,4,3
+bread,Pantry,Cooked,fridge,4,3
+mince,Meat & fish,Cooked,fridge,4,3
+fish,Meat & fish,Cooked,freezer,4,59
+banana,Fruit,Cooked,freezer,3,103
+chicken,Meat & fish,Cooked,fridge,4,6
+fish,Meat & fish,Cooked,freezer,3,60
+lettuce,Vegetables,Cooked,fridge,7,3
+pepper,Vegetables,Cooked,fridge,6,2
+any Other,Other,Cooked,cupboard,6,0
+salad,Vegetables,Cooked,cupboard,5,0
+salmon,Meat & fish,Cooked,freezer,1,84
+strawberry,Fruit,Cooked,fridge,5,3
+salmon,Meat & fish,Cooked,cupboard,4,0
+any Vegetables,Vegetables,Cooked,freezer,5,100
+egg,Dairy,Cooked,fridge,6,3
+mushroom,Vegetables,Cooked,fridge,7,3
+berry,Fruit,Cooked,fridge,5,2
+rice,Pantry,Cooked,fridge,6,1
+butter,Dairy,Cooked,fridge,4,3
+potato,Vegetables,Cooked,fridge,6,3
+any Vegetables,Vegetables,Cooked,fridge,8,2
+egg,Dairy,Cooked,freezer,3,91
+zucchini,Vegetables,Cooked,fridge,6,2
+cheese,Dairy,Cooked,freezer,8,88
+bread,Pantry,Cooked,fridge,3,3
+pasta,Pantry,Cooked,fridge,4,3
+rice,Pantry,Cooked,freezer,4,98
+any Dairy,Dairy,Cooked,fridge,3,3
+any Vegetables,Vegetables,Cooked,fridge,1,5
+spinach,Vegetables,Cooked,fridge,7,2
+zucchini,Vegetables,Cooked,fridge,3,5
+strawberry,Fruit,Cooked,fridge,6,3
+beef,Meat & fish,Cooked,fridge,7,2
+tomato,Vegetables,Cooked,freezer,6,89
+fish,Meat & fish,Cooked,cupboard,5,0
+berry,Fruit,Cooked,freezer,4,86
+lettuce,Vegetables,Cooked,fridge,2,5
+potato,Vegetables,Cooked,fridge,3,5
+pork,Meat & fish,Cooked,freezer,5,73
+strawberry,Fruit,Cooked,fridge,3,4
+bread,Pantry,Cooked,cupboard,3,0
+any Vegetables,Vegetables,Cooked,fridge,4,3
+apple,Fruit,Cooked,cupboard,6,0
+zucchini,Vegetables,Cooked,fridge,3,3
+ham,Meat & fish,Cooked,cupboard,3,0
+pepper,Vegetables,Cooked,fridge,1,4
+zucchini,Vegetables,Cooked,cupboard,7,0
+fish,Meat & fish,Cooked,cupboard,5,0
+pork,Meat & fish,Cooked,freezer,7,58
+any Other,Other,Cooked,freezer,6,67
+banana,Fruit,Cooked,fridge,5,3
+fish,Meat & fish,Cooked,fridge,4,5
+any Fruit,Fruit,Cooked,fridge,4,5
+any Pantry,Pantry,Cooked,fridge,5,3
+any Meat & fish,Meat & fish,Cooked,fridge,9,2
+strawberry,Fruit,Cooked,freezer,5,85
+mushroom,Vegetables,Cooked,cupboard,5,0
+bread,Pantry,Cooked,fridge,5,2
+tomato,Vegetables,Cooked,fridge,3,5
+yogurt,Dairy,Cooked,fridge,6,3
+any Fruit,Fruit,Cooked,fridge,6,3
+carrot,Vegetables,Cooked,fridge,5,5
+milk,Dairy,Cooked,cupboard,2,0
+apple,Fruit,Cooked,fridge,5,4
+carrot,Vegetables,Cooked,freezer,5,96
+bread,Pantry,Cooked,fridge,5,3
+any Dairy,Dairy,Cooked,freezer,6,71
+pork,Meat & fish,Cooked,cupboard,2,0
+rice,Pantry,Cooked,freezer,8,91
+fish,Meat & fish,Cooked,fridge,5,3
+apple,Fruit,Cooked,fridge,4,3
+pasta,Pantry,Cooked,cupboard,4,0
+beef,Meat & fish,Cooked,fridge,4,5
+any Fruit,Fruit,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,cupboard,2,0
+egg,Dairy,Cooked,freezer,6,70
+pork,Meat & fish,Cooked,fridge,2,5
+carrot,Vegetables,Cooked,cupboard,3,0
+carrot,Vegetables,Cooked,fridge,6,3
+pork,Meat & fish,Cooked,fridge,9,2
+ham,Meat & fish,Cooked,fridge,6,3
+pork,Meat & fish,Cooked,fridge,5,3
+spinach,Vegetables,Cooked,fridge,4,3
+strawberry,Fruit,Cooked,fridge,4,3
+any Fruit,Fruit,Cooked,freezer,2,82
+any Other,Other,Cooked,fridge,5,3
+cucumber,Vegetables,Cooked,fridge,4,3
+any Fruit,Fruit,Cooked,cupboard,4,0
+strawberry,Fruit,Cooked,fridge,4,3
+banana,Fruit,Cooked,cupboard,6,0
+any Fruit,Fruit,Cooked,fridge,6,2
+lettuce,Vegetables,Cooked,fridge,8,2
+potato,Vegetables,Cooked,fridge,2,4
+zucchini,Vegetables,Cooked,fridge,5,4
+chicken,Meat & fish,Cooked,fridge,5,3
+apple,Fruit,Cooked,fridge,5,3
+pepper,Vegetables,Cooked,cupboard,1,0
+strawberry,Fruit,Cooked,freezer,7,86
+yogurt,Dairy,Cooked,cupboard,5,0
+lemon,Fruit,Cooked,freezer,3,77
+lemon,Fruit,Cooked,cupboard,6,0
+salmon,Meat & fish,Cooked,fridge,1,3
+apple,Fruit,Cooked,fridge,7,2
+carrot,Vegetables,Cooked,fridge,3,4
+any Pantry,Pantry,Cooked,fridge,4,4
+salmon,Meat & fish,Cooked,cupboard,4,0
+carrot,Vegetables,Cooked,fridge,3,3
+bread,Pantry,Cooked,fridge,4,3
+banana,Fruit,Cooked,fridge,5,3
+chicken,Meat & fish,Cooked,fridge,3,5
+ham,Meat & fish,Cooked,fridge,5,3
+cheese,Dairy,Cooked,fridge,1,3
+strawberry,Fruit,Cooked,fridge,5,3
+salmon,Meat & fish,Cooked,fridge,6,5
+pork,Meat & fish,Cooked,fridge,6,3
+mince,Meat & fish,Cooked,cupboard,8,0
+carrot,Vegetables,Cooked,freezer,5,60
+any Dairy,Dairy,Cooked,freezer,5,68
+butter,Dairy,Cooked,fridge,6,3
+apple,Fruit,Cooked,fridge,4,4
+any Pantry,Pantry,Cooked,fridge,7,2
+any Other,Other,Cooked,fridge,5,4
+lettuce,Vegetables,Cooked,cupboard,4,0
+egg,Dairy,Cooked,cupboard,4,0
+pepper,Vegetables,Cooked,fridge,2,3
+yogurt,Dairy,Cooked,fridge,3,4
+cheese,Dairy,Cooked,freezer,6,71
+cheese,Dairy,Cooked,fridge,4,4
+egg,Dairy,Cooked,cupboard,4,0
+rice,Pantry,Cooked,fridge,1,2
+salad,Vegetables,Cooked,fridge,6,3
+any Dairy,Dairy,Cooked,fridge,5,4
+carrot,Vegetables,Cooked,freezer,4,51
+salmon,Meat & fish,Cooked,fridge,7,3
+banana,Fruit,Cooked,freezer,5,86
+feta,Dairy,Cooked,fridge,5,4
+rice,Pantry,Cooked,freezer,2,94
+strawberry,Fruit,Cooked,cupboard,2,0
+egg,Dairy,Cooked,freezer,2,68
+yogurt,Dairy,Cooked,cupboard,6,0
+butter,Dairy,Cooked,fridge,6,3
+egg,Dairy,Cooked,fridge,6,3
+ham,Meat & fish,Cooked,cupboard,5,0
+pasta,Pantry,Cooked,cupboard,4,0
+yogurt,Dairy,Cooked,freezer,3,77
+pasta,Pantry,Cooked,freezer,7,102
+rice,Pantry,Cooked,freezer,5,75
+any Other,Other,Cooked,cupboard,6,0
+mince,Meat & fish,Cooked,fridge,1,3
+apple,Fruit,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,freezer,5,84
+any Vegetables,Vegetables,Cooked,fridge,2,4
+any Other,Other,Cooked,cupboard,6,0
+any Dairy,Dairy,Cooked,fridge,5,4
+any Vegetables,Vegetables,Cooked,freezer,5,72
+onion,Vegetables,Cooked,cupboard,6,0
+salad,Vegetables,Cooked,freezer,2,66
+any Other,Other,Cooked,cupboard,1,0
+potato,Vegetables,Cooked,fridge,5,3
+pork,Meat & fish,Cooked,fridge,3,3
+mince,Meat & fish,Cooked,fridge,6,3
+salad,Vegetables,Cooked,fridge,4,2
+berry,Fruit,Cooked,freezer,1,134
+ham,Meat & fish,Cooked,fridge,3,5
+ham,Meat & fish,Cooked,fridge,5,4
+any Vegetables,Vegetables,Cooked,fridge,8,2
+milk,Dairy,Cooked,fridge,4,4
+bread,Pantry,Cooked,freezer,3,88
+spinach,Vegetables,Cooked,fridge,5,3
+yogurt,Dairy,Cooked,freezer,6,80
+onion,Vegetables,Cooked,fridge,4,4
+potato,Vegetables,Cooked,cupboard,8,0
+zucchini,Vegetables,Cooked,freezer,2,58
+bread,Pantry,Cooked,fridge,2,5
+pork,Meat & fish,Cooked,cupboard,7,0
+yogurt,Dairy,Cooked,fridge,7,3
+butter,Dairy,Cooked,fridge,5,3
+carrot,Vegetables,Cooked,fridge,2,3
+any Fruit,Fruit,Cooked,fridge,7,2
+potato,Vegetables,Cooked,fridge,4,5
+spinach,Vegetables,Cooked,freezer,5,56
+banana,Fruit,Cooked,fridge,5,3
+any Vegetables,Vegetables,Cooked,freezer,3,62
+salad,Vegetables,Cooked,fridge,3,6
+chicken,Meat & fish,Cooked,fridge,9,2
+any Vegetables,Vegetables,Cooked,fridge,5,3
+potato,Vegetables,Cooked,cupboard,4,0
+beef,Meat & fish,Cooked,fridge,3,4
+carrot,Vegetables,Cooked,cupboard,6,0
+carrot,Vegetables,Cooked,fridge,5,3
+any Meat & fish,Meat & fish,Cooked,fridge,1,3
+pasta,Pantry,Cooked,freezer,8,69
+egg,Dairy,Cooked,freezer,4,86
+mince,Meat & fish,Cooked,fridge,6,2
+fish,Meat & fish,Cooked,fridge,6,2
+lemon,Fruit,Cooked,fridge,5,3
+feta,Dairy,Cooked,fridge,5,3
+potato,Vegetables,Cooked,fridge,3,5
+beef,Meat & fish,Cooked,freezer,6,58
+zucchini,Vegetables,Cooked,fridge,7,3
+strawberry,Fruit,Cooked,freezer,3,93
+spinach,Vegetables,Cooked,cupboard,3,0
+salad,Vegetables,Cooked,freezer,5,61
+rice,Pantry,Cooked,freezer,2,71
+salmon,Meat & fish,Cooked,fridge,4,4
+rice,Pantry,Cooked,fridge,6,1
+mince,Meat & fish,Cooked,cupboard,2,0
+any Other,Other,Cooked,fridge,5,4
+pepper,Vegetables,Cooked,fridge,5,3
+lemon,Fruit,Cooked,fridge,4,5
+pork,Meat & fish,Cooked,fridge,2,4
+cheese,Dairy,Cooked,fridge,2,3
+carrot,Vegetables,Cooked,fridge,7,2
+milk,Dairy,Cooked,fridge,6,3
+carrot,Vegetables,Cooked,freezer,3,60
+mushroom,Vegetables,Cooked,fridge,3,3
+lemon,Fruit,Cooked,cupboard,2,0
+ham,Meat & fish,Cooked,fridge,4,3
+any Dairy,Dairy,Cooked,fridge,8,2
+strawberry,Fruit,Cooked,fridge,3,4
+any Meat & fish,Meat & fish,Cooked,cupboard,2,0
+spinach,Vegetables,Cooked,fridge,2,4
+any Fruit,Fruit,Cooked,freezer,4,56
+carrot,Vegetables,Cooked,fridge,4,4
+banana,Fruit,Cooked,fridge,2,4
+cucumber,Vegetables,Cooked,fridge,5,3
+any Dairy,Dairy,Cooked,fridge,5,3
+apple,Fruit,Cooked,fridge,3,4
+salad,Vegetables,Cooked,fridge,5,4
+butter,Dairy,Cooked,fridge,6,3
+rice,Pantry,Cooked,fridge,5,1
+zucchini,Vegetables,Cooked,cupboard,7,0
+berry,Fruit,Cooked,freezer,8,74
+onion,Vegetables,Cooked,freezer,3,62
+ham,Meat & fish,Cooked,fridge,1,3
+lettuce,Vegetables,Cooked,freezer,5,76
+bread,Pantry,Cooked,fridge,5,3
+salmon,Meat & fish,Cooked,fridge,6,2
+strawberry,Fruit,Cooked,fridge,7,2
+spinach,Vegetables,Cooked,fridge,7,2
+any Dairy,Dairy,Cooked,cupboard,7,0
+any Other,Other,Cooked,fridge,7,3
+strawberry,Fruit,Cooked,fridge,6,2
+lettuce,Vegetables,Cooked,freezer,9,73
+any Other,Other,Cooked,fridge,3,3
+pepper,Vegetables,Cooked,fridge,7,2
+pork,Meat & fish,Cooked,cupboard,4,0
+egg,Dairy,Cooked,fridge,6,3
+rice,Pantry,Cooked,fridge,7,1
+chicken,Meat & fish,Cooked,fridge,7,2
+pepper,Vegetables,Cooked,fridge,6,2
+any Fruit,Fruit,Cooked,fridge,7,3
+any Vegetables,Vegetables,Cooked,cupboard,3,0
+any Vegetables,Vegetables,Cooked,freezer,2,93
+any Pantry,Pantry,Cooked,freezer,4,60
+zucchini,Vegetables,Cooked,fridge,2,3
+any Dairy,Dairy,Cooked,fridge,4,3
+bread,Pantry,Cooked,fridge,5,4
+any Fruit,Fruit,Cooked,freezer,2,78
+fish,Meat & fish,Cooked,cupboard,3,0
+banana,Fruit,Cooked,fridge,3,3
+any Fruit,Fruit,Cooked,fridge,5,3
+mince,Meat & fish,Cooked,freezer,2,75
+feta,Dairy,Cooked,freezer,4,86
+bread,Pantry,Cooked,fridge,3,4
+butter,Dairy,Cooked,cupboard,5,0
+any Dairy,Dairy,Cooked,fridge,3,5
+yogurt,Dairy,Cooked,cupboard,4,0
+cucumber,Vegetables,Cooked,fridge,5,3
+zucchini,Vegetables,Cooked,fridge,4,4
+ham,Meat & fish,Cooked,freezer,2,63
+salmon,Meat & fish,Cooked,fridge,2,3
+butter,Dairy,Cooked,cupboard,6,0
+tomato,Vegetables,Cooked,fridge,7,2
+banana,Fruit,Cooked,freezer,3,79
+mushroom,Vegetables,Cooked,fridge,8,2
+any Other,Other,Cooked,freezer,4,85
+bread,Pantry,Cooked,fridge,4,5
+fish,Meat & fish,Cooked,fridge,9,2
+beef,Meat & fish,Cooked,freezer,4,105
+pork,Meat & fish,Cooked,freezer,6,82
+mushroom,Vegetables,Cooked,cupboard,1,0
+feta,Dairy,Cooked,fridge,3,4
+carrot,Vegetables,Cooked,fridge,1,4
+chicken,Meat & fish,Cooked,freezer,5,66
+banana,Fruit,Cooked,fridge,5,3
+apple,Fruit,Cooked,cupboard,4,0
+any Pantry,Pantry,Cooked,fridge,4,3
+pepper,Vegetables,Cooked,cupboard,6,0
+rice,Pantry,Cooked,freezer,5,70
+tomato,Vegetables,Cooked,fridge,4,4
+salmon,Meat & fish,Cooked,fridge,5,5
+cheese,Dairy,Cooked,cupboard,6,0
+pepper,Vegetables,Cooked,freezer,6,55
+yogurt,Dairy,Cooked,fridge,2,3
+mushroom,Vegetables,Cooked,cupboard,5,0
+beef,Meat & fish,Cooked,fridge,8,1
+pasta,Pantry,Cooked,fridge,6,3
+beef,Meat & fish,Cooked,cupboard,2,0
+zucchini,Vegetables,Cooked,fridge,4,3
+tomato,Vegetables,Cooked,fridge,5,5
+milk,Dairy,Cooked,cupboard,4,0
+salmon,Meat & fish,Cooked,fridge,4,4
+any Vegetables,Vegetables,Cooked,cupboard,6,0
+zucchini,Vegetables,Cooked,cupboard,7,0
+salmon,Meat & fish,Cooked,freezer,5,92
+feta,Dairy,Cooked,cupboard,5,0
+salmon,Meat & fish,Cooked,fridge,4,3
+onion,Vegetables,Cooked,freezer,5,81
+rice,Pantry,Cooked,cupboard,3,0
+ham,Meat & fish,Cooked,fridge,4,3
+any Pantry,Pantry,Cooked,fridge,5,3
+onion,Vegetables,Cooked,fridge,4,3
+any Other,Other,Cooked,freezer,7,85
+ham,Meat & fish,Cooked,fridge,5,5
+any Meat & fish,Meat & fish,Cooked,fridge,2,3
+rice,Pantry,Cooked,fridge,4,1
+lettuce,Vegetables,Cooked,fridge,7,2
+salad,Vegetables,Cooked,fridge,3,3
+any Vegetables,Vegetables,Cooked,fridge,7,2
+salad,Vegetables,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,cupboard,1,0
+mushroom,Vegetables,Cooked,freezer,1,54
+cheese,Dairy,Cooked,fridge,4,5
+banana,Fruit,Cooked,freezer,7,94
+spinach,Vegetables,Cooked,fridge,5,6
+milk,Dairy,Cooked,fridge,3,4
+butter,Dairy,Cooked,cupboard,6,0
+beef,Meat & fish,Cooked,freezer,4,60
+chicken,Meat & fish,Cooked,freezer,7,82
+fish,Meat & fish,Cooked,fridge,8,2
+any Fruit,Fruit,Cooked,fridge,3,5
+berry,Fruit,Cooked,cupboard,6,0
+mince,Meat & fish,Cooked,cupboard,1,0
+mushroom,Vegetables,Cooked,fridge,8,3
+pepper,Vegetables,Cooked,fridge,6,3
+carrot,Vegetables,Cooked,freezer,6,92
+potato,Vegetables,Cooked,fridge,4,3
+milk,Dairy,Cooked,fridge,6,2
+mushroom,Vegetables,Cooked,freezer,3,101
+any Meat & fish,Meat & fish,Cooked,fridge,6,4
+pepper,Vegetables,Cooked,freezer,4,80
+carrot,Vegetables,Cooked,fridge,4,4
+mince,Meat & fish,Cooked,fridge,5,4
+pepper,Vegetables,Cooked,fridge,1,4
+any Other,Other,Cooked,freezer,5,71
+cucumber,Vegetables,Cooked,cupboard,1,0
+bread,Pantry,Cooked,fridge,7,2
+rice,Pantry,Cooked,freezer,6,74
+any Fruit,Fruit,Cooked,fridge,6,2
+carrot,Vegetables,Cooked,freezer,4,78
+rice,Pantry,Cooked,fridge,4,1
+tomato,Vegetables,Cooked,freezer,5,79
+potato,Vegetables,Cooked,fridge,7,2
+cucumber,Vegetables,Cooked,fridge,5,3
+cucumber,Vegetables,Cooked,cupboard,3,0
+salad,Vegetables,Cooked,fridge,3,3
+tomato,Vegetables,Cooked,fridge,2,4
+mushroom,Vegetables,Cooked,fridge,6,3
+berry,Fruit,Cooked,fridge,5,2
+cucumber,Vegetables,Cooked,cupboard,6,0
+potato,Vegetables,Cooked,fridge,6,3
+rice,Pantry,Cooked,cupboard,6,0
+any Other,Other,Cooked,fridge,5,3
+fish,Meat & fish,Cooked,fridge,6,4
+chicken,Meat & fish,Cooked,cupboard,5,0
+salad,Vegetables,Cooked,fridge,6,3
+any Dairy,Dairy,Cooked,fridge,6,3
+milk,Dairy,Cooked,cupboard,2,0
+bread,Pantry,Cooked,fridge,6,3
+cucumber,Vegetables,Cooked,freezer,8,97
+potato,Vegetables,Cooked,cupboard,3,0
+pasta,Pantry,Cooked,fridge,5,3
+banana,Fruit,Cooked,fridge,6,2
+beef,Meat & fish,Cooked,fridge,5,4
+cucumber,Vegetables,Cooked,fridge,4,3
+cheese,Dairy,Cooked,freezer,8,64
+any Fruit,Fruit,Cooked,fridge,5,4
+beef,Meat & fish,Cooked,fridge,5,3
+cucumber,Vegetables,Cooked,fridge,2,3
+any Vegetables,Vegetables,Cooked,fridge,6,2
+egg,Dairy,Cooked,fridge,1,4
+strawberry,Fruit,Cooked,cupboard,5,0
+banana,Fruit,Cooked,fridge,3,4
+milk,Dairy,Cooked,fridge,5,3
+any Other,Other,Cooked,fridge,6,4
+milk,Dairy,Cooked,fridge,3,5
+beef,Meat & fish,Cooked,fridge,2,4
+mushroom,Vegetables,Cooked,cupboard,5,0
+bread,Pantry,Cooked,fridge,4,3
+any Fruit,Fruit,Cooked,freezer,6,97
+banana,Fruit,Cooked,fridge,6,3
+any Meat & fish,Meat & fish,Cooked,fridge,7,3
+berry,Fruit,Cooked,freezer,5,82
+carrot,Vegetables,Cooked,cupboard,5,0
+egg,Dairy,Cooked,fridge,3,4
+any Dairy,Dairy,Cooked,fridge,5,3
+mince,Meat & fish,Cooked,fridge,8,2
+any Other,Other,Cooked,fridge,8,2
+banana,Fruit,Cooked,cupboard,4,0
+salmon,Meat & fish,Cooked,fridge,2,3
+cheese,Dairy,Cooked,fridge,4,5
+yogurt,Dairy,Cooked,fridge,3,3
+chicken,Meat & fish,Cooked,fridge,6,3
+lemon,Fruit,Cooked,cupboard,4,0
+any Meat & fish,Meat & fish,Cooked,fridge,7,3
+salad,Vegetables,Cooked,fridge,6,3
+any Fruit,Fruit,Cooked,fridge,6,3
+strawberry,Fruit,Cooked,fridge,2,3
+cucumber,Vegetables,Cooked,freezer,4,47
+onion,Vegetables,Cooked,fridge,6,2
+any Fruit,Fruit,Cooked,cupboard,4,0
+spinach,Vegetables,Cooked,fridge,5,3
+any Other,Other,Cooked,cupboard,6,0
+mushroom,Vegetables,Cooked,fridge,5,4
+onion,Vegetables,Cooked,fridge,3,3
+any Dairy,Dairy,Cooked,cupboard,4,0
+mushroom,Vegetables,Cooked,freezer,1,72
+onion,Vegetables,Cooked,fridge,4,3
+potato,Vegetables,Cooked,cupboard,5,0
+bread,Pantry,Cooked,freezer,4,69
+apple,Fruit,Cooked,fridge,8,2
+carrot,Vegetables,Cooked,fridge,6,3
+spinach,Vegetables,Cooked,cupboard,4,0
+fish,Meat & fish,Cooked,fridge,6,2
+any Pantry,Pantry,Cooked,fridge,5,4
+feta,Dairy,Cooked,fridge,6,2
+salad,Vegetables,Cooked,cupboard,1,0
+ham,Meat & fish,Cooked,cupboard,5,0
+chicken,Meat & fish,Cooked,fridge,4,3
+fish,Meat & fish,Cooked,fridge,6,3
+butter,Dairy,Cooked,fridge,4,3
+chicken,Meat & fish,Cooked,freezer,4,78
+ham,Meat & fish,Cooked,fridge,3,3
+any Dairy,Dairy,Cooked,fridge,6,4
+salad,Vegetables,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,fridge,4,3
+mushroom,Vegetables,Cooked,freezer,3,94
+lemon,Fruit,Cooked,fridge,3,6
+carrot,Vegetables,Cooked,freezer,2,58
+carrot,Vegetables,Cooked,cupboard,5,0
+fish,Meat & fish,Cooked,freezer,3,41
+yogurt,Dairy,Cooked,fridge,4,5
+salmon,Meat & fish,Cooked,freezer,5,68
+tomato,Vegetables,Cooked,cupboard,1,0
+onion,Vegetables,Cooked,freezer,5,61
+milk,Dairy,Cooked,fridge,2,3
+fish,Meat & fish,Cooked,fridge,4,4
+apple,Fruit,Cooked,fridge,7,3
+milk,Dairy,Cooked,cupboard,3,0
+any Meat & fish,Meat & fish,Cooked,fridge,6,3
+any Pantry,Pantry,Cooked,fridge,3,4
+pork,Meat & fish,Cooked,fridge,6,3
+pork,Meat & fish,Cooked,cupboard,6,0
+spinach,Vegetables,Cooked,cupboard,3,0
+cucumber,Vegetables,Cooked,fridge,4,3
+potato,Vegetables,Cooked,freezer,4,69
+fish,Meat & fish,Cooked,fridge,8,2
+cucumber,Vegetables,Cooked,fridge,6,4
+spinach,Vegetables,Cooked,cupboard,6,0
+potato,Vegetables,Cooked,fridge,4,4
+any Other,Other,Cooked,fridge,2,4
+spinach,Vegetables,Cooked,freezer,7,78
+pork,Meat & fish,Cooked,fridge,4,4
+any Pantry,Pantry,Cooked,fridge,1,4
+fish,Meat & fish,Cooked,fridge,4,5
+ham,Meat & fish,Cooked,fridge,5,4
+yogurt,Dairy,Cooked,fridge,4,4
+salmon,Meat & fish,Cooked,fridge,5,3
+any Other,Other,Cooked,fridge,3,5
+pasta,Pantry,Cooked,fridge,4,3
+strawberry,Fruit,Cooked,fridge,6,3
+yogurt,Dairy,Cooked,fridge,5,4
+lettuce,Vegetables,Cooked,fridge,5,3
+mushroom,Vegetables,Cooked,cupboard,4,0
+beef,Meat & fish,Cooked,cupboard,3,0
+lemon,Fruit,Cooked,fridge,2,3
+milk,Dairy,Cooked,fridge,2,3
+bread,Pantry,Cooked,fridge,5,3
+butter,Dairy,Cooked,cupboard,1,0
+milk,Dairy,Cooked,freezer,8,89
+carrot,Vegetables,Cooked,fridge,4,5
+rice,Pantry,Cooked,fridge,4,2
+onion,Vegetables,Cooked,freezer,7,81
+bread,Pantry,Cooked,cupboard,5,0
+potato,Vegetables,Cooked,fridge,3,4
+yogurt,Dairy,Cooked,fridge,7,3
+yogurt,Dairy,Cooked,fridge,5,3
+yogurt,Dairy,Cooked,freezer,4,85
+salmon,Meat & fish,Cooked,freezer,6,78
+lettuce,Vegetables,Cooked,cupboard,5,0
+fish,Meat & fish,Cooked,fridge,5,3
+zucchini,Vegetables,Cooked,freezer,3,76
+any Other,Other,Cooked,fridge,3,4
+yogurt,Dairy,Cooked,fridge,6,3
+tomato,Vegetables,Cooked,fridge,4,4
+cucumber,Vegetables,Cooked,fridge,3,5
+fish,Meat & fish,Cooked,fridge,4,4
+egg,Dairy,Cooked,fridge,7,2
+mushroom,Vegetables,Cooked,fridge,2,3
+apple,Fruit,Cooked,cupboard,3,0
+onion,Vegetables,Cooked,fridge,5,4
+pork,Meat & fish,Cooked,fridge,5,3
+cheese,Dairy,Cooked,fridge,5,3
+any Pantry,Pantry,Cooked,fridge,5,3
+potato,Vegetables,Cooked,fridge,5,3
+any Meat & fish,Meat & fish,Cooked,fridge,7,2
+bread,Pantry,Cooked,fridge,8,2
+any Pantry,Pantry,Cooked,freezer,7,92
+any Fruit,Fruit,Cooked,fridge,5,3
+any Other,Other,Cooked,cupboard,3,0
+fish,Meat & fish,Cooked,freezer,2,84
+berry,Fruit,Cooked,freezer,1,62
+salmon,Meat & fish,Cooked,fridge,2,3
+fish,Meat & fish,Cooked,fridge,5,4
+carrot,Vegetables,Cooked,freezer,7,69
+salad,Vegetables,Cooked,fridge,6,3
+any Fruit,Fruit,Cooked,fridge,4,4
+apple,Fruit,Cooked,fridge,1,4
+lettuce,Vegetables,Cooked,fridge,3,4
+any Meat & fish,Meat & fish,Cooked,fridge,5,5
+mushroom,Vegetables,Cooked,fridge,5,3
+rice,Pantry,Cooked,freezer,5,82
+bread,Pantry,Cooked,cupboard,7,0
+salad,Vegetables,Cooked,fridge,6,4
+mushroom,Vegetables,Cooked,cupboard,4,0
+any Fruit,Fruit,Cooked,cupboard,2,0
+any Dairy,Dairy,Cooked,fridge,7,3
+any Vegetables,Vegetables,Cooked,fridge,3,4
+any Other,Other,Cooked,fridge,4,4
+potato,Vegetables,Cooked,fridge,4,4
+pork,Meat & fish,Cooked,fridge,8,2
+bread,Pantry,Cooked,cupboard,5,0
+any Fruit,Fruit,Cooked,fridge,4,3
+cheese,Dairy,Cooked,fridge,4,8
+onion,Vegetables,Cooked,fridge,8,2
+pork,Meat & fish,Cooked,fridge,5,3
+salad,Vegetables,Cooked,freezer,3,69
+pork,Meat & fish,Cooked,cupboard,5,0
+any Fruit,Fruit,Cooked,cupboard,4,0
+beef,Meat & fish,Cooked,cupboard,5,0
+pork,Meat & fish,Cooked,freezer,6,63
+yogurt,Dairy,Cooked,fridge,3,4
+chicken,Meat & fish,Cooked,fridge,5,3
+salad,Vegetables,Cooked,fridge,5,5
+lettuce,Vegetables,Cooked,fridge,7,2
+berry,Fruit,Cooked,fridge,7,2
+pepper,Vegetables,Cooked,fridge,5,3
+onion,Vegetables,Cooked,freezer,3,79
+chicken,Meat & fish,Cooked,freezer,5,64
+mince,Meat & fish,Cooked,cupboard,5,0
+carrot,Vegetables,Cooked,freezer,6,60
+ham,Meat & fish,Cooked,fridge,6,2
+apple,Fruit,Cooked,fridge,4,3
+pasta,Pantry,Cooked,fridge,3,4
+butter,Dairy,Cooked,cupboard,4,0
+butter,Dairy,Cooked,cupboard,4,0
+butter,Dairy,Cooked,fridge,2,3
+cucumber,Vegetables,Cooked,fridge,5,4
+spinach,Vegetables,Cooked,fridge,4,3
+apple,Fruit,Cooked,fridge,2,4
+tomato,Vegetables,Cooked,fridge,5,4
+mushroom,Vegetables,Cooked,fridge,6,4
+mince,Meat & fish,Cooked,fridge,5,2
+bread,Pantry,Cooked,fridge,6,3
+ham,Meat & fish,Cooked,fridge,7,3
+any Meat & fish,Meat & fish,Cooked,fridge,5,4
+carrot,Vegetables,Cooked,cupboard,4,0
+lettuce,Vegetables,Cooked,fridge,4,4
+any Dairy,Dairy,Cooked,fridge,5,3
+egg,Dairy,Cooked,fridge,2,4
+berry,Fruit,Cooked,freezer,4,71
+egg,Dairy,Cooked,fridge,1,4
+any Vegetables,Vegetables,Cooked,fridge,4,5
+any Meat & fish,Meat & fish,Cooked,fridge,5,3
+feta,Dairy,Cooked,cupboard,5,0
+any Fruit,Fruit,Cooked,fridge,5,3
+lemon,Fruit,Cooked,fridge,5,3
+beef,Meat & fish,Cooked,cupboard,1,0
+milk,Dairy,Cooked,fridge,2,6
+any Other,Other,Cooked,fridge,6,3
+fish,Meat & fish,Cooked,fridge,3,4
+salad,Vegetables,Cooked,fridge,3,3
+yogurt,Dairy,Cooked,fridge,4,3
+chicken,Meat & fish,Cooked,fridge,4,5
+chicken,Meat & fish,Cooked,fridge,3,4
+strawberry,Fruit,Cooked,fridge,2,3
+mince,Meat & fish,Cooked,cupboard,5,0
+salmon,Meat & fish,Cooked,fridge,3,3
+any Meat & fish,Meat & fish,Cooked,cupboard,1,0
+pasta,Pantry,Cooked,fridge,5,3
+zucchini,Vegetables,Cooked,cupboard,3,0
+cheese,Dairy,Cooked,fridge,1,4
+mince,Meat & fish,Cooked,fridge,4,3
+pork,Meat & fish,Cooked,freezer,6,78
+any Pantry,Pantry,Cooked,fridge,3,4
+mushroom,Vegetables,Cooked,freezer,7,78
+beef,Meat & fish,Cooked,fridge,6,3
+any Vegetables,Vegetables,Cooked,fridge,7,2
+lettuce,Vegetables,Cooked,cupboard,3,0
+cheese,Dairy,Cooked,fridge,5,2
+any Pantry,Pantry,Cooked,freezer,6,73
+pork,Meat & fish,Cooked,freezer,7,85
+yogurt,Dairy,Cooked,fridge,5,4
+potato,Vegetables,Cooked,fridge,6,3
+fish,Meat & fish,Cooked,cupboard,5,0
+pork,Meat & fish,Cooked,fridge,4,4
+egg,Dairy,Cooked,fridge,2,4
+any Vegetables,Vegetables,Cooked,fridge,4,4
+salmon,Meat & fish,Cooked,fridge,6,3
+lettuce,Vegetables,Cooked,fridge,8,2
+lettuce,Vegetables,Cooked,fridge,7,2
+beef,Meat & fish,Cooked,cupboard,5,0
+pasta,Pantry,Cooked,fridge,4,4
+cheese,Dairy,Cooked,cupboard,5,0
+ham,Meat & fish,Cooked,fridge,5,3
+egg,Dairy,Cooked,fridge,5,4
+tomato,Vegetables,Cooked,cupboard,5,0
+any Dairy,Dairy,Cooked,fridge,3,5
+any Pantry,Pantry,Cooked,fridge,6,3
+butter,Dairy,Cooked,freezer,5,101
+carrot,Vegetables,Cooked,fridge,3,5
+apple,Fruit,Cooked,cupboard,6,0
+egg,Dairy,Cooked,fridge,4,4
+chicken,Meat & fish,Cooked,fridge,6,3
+fish,Meat & fish,Cooked,fridge,7,2
+beef,Meat & fish,Cooked,freezer,3,72
+chicken,Meat & fish,Cooked,fridge,3,6
+any Pantry,Pantry,Cooked,fridge,4,4
+yogurt,Dairy,Cooked,fridge,3,4
+spinach,Vegetables,Cooked,fridge,5,3
+strawberry,Fruit,Cooked,fridge,3,3
+egg,Dairy,Cooked,fridge,4,5
+any Meat & fish,Meat & fish,Cooked,fridge,5,4
+chicken,Meat & fish,Cooked,fridge,3,4
+spinach,Vegetables,Cooked,cupboard,4,0
+any Vegetables,Vegetables,Cooked,freezer,5,86
+onion,Vegetables,Cooked,cupboard,7,0
+bread,Pantry,Cooked,fridge,2,4
+zucchini,Vegetables,Cooked,fridge,7,2
+potato,Vegetables,Cooked,fridge,5,3
+milk,Dairy,Cooked,cupboard,6,0
+lemon,Fruit,Cooked,fridge,1,4
+spinach,Vegetables,Cooked,fridge,5,4
+lemon,Fruit,Cooked,freezer,6,59
+egg,Dairy,Cooked,fridge,2,3
+cucumber,Vegetables,Cooked,cupboard,6,0
+any Dairy,Dairy,Cooked,fridge,2,3
+egg,Dairy,Cooked,fridge,4,3
+pepper,Vegetables,Cooked,freezer,5,65
+any Other,Other,Cooked,fridge,6,2
+any Other,Other,Cooked,fridge,7,2
+spinach,Vegetables,Cooked,cupboard,3,0
+salmon,Meat & fish,Cooked,cupboard,4,0
+berry,Fruit,Cooked,fridge,2,4
+pepper,Vegetables,Cooked,cupboard,4,0
+any Vegetables,Vegetables,Cooked,fridge,6,2
+bread,Pantry,Cooked,fridge,6,4
+onion,Vegetables,Cooked,fridge,4,4
+any Dairy,Dairy,Cooked,fridge,7,2
+pasta,Pantry,Cooked,freezer,6,70
+cucumber,Vegetables,Cooked,fridge,1,3
+potato,Vegetables,Cooked,cupboard,7,0
+salmon,Meat & fish,Cooked,fridge,5,2
+ham,Meat & fish,Cooked,cupboard,6,0
+any Meat & fish,Meat & fish,Cooked,cupboard,6,0
+salmon,Meat & fish,Cooked,freezer,3,77
+lemon,Fruit,Cooked,freezer,4,79
+onion,Vegetables,Cooked,cupboard,5,0
+banana,Fruit,Cooked,cupboard,5,0
+tomato,Vegetables,Cooked,fridge,5,4
+any Pantry,Pantry,Cooked,fridge,4,3
+cucumber,Vegetables,Cooked,fridge,8,3
+onion,Vegetables,Cooked,cupboard,3,0
+ham,Meat & fish,Cooked,fridge,3,5
+cheese,Dairy,Cooked,cupboard,8,0
+any Pantry,Pantry,Cooked,fridge,3,5
+rice,Pantry,Cooked,fridge,3,1
+lettuce,Vegetables,Cooked,fridge,5,3
+any Pantry,Pantry,Cooked,freezer,5,69
+bread,Pantry,Cooked,freezer,6,72
+cucumber,Vegetables,Cooked,cupboard,7,0
+zucchini,Vegetables,Cooked,cupboard,2,0
+bread,Pantry,Cooked,fridge,7,2
+feta,Dairy,Cooked,fridge,5,4
+cheese,Dairy,Cooked,fridge,5,3
+salad,Vegetables,Cooked,fridge,4,5
+milk,Dairy,Cooked,fridge,5,4
+any Dairy,Dairy,Cooked,fridge,6,3
+milk,Dairy,Cooked,fridge,6,2
+strawberry,Fruit,Cooked,fridge,6,2
+zucchini,Vegetables,Cooked,fridge,4,4
+any Dairy,Dairy,Cooked,fridge,8,3
+banana,Fruit,Cooked,freezer,6,76
+fish,Meat & fish,Cooked,fridge,5,5
+egg,Dairy,Cooked,fridge,5,4
+any Vegetables,Vegetables,Cooked,fridge,4,4
+any Vegetables,Vegetables,Cooked,fridge,4,3
+banana,Fruit,Cooked,fridge,2,3
+strawberry,Fruit,Cooked,fridge,7,1
+egg,Dairy,Cooked,freezer,5,72
+tomato,Vegetables,Cooked,fridge,5,3
+cucumber,Vegetables,Cooked,fridge,5,4
+pepper,Vegetables,Cooked,fridge,4,4
+zucchini,Vegetables,Cooked,freezer,7,76
+feta,Dairy,Cooked,fridge,5,2
+salad,Vegetables,Cooked,fridge,5,2
+pepper,Vegetables,Cooked,freezer,4,101
+tomato,Vegetables,Cooked,freezer,8,107
+potato,Vegetables,Cooked,freezer,4,72
+pork,Meat & fish,Cooked,fridge,4,3
+fish,Meat & fish,Cooked,freezer,3,64
+berry,Fruit,Cooked,fridge,3,4
+butter,Dairy,Cooked,fridge,4,4
+lettuce,Vegetables,Cooked,cupboard,3,0
+any Pantry,Pantry,Cooked,cupboard,2,0
+spinach,Vegetables,Cooked,cupboard,6,0
+cheese,Dairy,Cooked,fridge,6,3
+cucumber,Vegetables,Cooked,fridge,4,5
+egg,Dairy,Cooked,fridge,5,4
+potato,Vegetables,Cooked,fridge,6,3
+any Fruit,Fruit,Cooked,fridge,5,3
+salad,Vegetables,Cooked,fridge,2,4
+rice,Pantry,Cooked,fridge,5,1
+bread,Pantry,Cooked,fridge,5,3
+bread,Pantry,Cooked,freezer,1,63
+any Dairy,Dairy,Cooked,cupboard,7,0
+any Pantry,Pantry,Cooked,freezer,5,68
+cheese,Dairy,Cooked,fridge,5,6
+potato,Vegetables,Cooked,cupboard,7,0
+zucchini,Vegetables,Cooked,freezer,6,100
+banana,Fruit,Cooked,freezer,4,105
+rice,Pantry,Cooked,freezer,2,113
+mushroom,Vegetables,Cooked,fridge,4,4
+any Fruit,Fruit,Cooked,fridge,8,2
+salad,Vegetables,Cooked,fridge,7,2
+pepper,Vegetables,Cooked,fridge,2,5
+lettuce,Vegetables,Cooked,fridge,2,3
+berry,Fruit,Cooked,fridge,3,3
+any Vegetables,Vegetables,Cooked,fridge,5,3
+butter,Dairy,Cooked,fridge,5,3
+carrot,Vegetables,Cooked,fridge,3,3
+salmon,Meat & fish,Cooked,fridge,1,4
+bread,Pantry,Cooked,fridge,9,1
+berry,Fruit,Cooked,cupboard,5,0
+beef,Meat & fish,Cooked,fridge,1,3
+butter,Dairy,Cooked,fridge,1,4
+ham,Meat & fish,Cooked,fridge,4,5
+bread,Pantry,Cooked,fridge,2,4
+bread,Pantry,Cooked,fridge,2,4
+zucchini,Vegetables,Cooked,cupboard,6,0
+any Other,Other,Cooked,cupboard,7,0
+cucumber,Vegetables,Cooked,fridge,3,3
+egg,Dairy,Cooked,fridge,4,5
+ham,Meat & fish,Cooked,freezer,3,87
+salad,Vegetables,Cooked,fridge,3,3
+salad,Vegetables,Cooked,freezer,3,82
+any Meat & fish,Meat & fish,Cooked,freezer,9,77
+tomato,Vegetables,Cooked,fridge,6,3
+zucchini,Vegetables,Cooked,fridge,5,4
+pork,Meat & fish,Cooked,freezer,5,66
+potato,Vegetables,Cooked,fridge,5,3
+lemon,Fruit,Cooked,freezer,5,102
+tomato,Vegetables,Cooked,fridge,1,3
+chicken,Meat & fish,Cooked,fridge,6,3
+any Meat & fish,Meat & fish,Cooked,freezer,5,90
+banana,Fruit,Cooked,cupboard,4,0
+any Meat & fish,Meat & fish,Cooked,fridge,5,4
+feta,Dairy,Cooked,fridge,5,2
+salmon,Meat & fish,Cooked,fridge,3,5
+potato,Vegetables,Cooked,fridge,6,3
+milk,Dairy,Cooked,cupboard,5,0
+carrot,Vegetables,Cooked,freezer,1,76
+lettuce,Vegetables,Cooked,fridge,5,2
+beef,Meat & fish,Cooked,freezer,6,108
+spinach,Vegetables,Cooked,freezer,3,74
+bread,Pantry,Cooked,fridge,5,3
+apple,Fruit,Cooked,cupboard,3,0
+ham,Meat & fish,Cooked,fridge,5,4
+egg,Dairy,Cooked,fridge,6,2
+zucchini,Vegetables,Cooked,cupboard,5,0
+potato,Vegetables,Cooked,cupboard,2,0
+pork,Meat & fish,Cooked,freezer,2,46
+any Dairy,Dairy,Cooked,fridge,3,3
+potato,Vegetables,Cooked,cupboard,6,0
+beef,Meat & fish,Cooked,freezer,3,99
+bread,Pantry,Cooked,fridge,6,3
+any Vegetables,Vegetables,Cooked,fridge,6,3
+any Meat & fish,Meat & fish,Cooked,fridge,3,3
+beef,Meat & fish,Cooked,fridge,1,4
+feta,Dairy,Cooked,fridge,3,4
+lemon,Fruit,Cooked,fridge,3,3
+any Vegetables,Vegetables,Cooked,fridge,4,4
+milk,Dairy,Cooked,cupboard,4,0
+lettuce,Vegetables,Cooked,cupboard,1,0
+lettuce,Vegetables,Cooked,cupboard,3,0
+any Vegetables,Vegetables,Cooked,cupboard,7,0
+banana,Fruit,Cooked,cupboard,4,0
+pepper,Vegetables,Cooked,fridge,6,3
+mince,Meat & fish,Cooked,fridge,4,4
+bread,Pantry,Cooked,fridge,3,3
+mince,Meat & fish,Cooked,fridge,5,3
+rice,Pantry,Cooked,fridge,8,1
+any Vegetables,Vegetables,Cooked,fridge,5,3
+mushroom,Vegetables,Cooked,fridge,5,3
+butter,Dairy,Cooked,cupboard,5,0
+lemon,Fruit,Cooked,fridge,6,2
+salad,Vegetables,Cooked,fridge,4,3
+lettuce,Vegetables,Cooked,cupboard,5,0
+salmon,Meat & fish,Cooked,freezer,5,74
+any Meat & fish,Meat & fish,Cooked,fridge,2,2
+fish,Meat & fish,Cooked,cupboard,4,0
+lemon,Fruit,Cooked,cupboard,5,0
+spinach,Vegetables,Cooked,freezer,3,96
