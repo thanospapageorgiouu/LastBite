@@ -537,8 +537,9 @@ const store = {
   set(key, value) {
     try {
       localStorage.setItem("lastbite." + key, JSON.stringify(value));
+      return true;
     } catch {
-      /* not saved, but the app carries on */
+      return false; // not saved, but the app carries on
     }
   },
 };
@@ -813,16 +814,27 @@ function escapeHtml(s) {
 
 /* ---------- State ---------- */
 
-// After the estimates, because the demo products are estimated here on the first visit.
-let profile = cleanProfile(store.get("profile", {}));
-if (!profile.lang) profile.lang = browserLang();
-setLanguage(profile.lang);
-let feedback = cleanFeedback(store.get("feedback", []));
-let foods = loadFoods();
-let list = cleanList(store.get("list", []));
-let stats = loadStats();
-let userRecipes = cleanRecipes(store.get("recipes", []));
-let ratings = cleanRatings(store.get("ratings", {}));
+let profile, feedback, foods, list, stats, userRecipes, ratings;
+let lastId = 0;
+// Changes with every save, so a tab can tell when another one has saved. Null if nothing has been saved yet.
+let stamp;
+
+function loadSaved() {
+  // Profile and feedback first: the demo products are estimated from them on the first visit.
+  profile = cleanProfile(store.get("profile", {}));
+  if (!profile.lang) profile.lang = browserLang();
+  setLanguage(profile.lang);
+  feedback = cleanFeedback(store.get("feedback", []));
+  foods = loadFoods();
+  list = cleanList(store.get("list", []));
+  stats = loadStats();
+  userRecipes = cleanRecipes(store.get("recipes", []));
+  ratings = cleanRatings(store.get("ratings", {}));
+  stamp = store.get("stamp", null);
+  lastId = Math.max(lastId, ...foods.map((f) => f.id), ...list.map((i) => i.id), ...userRecipes.map((r) => r.id));
+}
+loadSaved();
+
 const allRecipes = () => recipes.concat(userRecipes);
 const findRecipe = (id) => allRecipes().find((x) => x.id === id);
 
@@ -834,9 +846,11 @@ function saveAll() {
   store.set("ratings", ratings);
   store.set("feedback", feedback);
   store.set("recipes", userRecipes.map(({ own, description, ...r }) => r));
+  // Last, so other tabs find everything else in place.
+  const next = `${Date.now()}-${Math.random()}`;
+  if (store.set("stamp", next)) stamp = next;
 }
 
-let lastId = Math.max(0, ...foods.map((f) => f.id), ...list.map((i) => i.id), ...userRecipes.map((r) => r.id));
 function newId() {
   lastId = Math.max(lastId + 1, Date.now());
   return lastId;
@@ -2066,8 +2080,27 @@ function refreshDay() {
   renderAll();
 }
 
+// Another tab saved: show its data here, or the next save from this tab would undo it.
+// This must not save, or the tabs would keep answering each other.
+function syncTabs() {
+  const saved = store.get("stamp", null);
+  if (saved === null || saved === stamp) return;
+  loadSaved();
+  // These hold on to products as they were before.
+  hideToast();
+  byId("use-sheet").close();
+  byId("cook-sheet").close();
+  applySettings();
+  renderAll();
+}
+window.addEventListener("storage", (event) => {
+  if (event.key === "lastbite.stamp") syncTabs();
+});
+
 function comeBack() {
-  if (document.visibilityState === "visible") refreshDay();
+  if (document.visibilityState !== "visible") return;
+  syncTabs();
+  refreshDay();
 }
 document.addEventListener("visibilitychange", comeBack);
 window.addEventListener("pageshow", comeBack);
@@ -2075,7 +2108,7 @@ setInterval(refreshDay, 60000);
 
 /* ---------- Start ---------- */
 
-saveAll(); // stores the demo data on the first visit
+if (stamp === null) saveAll(); // stores the demo data on the first visit
 byId("name-form").noValidate = true;
 byId("name-input").enterKeyHint = "done";
 applyTheme();
