@@ -1313,14 +1313,20 @@ function useFood(id) {
   byId("use-sheet").showModal();
 }
 
+// The dates of a product that is opened, moved or cooked today. Only freezing and cooking can make
+// food keep longer than it already did, and nothing brings back food that has expired.
+function changedToday(f, state, place) {
+  const { expires } = estimate({ ...f, state, place }, today());
+  const renewed = (place === "freezer" && f.place !== "freezer") || (state === "Cooked" && f.state !== "Cooked");
+  if (isExpired(f) || (!renewed && f.expires <= expires)) return { added: f.added, expires: f.expires, overridden: f.overridden, mixed: true };
+  return { added: today(), expires, overridden: false, mixed: false };
+}
+
 // Using part of a sealed packet opens it, and opened food keeps for less time. Loose fruit and
 // vegetables are left alone: taking two potatoes from the bag does not open the others.
 function openPacket(f) {
   if (f.state !== "Unopened" || ["Vegetables", "Fruit"].includes(f.category)) return;
-  f.state = "Opened";
-  const { expires } = estimate(f, today());
-  if (expires < f.expires) Object.assign(f, { expires, added: today(), overridden: false, mixed: false });
-  else f.mixed = true;
+  Object.assign(f, changedToday(f, "Opened", f.place), { state: "Opened" });
 }
 
 // Take an amount (a fraction of the whole product) from the fridge and count the saving.
@@ -1546,25 +1552,66 @@ function formValues() {
   };
 }
 
+// A new state or place on a saved product usually means it was opened, moved or cooked today.
+// Returns its new dates, or null if nothing changed or the user has set the date themselves.
+function formChange() {
+  const f = foods.find((x) => x.id === editingId);
+  if (!f || dateTouched || f.added === today()) return null;
+  const { name, category, state, place } = formValues();
+  return state === f.state && place === f.place ? null : changedToday({ ...f, name, category }, state, place);
+}
+
 // Recalculate the estimate. Once the user has typed their own expiry date, leave it alone.
 function updateEstimate() {
+  const saved = foods.find((f) => f.id === editingId);
+  const change = formChange();
+  if (saved && !dateTouched) byId("product-date").value = change ? change.added : saved.added;
+  byId("date-note").hidden = !change;
+  byId("date-note").innerHTML = change
+    ? `${change.mixed ? "" : t("countedFromToday")} <button type="button" class="text-link" data-original-date>${t("originalDate", numericDate(saved.added))}</button>`
+    : "";
   const v = formValues();
-  const est = estimate(v, v.added);
+  const est = estimate(v, change ? today() : v.added);
   const expiryInput = byId("product-expiry");
   if (!expiryTouched || !expiryInput.value) {
     expiryTouched = false;
-    expiryInput.value = savedBasis && savedBasis.key === basisOf(v) ? savedBasis.expires : est.expires;
+    expiryInput.value = change ? change.expires : savedBasis && savedBasis.key === basisOf(v) ? savedBasis.expires : est.expires;
   }
   limitDates();
   const expires = expiryInput.value;
   const n = daysBetween(today(), expires);
-  const differs = expires !== est.expires;
-  const note = differs ? t(expiryTouched ? "yourDate" : "savedDate", formatDate(est.expires)) : escapeHtml(t("basedOn", basisText(est)));
+  const kept = change?.mixed && !expiryTouched;
+  const differs = expires !== est.expires && !kept;
+  const note = kept ? t("keptDate") : differs ? t(expiryTouched ? "yourDate" : "savedDate", formatDate(est.expires)) : escapeHtml(t("basedOn", basisText(est)));
   byId("estimate-preview").innerHTML = `
     ${t(n < 0 ? "expiredWord" : "expiresWord")} <strong>${formatDate(expires)}</strong>, ${relativeDays(n)}
     <span class="basis">(${note})</span>
     ${est.days === 0 && v.place === "cupboard" ? `<strong class="keep-cold">${t("keepCold")}</strong>` : ""}
     ${differs ? `<button type="button" class="text-link" data-use-estimate>${t("useEstimate")}</button>` : ""}`;
+}
+
+// A new state or place replaces the saved expiry date, even one the user typed before, but not one typed just now.
+function stateOrPlaceChanged() {
+  const f = foods.find((x) => x.id === editingId);
+  const expiryInput = byId("product-expiry");
+  if (f && !dateTouched && f.added !== today() && (!expiryTouched || expiryInput.value === f.expires)) {
+    expiryTouched = Boolean(f.overridden) && !formChange();
+    expiryInput.value = f.expires;
+  }
+  updateEstimate();
+}
+
+// The user is correcting a mistake: count from the saved date again.
+function useOriginalDate() {
+  const f = foods.find((x) => x.id === editingId);
+  dateTouched = true;
+  byId("product-date").value = f.added;
+  if (!expiryTouched) {
+    expiryTouched = Boolean(f.overridden);
+    byId("product-expiry").value = f.expires;
+  }
+  updateEstimate();
+  byId("product-date").focus();
 }
 
 // Nothing can be bought in the future, and an expiry date you pick can't be before today.
@@ -1607,6 +1654,7 @@ function startEdit(id) {
   const f = foods.find((x) => x.id === id);
   if (!f) return;
   editingId = id;
+  dateTouched = false;
   byId("product-name").value = f.name;
   byId("product-category").value = f.category;
   byId("product-date").value = f.added;
@@ -1638,6 +1686,7 @@ function saveFood(event) {
   showError(expiry, !isDate(expiry.value) ? t("errExpiry") : tooEarly ? t("errExpiryPast") : "");
   if (focusFirstError(byId("add-form"))) return;
   updateEstimate();
+  const change = formChange();
   const v = formValues();
   const est = estimate(v, v.added);
   const expires = byId("product-expiry").value;
@@ -1646,7 +1695,7 @@ function saveFood(event) {
     quantity: v.quantity || "Not specified",
     emoji: emojiFor(v.name, v.category),
     expires,
-    overridden: expiryTouched && expires !== est.expires,
+    overridden: change && !expiryTouched ? change.overridden : expiryTouched && expires !== est.expires,
   };
   const index = foods.findIndex((f) => f.id === editingId);
   if (index !== -1) {
@@ -1951,6 +2000,7 @@ const clickActions = {
     showError(byId("product-expiry"), "");
     updateEstimate();
   },
+  originalDate: () => useOriginalDate(),
   skipName: () => skipName(),
   clearList: () => clearList(),
   reset: () => (byId("reset-confirm").hidden = false),
@@ -2009,7 +2059,7 @@ byId("product-category").addEventListener("input", () => {
 });
 byId("product-place").addEventListener("input", () => {
   placeTouched = true;
-  updateEstimate();
+  stateOrPlaceChanged();
 });
 byId("product-date").addEventListener("input", () => {
   dateTouched = true;
@@ -2018,7 +2068,7 @@ byId("product-date").addEventListener("input", () => {
 byId("product-state").addEventListener("input", () => {
   stateTouched = true;
   guessFormPlace();
-  updateEstimate();
+  stateOrPlaceChanged();
 });
 // A field's error clears as soon as the user edits it.
 document.addEventListener("input", (event) => {

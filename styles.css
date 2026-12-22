@@ -500,7 +500,8 @@ textarea { resize: vertical; }
 .hint, .field-error { font-size: var(--label); line-height: 1.45; }
 .hint { color: var(--slate); }
 .hint + textarea { margin-top: .375rem; }
-.field-error, .field > select + .hint { margin-top: .375rem; }
+.field-error, .field > select + .hint, #date-note { margin-top: .375rem; }
+#date-note .text-link { font-size: inherit; text-align: start; }
 .field-error { color: var(--plum); font-weight: 600; }
 :is(input, select, textarea)[aria-invalid="true"] {
   border-color: var(--plum);
