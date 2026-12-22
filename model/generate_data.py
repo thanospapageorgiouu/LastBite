@@ -15,12 +15,14 @@ import pandas as pd
 HERE = Path(__file__).parent
 SEED = 42
 N_PRODUCTS = 12000
+N_COOKED = 4000
 N_PEOPLE = 300
 
-STATES = ["Unopened", "Opened", "Fresh produce"]
+BOUGHT = ["Unopened", "Opened", "Fresh produce"]
+STATES = BOUGHT + ["Cooked"]
 PLACES = ["fridge", "freezer", "cupboard"]
 
-# food: (category, fridge days per state, freezer days, cupboard days per state)
+# food: (category, fridge days per state in BOUGHT, freezer days, cupboard days per state in BOUGHT)
 # The fridge column is V2's cautious table. A 0 means the food should not be kept there.
 # Names starting with "any " stand for a product the app does not recognise, one per category.
 FOODS = {
@@ -66,6 +68,11 @@ FOODS = {
 
 NOT_TEMPERATURE_SENSITIVE = {"rice", "pasta", "any Pantry"}
 
+# Once cooked, foods keep about equally long: 3 to 4 days in the fridge according to the USDA.
+# Rice is the exception, because of Bacillus cereus: Food Standards Scotland says 24 hours.
+COOKED = {"fridge": 3, "freezer": 60, "cupboard": 0}
+COOKED_RICE_FRIDGE = 1
+
 # What each built-in recipe is like. The ids are the ones in script.js.
 TRAITS = ["greek", "meat", "fish", "sweet", "salad", "carbs", "eggs", "veggie", "quick"]
 RECIPES = {
@@ -108,21 +115,30 @@ TASTES = {
 }
 
 
-def shelf_life(rng):
+def table_days(food, state, place):
+    """Days the food keeps at 4 C, from the tables above."""
+    if state == "Cooked":
+        return COOKED_RICE_FRIDGE if food == "rice" and place == "fridge" else COOKED[place]
+    _, fridge, freezer, cupboard = FOODS[food]
+    if place == "freezer":
+        return freezer * (0.7 if state == "Opened" else 1)
+    return (fridge if place == "fridge" else cupboard)[BOUGHT.index(state)]
+
+
+def shelf_life(rng, n, states):
     rows = []
-    for _ in range(N_PRODUCTS):
+    for _ in range(n):
         food = rng.choice(list(FOODS))
-        category, fridge, freezer, cupboard = FOODS[food]
-        state = rng.choice(STATES)
+        category = FOODS[food][0]
+        state = rng.choice(states)
         place = rng.choice(PLACES, p=[0.6, 0.2, 0.2])
         temperature = round(float(np.clip(rng.normal(4.5, 1.8), 1, 10)))
-        i = STATES.index(state)
-        if place == "freezer":
-            typical = freezer * (0.7 if state == "Opened" else 1)
-        else:
-            typical = (fridge if place == "fridge" else cupboard)[i]
-        # Every 5 degrees above 4 C halves the time food keeps in the fridge.
-        if place == "fridge" and food not in NOT_TEMPERATURE_SENSITIVE:
+        typical = table_days(food, state, place)
+        # Every 5 degrees above 4 C halves the time food keeps in the fridge. A colder fridge
+        # stretches it, but not for cooked food, where the advice is the same for any cold fridge.
+        if place == "fridge" and state == "Cooked":
+            typical *= 2 ** (-(max(temperature, 4) - 4) / 5)
+        elif place == "fridge" and food not in NOT_TEMPERATURE_SENSITIVE:
             typical *= 2 ** (-(temperature - 4) / 5)
         # The table is cautious, so the typical product lasts a little longer than it says.
         days = round(typical * 1.25 * rng.lognormal(0, 0.2))
@@ -151,7 +167,9 @@ def ratings(rng):
 
 
 if __name__ == "__main__":
-    products = shelf_life(np.random.default_rng(SEED))
+    bought = shelf_life(np.random.default_rng(SEED), N_PRODUCTS, BOUGHT)
+    cooked = shelf_life(np.random.default_rng(SEED + 2), N_COOKED, ["Cooked"])
+    products = pd.concat([bought, cooked])
     products.to_csv(HERE / "shelf_life.csv", index=False)
     stars = ratings(np.random.default_rng(SEED + 1))
     stars.to_csv(HERE / "ratings.csv", index=False)

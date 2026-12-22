@@ -98,7 +98,7 @@ They suggested:
 
 ## 6. What came up most
 
-Three of the four teams got stuck on the same field. They were asked to guess how long their food would keep. Seven other points came up twice. Of the 16 points in the table, V2 covers 13 in full and two in part.
+Three teams got stuck on the same field. They were asked to guess how long their food would keep. Seven other points came up twice. Of the 16 points in the table, V2 covers 13 in full and two in part.
 
 | Point raised | Team 1 | Team 2 | Team 3 | Team 4 | In V2 |
 | --- | --- | --- | --- | --- | --- |
@@ -220,8 +220,6 @@ You can move your LastBite data to another device with a backup file from Profil
 After you remove or use up a product, keyboard focus goes to the matching button on a neighbouring card when there is one. When you open a recipe, focus goes to the title so a screen reader can announce it. Forms show errors below the relevant fields and move focus to the first one that needs fixing.
 
 ## 8. Suggestions we didn't take
-
-The README lists three suggestions for future versions.
 
 Team 1 asked to change their name and password from an account page. Profile lets you change your name and preferences (7.9), and a backup file transfers them if you change devices (7.18). V2 keeps your data in the browser. Accounts would require a service to handle logins and store credentials securely.
 

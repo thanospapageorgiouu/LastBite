@@ -3,8 +3,8 @@
 
 /* ---------- Reference data ---------- */
 
-const STATES = ["Unopened", "Opened", "Fresh produce"];
-const STATE_WORDS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh" };
+const STATES = ["Unopened", "Opened", "Fresh produce", "Cooked"];
+const STATE_WORDS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh", Cooked: "cooked" };
 
 const PLACES = ["fridge", "freezer", "cupboard"];
 
@@ -458,7 +458,7 @@ const screenTitles = {
 
 // Stored values (categories, states, places, recipe keywords) stay in English; only what is shown is translated.
 const CATEGORY_KEYS = { Vegetables: "catVegetables", Fruit: "catFruit", Dairy: "catDairy", "Meat & fish": "catMeat", Pantry: "catPantry", Other: "catOther" };
-const STATE_KEYS = { Unopened: "stateUnopened", Opened: "stateOpened", "Fresh produce": "stateFresh" };
+const STATE_KEYS = { Unopened: "stateUnopened", Opened: "stateOpened", "Fresh produce": "stateFresh", Cooked: "stateCooked" };
 const PLACE_KEYS = { fridge: "placeFridge", freezer: "placeFreezer", cupboard: "placeCupboard" };
 const DIET_KEYS = { vegetarian: "dietVegetarian", vegan: "dietVegan" };
 const ALLERGEN_KEYS = { dairy: "allergyDairy", eggs: "allergyEggs", gluten: "allergyGluten", nuts: "allergyNuts", fish: "allergyFish" };
@@ -508,7 +508,11 @@ function addDays(iso, n) {
 const daysBetween = (from, to) => Math.round((parseDate(to) - parseDate(from)) / 86400000);
 const daysLeft = (f) => daysBetween(today(), f.expires);
 
-const formatDate = (iso) => dateFormat.format(parseDate(iso));
+// The year shows only when it isn't this one.
+function formatDate(iso) {
+  const year = iso.slice(0, 4);
+  return dateFormat.format(parseDate(iso)) + (year === today().slice(0, 4) ? "" : ` ${year}`);
+}
 // Form fields show dates as dd/mm/yyyy in both languages.
 const numericDate = (iso) => iso.split("-").reverse().join("/");
 function relativeDays(n) {
@@ -533,8 +537,9 @@ const store = {
   set(key, value) {
     try {
       localStorage.setItem("lastbite." + key, JSON.stringify(value));
+      return true;
     } catch {
-      /* not saved, but the app carries on */
+      return false; // not saved, but the app carries on
     }
   },
 };
@@ -572,7 +577,7 @@ function loadFoods() {
 function cleanFoods(items) {
   return items
     .filter((f) => f && Number.isFinite(f.id) && typeof f.name === "string" && isDate(f.expires) && isDate(f.added))
-    .map((f) => ({ ...f, place: PLACES.includes(f.place) ? f.place : usualPlace(f.category), emoji: typeof f.emoji === "string" ? f.emoji : "", quantity: typeof f.quantity === "string" ? f.quantity : "", left: Number.isFinite(f.left) && f.left > 0 && f.left <= 1 ? f.left : 1 }));
+    .map((f) => ({ ...f, place: PLACES.includes(f.place) ? f.place : usualPlace(f.category), emoji: typeof f.emoji === "string" ? f.emoji : "", quantity: typeof f.quantity === "string" ? f.quantity : "", madeOf: Array.isArray(f.madeOf) ? f.madeOf.filter((x) => typeof x === "string") : undefined, left: Number.isFinite(f.left) && f.left > 0 && f.left <= 1 ? f.left : 1 }));
 }
 
 const cleanList = (items) =>
@@ -683,8 +688,20 @@ function matches(productName, keyword) {
 
 const knownFood = (name) => KNOWN_FOODS.find((k) => matches(name, k)) || null;
 
+const LEFTOVER_WORDS = wordsOf("leftover περίσσευμα περισσεύματα");
+const COOKED_WORDS = wordsOf("cooked boiled μαγειρεμένο μαγειρεμένος μαγειρεμένη μαγειρεμένα μαγειρεμένες μαγειρεμένοι βραστό βραστός βραστή βραστά βραστές βραστοί");
+// Whether a name describes cooked food. "Cooked ham" doesn't count, as that is what sealed packs say.
+function soundsCooked(name) {
+  const words = wordsOf(name);
+  return LEFTOVER_WORDS.some((w) => words.includes(w)) || (COOKED_WORDS.some((w) => words.includes(w)) && knownFood(name) !== "ham");
+}
+
+// The food an estimate is based on. Cooked rice goes off before any other leftovers, so a cooked dish with rice counts as rice.
+// Leftovers of a recipe carry its ingredients in `madeOf`, because a name like Spanakorizo doesn't mention the rice.
+const basisFood = ({ name, state, madeOf = [] }) =>
+  state === "Cooked" && [name, ...madeOf].some((x) => matches(x, "rice")) ? "rice" : knownFood(name);
 // The name the model uses: a known food, or "any " and the category.
-const modelFood = (name, category) => knownFood(name) || `any ${category}`;
+const modelFood = (product) => basisFood(product) || `any ${product.category}`;
 const feedbackName = (name) => knownFood(name) || wordsOf(name).join(" ");
 
 // If the same food, kept the same way, went off on the user after some days, the days it kept before that.
@@ -697,11 +714,11 @@ function learnedLimit({ name, state, place }) {
 }
 
 function estimate(product, from) {
-  const { name, category, state, place } = product;
-  const predicted = predictDays(modelFood(name, category), state, place, profile.fridgeTemp);
+  const { category, state, place } = product;
+  const predicted = predictDays(modelFood(product), state, place, profile.fridgeTemp);
   const limit = learnedLimit(product);
   const days = Math.min(predicted, limit);
-  return { expires: addDays(from, days), days, key: knownFood(name), category, state, place, learned: limit < predicted };
+  return { expires: addDays(from, days), days, key: basisFood(product), category, state, place, learned: limit < predicted };
 }
 
 // What the estimate was based on, e.g. "opened milk" or "γάλα (ανοιγμένο)".
@@ -728,12 +745,15 @@ function guessCategory(name) {
   return Object.keys(KEYWORD_CATEGORY).find((c) => KEYWORD_CATEGORY[c].includes(key)) || null;
 }
 const guessPlace = (name, category) => (CUPBOARD_FOODS.includes(knownFood(name)) ? "cupboard" : usualPlace(category));
+// Rice lives in the cupboard, but cooked rice does not.
+const placeFor = (state, place) => (state === "Cooked" && place === "cupboard" ? "fridge" : place);
 
 function emojiFor(name, category) {
   return KEYWORD_EMOJI[knownFood(name)] || CATEGORIES[category].emoji;
 }
 
-const valueOf = (f) => (CATEGORIES[f.category] || CATEGORIES.Other).value;
+// Leftovers of a recipe are worth nothing more: their ingredients were counted when they were cooked.
+const valueOf = (f) => (f.madeOf ? 0 : (CATEGORIES[f.category] || CATEGORIES.Other).value);
 const starNumber = (n) => oneDecimal.format(n);
 const money = (n) => euros.format(n);
 const isExpired = (f) => daysLeft(f) < 0;
@@ -750,9 +770,11 @@ function ingredientMatches(productName, ingredient) {
   const have = wordsOf(productName);
   return want.length > 0 && want.every((w) => have.includes(w));
 }
-// Expired food never counts as an ingredient, so no recipe suggests using it.
-const hasIngredient = (ingredient) => foods.some((f) => !isExpired(f) && ingredientMatches(f.name, ingredient));
-const hasUrgentIngredient = (ingredient) => foods.some((f) => ingredientMatches(f.name, ingredient) && isUrgent(f));
+// Expired food never counts as an ingredient, so no recipe suggests using it. Neither does a finished dish:
+// leftover chicken pasta is not chicken.
+const isIngredient = (f, ingredient) => !isExpired(f) && !f.madeOf && ingredientMatches(f.name, ingredient);
+const hasIngredient = (ingredient) => foods.some((f) => isIngredient(f, ingredient));
+const hasUrgentIngredient = (ingredient) => foods.some((f) => isIngredient(f, ingredient) && isUrgent(f));
 const ingredientLabel = (r, ingredient) => (r.own ? ingredient : capitalize(keywordLabel(ingredient)));
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -809,16 +831,27 @@ function escapeHtml(s) {
 
 /* ---------- State ---------- */
 
-// After the estimates, because the demo products are estimated here on the first visit.
-let profile = cleanProfile(store.get("profile", {}));
-if (!profile.lang) profile.lang = browserLang();
-setLanguage(profile.lang);
-let feedback = cleanFeedback(store.get("feedback", []));
-let foods = loadFoods();
-let list = cleanList(store.get("list", []));
-let stats = loadStats();
-let userRecipes = cleanRecipes(store.get("recipes", []));
-let ratings = cleanRatings(store.get("ratings", {}));
+let profile, feedback, foods, list, stats, userRecipes, ratings;
+let lastId = 0;
+// Changes with every save, so a tab can tell when another one has saved. Null if nothing has been saved yet.
+let stamp;
+
+function loadSaved() {
+  // Profile and feedback first: the demo products are estimated from them on the first visit.
+  profile = cleanProfile(store.get("profile", {}));
+  if (!profile.lang) profile.lang = browserLang();
+  setLanguage(profile.lang);
+  feedback = cleanFeedback(store.get("feedback", []));
+  foods = loadFoods();
+  list = cleanList(store.get("list", []));
+  stats = loadStats();
+  userRecipes = cleanRecipes(store.get("recipes", []));
+  ratings = cleanRatings(store.get("ratings", {}));
+  stamp = store.get("stamp", null);
+  lastId = Math.max(lastId, ...foods.map((f) => f.id), ...list.map((i) => i.id), ...userRecipes.map((r) => r.id));
+}
+loadSaved();
+
 const allRecipes = () => recipes.concat(userRecipes);
 const findRecipe = (id) => allRecipes().find((x) => x.id === id);
 
@@ -830,9 +863,11 @@ function saveAll() {
   store.set("ratings", ratings);
   store.set("feedback", feedback);
   store.set("recipes", userRecipes.map(({ own, description, ...r }) => r));
+  // Last, so other tabs find everything else in place.
+  const next = `${Date.now()}-${Math.random()}`;
+  if (store.set("stamp", next)) stamp = next;
 }
 
-let lastId = Math.max(0, ...foods.map((f) => f.id), ...list.map((i) => i.id), ...userRecipes.map((r) => r.id));
 function newId() {
   lastId = Math.max(lastId + 1, Date.now());
   return lastId;
@@ -847,9 +882,13 @@ function daysLabel(f) {
   return t("badgeDays", n);
 }
 
-const STATE_ICONS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh" };
+const STATE_ICONS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh", Cooked: "cooked" };
 const fraction = (x) => ({ 0.25: "¼", 0.5: "½", 0.75: "¾" })[x] || `${Math.round(x * 100)}%`;
-const quantityLabel = (f) => (!f.quantity ? categoryLabel(f.category) : f.quantity === "Not specified" ? t("notSpecified") : f.quantity);
+function quantityLabel(f) {
+  if (f.quantity && f.quantity !== "Not specified") return f.quantity;
+  if (f.madeOf) return t("leftovers");
+  return f.quantity ? t("notSpecified") : categoryLabel(f.category);
+}
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
 function foodCard(f, withActions = false) {
@@ -1106,7 +1145,7 @@ function runUndo() {
 function askIfGood(f) {
   if (f.mixed) return null;
   const { category, state, place } = f;
-  const food = modelFood(f.name, category);
+  const food = modelFood(f);
   const predicted = predictDays(food, state, place, profile.fridgeTemp);
   return { name: feedbackName(f.name), food, category, state, place, fridgeTemp: profile.fridgeTemp, days: Math.max(0, daysBetween(f.added, today())), predicted };
 }
@@ -1283,14 +1322,20 @@ function useFood(id) {
   byId("use-sheet").showModal();
 }
 
+// The dates of a product that is opened, moved or cooked today. Only freezing and cooking can make
+// food keep longer than it already did, and nothing brings back food that has expired.
+function changedToday(f, state, place) {
+  const { expires } = estimate({ ...f, state, place }, today());
+  const renewed = (place === "freezer" && f.place !== "freezer") || (state === "Cooked" && f.state !== "Cooked");
+  if (isExpired(f) || (!renewed && f.expires <= expires)) return { added: f.added, expires: f.expires, overridden: f.overridden, mixed: true };
+  return { added: today(), expires, overridden: false, mixed: false };
+}
+
 // Using part of a sealed packet opens it, and opened food keeps for less time. Loose fruit and
 // vegetables are left alone: taking two potatoes from the bag does not open the others.
 function openPacket(f) {
   if (f.state !== "Unopened" || ["Vegetables", "Fruit"].includes(f.category)) return;
-  f.state = "Opened";
-  const { expires } = estimate(f, today());
-  if (expires < f.expires) Object.assign(f, { expires, added: today(), overridden: false, mixed: false });
-  else f.mixed = true;
+  Object.assign(f, changedToday(f, "Opened", f.place), { state: "Opened" });
 }
 
 // Take an amount (a fraction of the whole product) from the fridge and count the saving.
@@ -1348,7 +1393,7 @@ function cookRecipe(id) {
   if (!r) return;
   const products = new Set();
   r.ingredients.forEach((keyword) => {
-    const candidates = foods.filter((f) => !isExpired(f) && !products.has(f) && ingredientMatches(f.name, keyword));
+    const candidates = foods.filter((f) => !products.has(f) && isIngredient(f, keyword));
     if (candidates.length) products.add(candidates.reduce((a, b) => (b.expires < a.expires ? b : a)));
   });
   closeRecipe();
@@ -1370,7 +1415,17 @@ function cookRecipe(id) {
       </div>`;
     })
     .join("");
+  byId("cook-leftovers").value = "";
   byId("cook-sheet").showModal();
+}
+
+// What is left of a recipe goes in the fridge or freezer as one cooked product. Returns that product.
+function addLeftovers(r, place) {
+  const product = { name: recipeText(r).name, category: "Other", state: "Cooked", place, madeOf: r.ingredients.concat(r.extra) };
+  const { expires } = estimate(product, today());
+  const food = { id: newId(), ...product, emoji: r.emoji, added: today(), expires, quantity: "", overridden: false, left: 1 };
+  foods.push(food);
+  return food;
 }
 
 function applyCook(event) {
@@ -1379,11 +1434,15 @@ function applyCook(event) {
   const uses = [...byId("cook-options").querySelectorAll("select")]
     .filter((select) => select.value !== "0")
     .map((select) => useAmount(Number(select.dataset.food), select.value === "all" ? 1 : Number(select.value)));
-  if (!uses.length) return;
+  const r = findRecipe(cookingId);
+  const place = byId("cook-leftovers").value;
+  if (!uses.length && !place) return;
+  const leftovers = place && addLeftovers(r, place);
   const focus = `[data-recipe="${cookingId}"]`;
   const value = uses.reduce((sum, use) => sum + use.value, 0);
   update(focus);
-  showToast(t("cookedToast", recipeText(findRecipe(cookingId)).name, uses.length, value ? money(value) : ""), () => {
+  showToast(t("cookedToast", recipeText(r).name, uses.length, value ? money(value) : "", leftovers ? formatDate(leftovers.expires) : ""), () => {
+    foods = foods.filter((f) => f.id !== leftovers.id);
     undoUse(uses);
     update(focus);
   });
@@ -1435,7 +1494,8 @@ function clearList() {
 function productFromName(name) {
   const category = guessCategory(name) || "Other";
   const added = today();
-  const product = { name, category, state: "Unopened", place: guessPlace(name, category) };
+  const state = soundsCooked(name) ? "Cooked" : "Unopened";
+  const product = { name, category, state, place: placeFor(state, guessPlace(name, category)) };
   const { expires } = estimate(product, added);
   return { id: newId(), ...product, emoji: emojiFor(name, category), added, expires, quantity: "", overridden: false, left: 1 };
 }
@@ -1474,12 +1534,14 @@ function focusFirstError(form) {
 }
 
 let categoryTouched = false;
+let stateTouched = false;
 let placeTouched = false;
+let dateTouched = false;
 // While editing: what the saved expiry date was based on. The date only changes if one of these does.
 let savedBasis = null;
 const basisOf = (v) => JSON.stringify([v.name, v.category, v.state, v.place, v.added]);
 
-// Until the user picks a category or a place, guess them from the name. A name the app
+// Until the user picks a category, a state or a place, guess them from the name. A name the app
 // doesn't know goes under Other, with a hint asking the user to check the category.
 function guessFormCategory() {
   if (categoryTouched) return;
@@ -1491,8 +1553,15 @@ function guessFormCategory() {
   hint.textContent = t(hint.dataset.i18n);
   byId("product-category").value = guess || "Other";
 }
+function guessFormState() {
+  if (!stateTouched) byId("product-state").value = soundsCooked(byId("product-name").value) ? "Cooked" : "Unopened";
+}
+// While editing, the place stays as saved, apart from cooked food in a cupboard.
 function guessFormPlace() {
-  if (!placeTouched) byId("product-place").value = guessPlace(byId("product-name").value, byId("product-category").value);
+  if (placeTouched) return;
+  const saved = foods.find((f) => f.id === editingId);
+  const place = saved ? saved.place : guessPlace(byId("product-name").value, byId("product-category").value);
+  byId("product-place").value = placeFor(byId("product-state").value, place);
 }
 
 function formValues() {
@@ -1503,28 +1572,70 @@ function formValues() {
     quantity: byId("product-quantity").value.trim(),
     state: byId("product-state").value,
     place: byId("product-place").value,
+    madeOf: foods.find((f) => f.id === editingId)?.madeOf,
   };
+}
+
+// A new state or place on a saved product usually means it was opened, moved or cooked today.
+// Returns its new dates, or null if nothing changed or the user has set the date themselves.
+function formChange() {
+  const f = foods.find((x) => x.id === editingId);
+  if (!f || dateTouched || f.added === today()) return null;
+  const { name, category, state, place } = formValues();
+  return state === f.state && place === f.place ? null : changedToday({ ...f, name, category }, state, place);
 }
 
 // Recalculate the estimate. Once the user has typed their own expiry date, leave it alone.
 function updateEstimate() {
+  const saved = foods.find((f) => f.id === editingId);
+  const change = formChange();
+  if (saved && !dateTouched) byId("product-date").value = change ? change.added : saved.added;
+  byId("date-note").hidden = !change;
+  byId("date-note").innerHTML = change
+    ? `${change.mixed ? "" : t("countedFromToday")} <button type="button" class="text-link" data-original-date>${t("originalDate", numericDate(saved.added))}</button>`
+    : "";
   const v = formValues();
-  const est = estimate(v, v.added);
+  const est = estimate(v, change ? today() : v.added);
   const expiryInput = byId("product-expiry");
   if (!expiryTouched || !expiryInput.value) {
     expiryTouched = false;
-    expiryInput.value = savedBasis && savedBasis.key === basisOf(v) ? savedBasis.expires : est.expires;
+    expiryInput.value = change ? change.expires : savedBasis && savedBasis.key === basisOf(v) ? savedBasis.expires : est.expires;
   }
   limitDates();
   const expires = expiryInput.value;
   const n = daysBetween(today(), expires);
-  const differs = expires !== est.expires;
-  const note = differs ? t(expiryTouched ? "yourDate" : "savedDate", formatDate(est.expires)) : escapeHtml(t("basedOn", basisText(est)));
+  const kept = change?.mixed && !expiryTouched;
+  const differs = expires !== est.expires && !kept;
+  const note = kept ? t("keptDate") : differs ? t(expiryTouched ? "yourDate" : "savedDate", formatDate(est.expires)) : escapeHtml(t("basedOn", basisText(est)));
   byId("estimate-preview").innerHTML = `
     ${t(n < 0 ? "expiredWord" : "expiresWord")} <strong>${formatDate(expires)}</strong>, ${relativeDays(n)}
     <span class="basis">(${note})</span>
     ${est.days === 0 && v.place === "cupboard" ? `<strong class="keep-cold">${t("keepCold")}</strong>` : ""}
     ${differs ? `<button type="button" class="text-link" data-use-estimate>${t("useEstimate")}</button>` : ""}`;
+}
+
+// A new state or place replaces the saved expiry date, even one the user typed before, but not one typed just now.
+function stateOrPlaceChanged() {
+  const f = foods.find((x) => x.id === editingId);
+  const expiryInput = byId("product-expiry");
+  if (f && !dateTouched && f.added !== today() && (!expiryTouched || expiryInput.value === f.expires)) {
+    expiryTouched = Boolean(f.overridden) && !formChange();
+    expiryInput.value = f.expires;
+  }
+  updateEstimate();
+}
+
+// The user is correcting a mistake: count from the saved date again.
+function useOriginalDate() {
+  const f = foods.find((x) => x.id === editingId);
+  dateTouched = true;
+  byId("product-date").value = f.added;
+  if (!expiryTouched) {
+    expiryTouched = Boolean(f.overridden);
+    byId("product-expiry").value = f.expires;
+  }
+  updateEstimate();
+  byId("product-date").focus();
 }
 
 // Nothing can be bought in the future, and an expiry date you pick can't be before today.
@@ -1546,7 +1657,9 @@ function resetForm() {
   editingId = null;
   expiryTouched = false;
   categoryTouched = false;
+  stateTouched = false;
   placeTouched = false;
+  dateTouched = false;
   savedBasis = null;
   byId("category-hint").hidden = true;
   byId("add-form").querySelectorAll("[aria-invalid]").forEach((el) => showError(el, ""));
@@ -1565,6 +1678,7 @@ function startEdit(id) {
   const f = foods.find((x) => x.id === id);
   if (!f) return;
   editingId = id;
+  dateTouched = false;
   byId("product-name").value = f.name;
   byId("product-category").value = f.category;
   byId("product-date").value = f.added;
@@ -1574,7 +1688,8 @@ function startEdit(id) {
   byId("product-expiry").value = f.expires;
   expiryTouched = Boolean(f.overridden);
   categoryTouched = true;
-  placeTouched = true;
+  stateTouched = true;
+  placeTouched = false;
   savedBasis = { key: basisOf(formValues()), expires: f.expires };
   byId("category-hint").hidden = true;
   updateEstimate();
@@ -1595,15 +1710,16 @@ function saveFood(event) {
   showError(expiry, !isDate(expiry.value) ? t("errExpiry") : tooEarly ? t("errExpiryPast") : "");
   if (focusFirstError(byId("add-form"))) return;
   updateEstimate();
+  const change = formChange();
   const v = formValues();
   const est = estimate(v, v.added);
   const expires = byId("product-expiry").value;
   const product = {
     ...v,
     quantity: v.quantity || "Not specified",
-    emoji: emojiFor(v.name, v.category),
+    emoji: v.madeOf ? foods.find((f) => f.id === editingId).emoji : emojiFor(v.name, v.category),
     expires,
-    overridden: expiryTouched && expires !== est.expires,
+    overridden: change && !expiryTouched ? change.overridden : expiryTouched && expires !== est.expires,
   };
   const index = foods.findIndex((f) => f.id === editingId);
   if (index !== -1) {
@@ -1908,6 +2024,7 @@ const clickActions = {
     showError(byId("product-expiry"), "");
     updateEstimate();
   },
+  originalDate: () => useOriginalDate(),
   skipName: () => skipName(),
   clearList: () => clearList(),
   reset: () => (byId("reset-confirm").hidden = false),
@@ -1954,6 +2071,7 @@ byId("recipe-filter").addEventListener("change", renderRecipes);
 byId("add-form").addEventListener("submit", saveFood);
 byId("product-name").addEventListener("input", () => {
   guessFormCategory();
+  guessFormState();
   guessFormPlace();
   updateEstimate();
 });
@@ -1965,9 +2083,17 @@ byId("product-category").addEventListener("input", () => {
 });
 byId("product-place").addEventListener("input", () => {
   placeTouched = true;
+  stateOrPlaceChanged();
+});
+byId("product-date").addEventListener("input", () => {
+  dateTouched = true;
   updateEstimate();
 });
-["product-date", "product-state"].forEach((id) => byId(id).addEventListener("input", updateEstimate));
+byId("product-state").addEventListener("input", () => {
+  stateTouched = true;
+  guessFormPlace();
+  stateOrPlaceChanged();
+});
 // A field's error clears as soon as the user edits it.
 document.addEventListener("input", (event) => {
   if (event.target.getAttribute && event.target.getAttribute("aria-invalid")) showError(event.target, "");
@@ -2043,9 +2169,48 @@ byId("shopping-list").addEventListener("change", (event) => {
   });
 });
 
+/* ---------- Coming back to the app ---------- */
+
+// An installed app can stay open for days, so the days left are redrawn when the date changes.
+let shownDay = today();
+function refreshDay() {
+  if (today() === shownDay) return;
+  shownDay = today();
+  // A form nobody has started on moves to the new date; one in progress keeps its own.
+  if (editingId === null && !dateTouched && !byId("product-name").value.trim()) byId("product-date").value = shownDay;
+  updateEstimate();
+  renderAll();
+}
+
+// Another tab saved: show its data here, or the next save from this tab would undo it.
+// This must not save, or the tabs would keep answering each other.
+function syncTabs() {
+  const saved = store.get("stamp", null);
+  if (saved === null || saved === stamp) return;
+  loadSaved();
+  // These hold on to products as they were before.
+  hideToast();
+  byId("use-sheet").close();
+  byId("cook-sheet").close();
+  applySettings();
+  renderAll();
+}
+window.addEventListener("storage", (event) => {
+  if (event.key === "lastbite.stamp") syncTabs();
+});
+
+function comeBack() {
+  if (document.visibilityState !== "visible") return;
+  syncTabs();
+  refreshDay();
+}
+document.addEventListener("visibilitychange", comeBack);
+window.addEventListener("pageshow", comeBack);
+setInterval(refreshDay, 60000);
+
 /* ---------- Start ---------- */
 
-saveAll(); // stores the demo data on the first visit
+if (stamp === null) saveAll(); // stores the demo data on the first visit
 byId("name-form").noValidate = true;
 byId("name-input").enterKeyHint = "done";
 applyTheme();
