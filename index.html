@@ -455,6 +455,14 @@
       <h2 id="cook-title" data-i18n="cookTitle">How much did you use?</h2>
       <p class="sub" data-i18n="useHint">Food used before it expires counts towards Waste avoided.</p>
       <div id="cook-options"></div>
+      <div class="cook-row leftovers-row">
+        <label for="cook-leftovers" data-i18n="leftovers">Leftovers</label>
+        <select id="cook-leftovers">
+          <option value="" data-i18n="leftoversNone">None</option>
+          <option value="fridge" data-i18n="leftoversFridge">In the fridge</option>
+          <option value="freezer" data-i18n="leftoversFreezer">In the freezer</option>
+        </select>
+      </div>
     </div>
     <div class="form-actions">
       <button type="button" class="btn outline" data-close-sheet data-i18n="cancel">Cancel</button>

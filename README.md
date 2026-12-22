@@ -36,7 +36,7 @@ To install LastBite on a phone, you have to open it from an https address such a
 - Has 24 recipes, many of them Greek and eight of them vegan, and you can add your own.
 - Puts recipes that use food about to expire first. Expired food never counts as an ingredient.
 - Predicts which recipes you will like once you have rated three.
-- Takes the ingredients out of your fridge when you press "I cooked this". Missing ones can go on the shopping list, and ticking them there puts them in the fridge.
+- Takes the ingredients out of your fridge when you press "I cooked this", and puts any leftovers in with their own date. Missing ingredients can go on the shopping list, and ticking them there puts them in the fridge.
 
 ### Profile
 
@@ -100,7 +100,7 @@ The app looks for a food it knows inside the name, so "Cheese sandwich" counts a
 
 ### Leftovers are only as good as their name
 
-The app gives cooked rice 1 day when it sees "rice" in the name. A dish like spanakorizo contains rice without saying so and gets 3 days. "I cooked this" doesn't add the leftovers to your fridge yet, so you have to add them yourself.
+When you save leftovers from a recipe, the app checks its ingredients, so spanakorizo gets 1 day because of the rice. If you type the dish in yourself, the app only has the name, and "Spanakorizo" gets 3 days.
 
 Leftovers you saved in V3 keep their old date until you edit them and choose Cooked.
 
@@ -129,7 +129,7 @@ Clearing the browser data deletes it, so export a backup first.
 
 This version fixes five problems we found in V3:
 
-- Leftovers got the dates of dry food, so cooked rice was good for 401 days. There is now a Cooked state, and the app picks it when the name says "cooked" or "leftover".
+- Leftovers got the dates of dry food, so cooked rice was good for 401 days. There is now a Cooked state, and the app picks it when the name says "cooked" or "leftover". "I cooked this" can also save what is left of a recipe.
 - Thawed or newly opened food could look expired, because the app still counted from the day you bought it.
 - The days left didn't change if the app stayed open overnight.
 - With LastBite open in two tabs, saving in one could undo what you did in the other.

@@ -144,8 +144,8 @@ const STRINGS = {
     undo: "Undo",
     removedToast: (name) => `${name} removed`,
     usedToast: (name, saved) => `${name} used${saved ? `, ${saved} saved` : ""}`,
-    cookedToast: (recipe, n, saved) =>
-      `${recipe} cooked, ${n} item${n === 1 ? "" : "s"} used${saved ? `, ${saved} saved` : ""}`,
+    cookedToast: (recipe, n, saved, eatBy) =>
+      `${recipe} cooked${n ? `, ${n} item${n === 1 ? "" : "s"} used` : ""}${saved ? `, ${saved} saved` : ""}${eatBy ? `. Eat the leftovers by ${eatBy}` : ""}`,
     listCleared: "List cleared",
     resetDone: "All data was reset to the demo products",
     closeRecipe: "Close recipe",
@@ -283,6 +283,10 @@ const STRINGS = {
     ratedToast: (name, stars) => `${name}: ${stars} ★`,
     tasteReady: "Thanks! Recipes are now ranked for your taste too.",
     useNone: "None",
+    leftovers: "Leftovers",
+    leftoversNone: "None",
+    leftoversFridge: "In the fridge",
+    leftoversFreezer: "In the freezer",
   },
 
   el: {
@@ -427,8 +431,8 @@ const STRINGS = {
     undo: "Αναίρεση",
     removedToast: (name) => `Διαγράφηκε: ${name}`,
     usedToast: (name, saved) => `Χρησιμοποιήθηκε: ${name}${saved ? `, γλίτωσες ${saved}` : ""}`,
-    cookedToast: (recipe, n, saved) =>
-      `Μαγείρεψες: ${recipe}, ${n === 1 ? "1 υλικό" : `${n} υλικά`} από το ψυγείο${saved ? `, γλίτωσες ${saved}` : ""}`,
+    cookedToast: (recipe, n, saved, eatBy) =>
+      `Μαγείρεψες: ${recipe}${n ? `, ${n === 1 ? "1 υλικό" : `${n} υλικά`} από το ψυγείο` : ""}${saved ? `, γλίτωσες ${saved}` : ""}${eatBy ? `. Φάε ό,τι περίσσεψε ως ${eatBy}` : ""}`,
     listCleared: "Η λίστα καθαρίστηκε",
     resetDone: "Τα δεδομένα επανήλθαν στα δοκιμαστικά προϊόντα",
     closeRecipe: "Κλείσιμο συνταγής",
@@ -566,6 +570,10 @@ const STRINGS = {
     ratedToast: (name, stars) => `${name}: ${stars} ★`,
     tasteReady: "Ευχαριστούμε! Οι συνταγές ταξινομούνται πλέον και με τα γούστα σου.",
     useNone: "Καθόλου",
+    leftovers: "Περισσεύματα",
+    leftoversNone: "Δεν έμεινε τίποτα",
+    leftoversFridge: "Στο ψυγείο",
+    leftoversFreezer: "Στην κατάψυξη",
   },
 };
 

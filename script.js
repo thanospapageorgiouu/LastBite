@@ -577,7 +577,7 @@ function loadFoods() {
 function cleanFoods(items) {
   return items
     .filter((f) => f && Number.isFinite(f.id) && typeof f.name === "string" && isDate(f.expires) && isDate(f.added))
-    .map((f) => ({ ...f, place: PLACES.includes(f.place) ? f.place : usualPlace(f.category), emoji: typeof f.emoji === "string" ? f.emoji : "", quantity: typeof f.quantity === "string" ? f.quantity : "", left: Number.isFinite(f.left) && f.left > 0 && f.left <= 1 ? f.left : 1 }));
+    .map((f) => ({ ...f, place: PLACES.includes(f.place) ? f.place : usualPlace(f.category), emoji: typeof f.emoji === "string" ? f.emoji : "", quantity: typeof f.quantity === "string" ? f.quantity : "", madeOf: Array.isArray(f.madeOf) ? f.madeOf.filter((x) => typeof x === "string") : undefined, left: Number.isFinite(f.left) && f.left > 0 && f.left <= 1 ? f.left : 1 }));
 }
 
 const cleanList = (items) =>
@@ -697,9 +697,11 @@ function soundsCooked(name) {
 }
 
 // The food an estimate is based on. Cooked rice goes off before any other leftovers, so a cooked dish with rice counts as rice.
-const basisFood = (name, state) => (state === "Cooked" && matches(name, "rice") ? "rice" : knownFood(name));
+// Leftovers of a recipe carry its ingredients in `madeOf`, because a name like Spanakorizo doesn't mention the rice.
+const basisFood = ({ name, state, madeOf = [] }) =>
+  state === "Cooked" && [name, ...madeOf].some((x) => matches(x, "rice")) ? "rice" : knownFood(name);
 // The name the model uses: a known food, or "any " and the category.
-const modelFood = (name, category, state) => basisFood(name, state) || `any ${category}`;
+const modelFood = (product) => basisFood(product) || `any ${product.category}`;
 const feedbackName = (name) => knownFood(name) || wordsOf(name).join(" ");
 
 // If the same food, kept the same way, went off on the user after some days, the days it kept before that.
@@ -712,11 +714,11 @@ function learnedLimit({ name, state, place }) {
 }
 
 function estimate(product, from) {
-  const { name, category, state, place } = product;
-  const predicted = predictDays(modelFood(name, category, state), state, place, profile.fridgeTemp);
+  const { category, state, place } = product;
+  const predicted = predictDays(modelFood(product), state, place, profile.fridgeTemp);
   const limit = learnedLimit(product);
   const days = Math.min(predicted, limit);
-  return { expires: addDays(from, days), days, key: basisFood(name, state), category, state, place, learned: limit < predicted };
+  return { expires: addDays(from, days), days, key: basisFood(product), category, state, place, learned: limit < predicted };
 }
 
 // What the estimate was based on, e.g. "opened milk" or "γάλα (ανοιγμένο)".
@@ -750,7 +752,8 @@ function emojiFor(name, category) {
   return KEYWORD_EMOJI[knownFood(name)] || CATEGORIES[category].emoji;
 }
 
-const valueOf = (f) => (CATEGORIES[f.category] || CATEGORIES.Other).value;
+// Leftovers of a recipe are worth nothing more: their ingredients were counted when they were cooked.
+const valueOf = (f) => (f.madeOf ? 0 : (CATEGORIES[f.category] || CATEGORIES.Other).value);
 const starNumber = (n) => oneDecimal.format(n);
 const money = (n) => euros.format(n);
 const isExpired = (f) => daysLeft(f) < 0;
@@ -767,9 +770,11 @@ function ingredientMatches(productName, ingredient) {
   const have = wordsOf(productName);
   return want.length > 0 && want.every((w) => have.includes(w));
 }
-// Expired food never counts as an ingredient, so no recipe suggests using it.
-const hasIngredient = (ingredient) => foods.some((f) => !isExpired(f) && ingredientMatches(f.name, ingredient));
-const hasUrgentIngredient = (ingredient) => foods.some((f) => ingredientMatches(f.name, ingredient) && isUrgent(f));
+// Expired food never counts as an ingredient, so no recipe suggests using it. Neither does a finished dish:
+// leftover chicken pasta is not chicken.
+const isIngredient = (f, ingredient) => !isExpired(f) && !f.madeOf && ingredientMatches(f.name, ingredient);
+const hasIngredient = (ingredient) => foods.some((f) => isIngredient(f, ingredient));
+const hasUrgentIngredient = (ingredient) => foods.some((f) => isIngredient(f, ingredient) && isUrgent(f));
 const ingredientLabel = (r, ingredient) => (r.own ? ingredient : capitalize(keywordLabel(ingredient)));
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -879,7 +884,11 @@ function daysLabel(f) {
 
 const STATE_ICONS = { Unopened: "unopened", Opened: "opened", "Fresh produce": "fresh", Cooked: "cooked" };
 const fraction = (x) => ({ 0.25: "¼", 0.5: "½", 0.75: "¾" })[x] || `${Math.round(x * 100)}%`;
-const quantityLabel = (f) => (!f.quantity ? categoryLabel(f.category) : f.quantity === "Not specified" ? t("notSpecified") : f.quantity);
+function quantityLabel(f) {
+  if (f.quantity && f.quantity !== "Not specified") return f.quantity;
+  if (f.madeOf) return t("leftovers");
+  return f.quantity ? t("notSpecified") : categoryLabel(f.category);
+}
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
 function foodCard(f, withActions = false) {
@@ -1136,7 +1145,7 @@ function runUndo() {
 function askIfGood(f) {
   if (f.mixed) return null;
   const { category, state, place } = f;
-  const food = modelFood(f.name, category, state);
+  const food = modelFood(f);
   const predicted = predictDays(food, state, place, profile.fridgeTemp);
   return { name: feedbackName(f.name), food, category, state, place, fridgeTemp: profile.fridgeTemp, days: Math.max(0, daysBetween(f.added, today())), predicted };
 }
@@ -1384,7 +1393,7 @@ function cookRecipe(id) {
   if (!r) return;
   const products = new Set();
   r.ingredients.forEach((keyword) => {
-    const candidates = foods.filter((f) => !isExpired(f) && !products.has(f) && ingredientMatches(f.name, keyword));
+    const candidates = foods.filter((f) => !products.has(f) && isIngredient(f, keyword));
     if (candidates.length) products.add(candidates.reduce((a, b) => (b.expires < a.expires ? b : a)));
   });
   closeRecipe();
@@ -1406,7 +1415,17 @@ function cookRecipe(id) {
       </div>`;
     })
     .join("");
+  byId("cook-leftovers").value = "";
   byId("cook-sheet").showModal();
+}
+
+// What is left of a recipe goes in the fridge or freezer as one cooked product. Returns that product.
+function addLeftovers(r, place) {
+  const product = { name: recipeText(r).name, category: "Other", state: "Cooked", place, madeOf: r.ingredients.concat(r.extra) };
+  const { expires } = estimate(product, today());
+  const food = { id: newId(), ...product, emoji: r.emoji, added: today(), expires, quantity: "", overridden: false, left: 1 };
+  foods.push(food);
+  return food;
 }
 
 function applyCook(event) {
@@ -1415,11 +1434,15 @@ function applyCook(event) {
   const uses = [...byId("cook-options").querySelectorAll("select")]
     .filter((select) => select.value !== "0")
     .map((select) => useAmount(Number(select.dataset.food), select.value === "all" ? 1 : Number(select.value)));
-  if (!uses.length) return;
+  const r = findRecipe(cookingId);
+  const place = byId("cook-leftovers").value;
+  if (!uses.length && !place) return;
+  const leftovers = place && addLeftovers(r, place);
   const focus = `[data-recipe="${cookingId}"]`;
   const value = uses.reduce((sum, use) => sum + use.value, 0);
   update(focus);
-  showToast(t("cookedToast", recipeText(findRecipe(cookingId)).name, uses.length, value ? money(value) : ""), () => {
+  showToast(t("cookedToast", recipeText(r).name, uses.length, value ? money(value) : "", leftovers ? formatDate(leftovers.expires) : ""), () => {
+    foods = foods.filter((f) => f.id !== leftovers.id);
     undoUse(uses);
     update(focus);
   });
@@ -1549,6 +1572,7 @@ function formValues() {
     quantity: byId("product-quantity").value.trim(),
     state: byId("product-state").value,
     place: byId("product-place").value,
+    madeOf: foods.find((f) => f.id === editingId)?.madeOf,
   };
 }
 
@@ -1693,7 +1717,7 @@ function saveFood(event) {
   const product = {
     ...v,
     quantity: v.quantity || "Not specified",
-    emoji: emojiFor(v.name, v.category),
+    emoji: v.madeOf ? foods.find((f) => f.id === editingId).emoji : emojiFor(v.name, v.category),
     expires,
     overridden: change && !expiryTouched ? change.overridden : expiryTouched && expires !== est.expires,
   };

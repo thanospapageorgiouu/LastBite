@@ -700,6 +700,7 @@ html:has(dialog[open]) { overflow: hidden; }
 #use-title + .sub { margin-top: -.625rem; }
 .cook-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: .75rem; }
 .cook-row + .cook-row { margin-top: .625rem; }
+.leftovers-row { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .use-options { display: flex; flex-wrap: wrap; gap: .5rem; }
 .use-options .btn { flex: 1 1 5rem; min-height: 48px; padding-inline: .5rem; }
 .use-options .btn:last-child { flex-basis: 100%; }
